@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Демо: живой сэмпл B2B-базы компаний с MX-проверкой (15 строк) | AdminBot</title>
+  <meta name="description" content="Живая витрина реального сэмпла B2B-базы: компания, ниша, город, сайт, e-mail и телефон, статус MX-проверки и источник. Фильтры по городу и нише.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://nordwave-dev.github.io/ai-admin-landing/demo-h5-base.html">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .demo-hero{padding:32px 0 8px} .demo-hero h1{font-size:clamp(24px,5.5vw,40px)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+    .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+    .stat b{display:block;font-size:22px} .stat span{font-size:12px;color:var(--mut)}
+    .filters{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0}
+    .filters p{margin:6px 0 6px;font-size:13px;color:var(--mut);font-weight:600}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+    .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer;color:var(--mut);font-weight:600}
+    .chip.is-active{border-color:var(--pri);color:#fff;background:var(--pri)}
+    .count{font-size:14px;color:var(--mut);margin:10px 2px}
+    .ok{display:inline-block;background:#dcfce7;color:#166534;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+    .cards{display:none;gap:10px}
+    .rc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+    .rc h3{margin:0 0 4px;font-size:17px} .rc .meta{font-size:13px;color:var(--mut);margin-bottom:8px}
+    .rc dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:14px} .rc dt{color:var(--mut)} .rc dd{margin:0;word-break:break-all}
+    .tbl table{min-width:0}.tbl td,.tbl th{white-space:normal}.tbl td:nth-child(6),.tbl td:nth-child(7){white-space:nowrap} .tbl th,.tbl td{padding:8px 8px;font-size:13px}
+    .cta-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:24px 0;text-align:center;box-shadow:var(--sh)}
+    .cta-box .btn{width:100%;max-width:420px}
+    .small{font-size:13px;color:var(--mut)}
+    @media (max-width:1024px){ .desk{display:none} .cards{display:grid} .stats{gap:6px} }
+    section{padding:0}
+  </style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="index.html">🤖 <b>AdminBot</b></a>
+    <a class="btn btn--sm" style="margin-left:auto" href="https://t.me/ai_admin_serv_bot?start=h5_base_demo" target="_blank" rel="noopener">Заказать базу</a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="demo-hero">
+    <p class="eyebrow">Демо-витрина · H5 B2B-базы</p>
+    <h1>Живой сэмпл базы компаний: 15 реальных строк с MX-проверкой</h1>
+    <p class="lead" style="font-size:17px">Это фрагмент реальной выборки, собранной 13.12.2026 из открытых сайтов компаний: салоны красоты, автосервисы и стоматологии в 4 городах. У каждой строки есть источник и дата проверки.</p>
+    <div class="stats">
+      <div class="stat"><b>15</b><span>компаний в сэмпле</span></div>
+      <div class="stat"><b>15/15</b><span>MX проверен</span></div>
+      <div class="stat"><b>15/15</b><span>сайтов отвечают 200</span></div>
+    </div>
+    <p class="small">В публичной витрине e-mail и телефоны частично скрыты (например <code>po***@classickzn.com</code>). В полной базе, которую вы получите, контакты открыты целиком.</p>
+  </section>
+
+  <section>
+    <div class="filters">
+      <p>Город</p>
+      <div class="chips" id="fc"><button class="chip is-active" data-city="">Все</button><button class="chip" data-city="Казань">Казань</button><button class="chip" data-city="Краснодар">Краснодар</button><button class="chip" data-city="Нижний Новгород">Нижний Новгород</button><button class="chip" data-city="Новосибирск">Новосибирск</button></div>
+      <p>Ниша</p>
+      <div class="chips" id="fn"><button class="chip is-active" data-niche="">Все</button><button class="chip" data-niche="автосервис">Автосервис</button><button class="chip" data-niche="салон красоты">Салон красоты</button><button class="chip" data-niche="стоматология">Стоматология</button></div>
+    </div>
+    <p class="count">Показано: <b id="cnt">15</b> из 15</p>
+
+    <div class="article__table desk tbl">
+      <table>
+        <thead><tr><th>№</th><th>Компания</th><th>Ниша</th><th>Город</th><th>Сайт</th><th>E-mail</th><th>Телефон</th><th>MX</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p class="count" id="empty" hidden>По этим фильтрам строк нет — выберите другой город или нишу.</p>
+  </section>
+
+  <section>
+    <div class="cta-box">
+      <h2 style="font-size:24px">Нужна такая база под вашу нишу и город?</h2>
+      <p class="small" style="margin-bottom:14px">Напишите нишу и город в Telegram — пришлём бесплатную выборку 15 строк в полном виде, чтобы вы оценили качество до оплаты. База 2 900–7 900 ₽.</p>
+      <a class="btn btn--lg" href="https://t.me/ai_admin_serv_bot?start=h5_base_demo" target="_blank" rel="noopener">Заказать базу под свою нишу</a>
+      <p class="small" style="margin-top:12px"><a href="b2b-base.html">Подробнее о формате и ценах</a> · только публичные контакты организаций</p>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">© 2026 AdminBot. Самозанятый (НПД). <a href="index.html">На главную</a> · <a href="b2b-base.html">B2B-базы</a></div></footer>
+<script>
+const DATA=[{"n": "Классик", "niche": "салон красоты", "city": "Казань", "site": "https://classickzn.com/", "email": "po***@classickzn.com", "phone": "+7 965 ***-**23", "mx": "OK", "mxs": "mx1.beget.com", "http": "200", "src": "https://classickzn.com/kontakty.html", "date": "2026-12-13"}, {"n": "Evolution Wings", "niche": "автосервис", "city": "Казань", "site": "https://evolution-wings.ru/", "email": "in***@evolution-wings.ru", "phone": "+7 843 ***-**22", "mx": "OK", "mxs": "mx1.timeweb.ru", "http": "200", "src": "https://evolution-wings.ru/", "date": "2026-12-13"}, {"n": "Центр стоматологии Небольсин", "niche": "стоматология", "city": "Новосибирск", "site": "https://www.centr-stom.ru/", "email": "in***@centr-stom.ru", "phone": "+7 383 ***-**00", "mx": "OK", "mxs": "emx.mail.ru", "http": "200", "src": "https://www.centr-stom.ru/contacts/", "date": "2026-12-13"}, {"n": "Крутая", "niche": "салон красоты", "city": "Казань", "site": "https://gtstudiokzn.ru/", "email": "he***@gtstudiokzn.ru", "phone": "+7 960 ***-**26", "mx": "OK", "mxs": "mx1.gtstudiokzn.ru", "http": "200", "src": "https://gtstudiokzn.ru/contacts", "date": "2026-12-13"}, {"n": "Автопорт", "niche": "автосервис", "city": "Новосибирск", "site": "https://autoport54.ru/", "email": "se***@avtoport54.ru", "phone": "+7 383 ***-**90", "mx": "OK", "mxs": "mail.avtoport54.ru", "http": "200", "src": "https://autoport54.ru/kontakty", "date": "2026-12-13"}, {"n": "Denta", "niche": "стоматология", "city": "Краснодар", "site": "https://dentakrd.ru/", "email": "in***@dentakrd.ru", "phone": "+7 861 ***-**63", "mx": "OK", "mxs": "emx.mail.ru", "http": "200", "src": "https://dentakrd.ru/kontakty/", "date": "2026-12-13"}, {"n": "АНТИ-ПУХ", "niche": "салон красоты", "city": "Казань", "site": "https://antipooh.studio/", "email": "in***@antipooh.studio", "phone": "+7 987 ***-**49", "mx": "OK", "mxs": "emx.mail.ru", "http": "200", "src": "https://antipooh.studio/contacts", "date": "2026-12-13"}, {"n": "КАНАВТО", "niche": "автосервис", "city": "Краснодар", "site": "https://kanavto.com/", "email": "co***@kanavto.com", "phone": "+7 905 ***-**11", "mx": "OK", "mxs": "mx.yandex.net", "http": "200", "src": "https://kanavto.com/contacts/", "date": "2026-12-13"}, {"n": "Дента (сеть)", "niche": "стоматология", "city": "Краснодар", "site": "https://xn----7sble1bdjxgd.xn--p1ai/", "email": "kr***@denta-stom.com", "phone": "+7 861 ***-**12", "mx": "OK", "mxs": "mx2.hosting.reg.ru", "http": "200", "src": "https://xn----7sble1bdjxgd.xn--p1ai/", "date": "2026-12-13"}, {"n": "Deva Monoi", "niche": "салон красоты", "city": "Казань", "site": "https://devamonoi.ru/", "email": "we***@devamonoi.ru", "phone": "+7 843 ***-**57", "mx": "OK", "mxs": "mx.yandex.net", "http": "200", "src": "https://devamonoi.ru/", "date": "2026-12-13"}, {"n": "TOR MOTORS", "niche": "автосервис", "city": "Краснодар", "site": "https://tormotors.ru/", "email": "in***@tormotors.ru", "phone": "+7 861 ***-**38", "mx": "OK", "mxs": "mx.yandex.net", "http": "200", "src": "https://tormotors.ru/", "date": "2026-12-13"}, {"n": "Доктор Дент", "niche": "стоматология", "city": "Нижний Новгород", "site": "https://drdentnn.ru/", "email": "dd***@drdentnn.ru", "phone": "+7 831 ***-**03", "mx": "OK", "mxs": "mx.yandex.net", "http": "200", "src": "https://drdentnn.ru/contacts", "date": "2026-12-13"}, {"n": "NIMARK", "niche": "салон красоты", "city": "Новосибирск", "site": "https://nimark.ru/", "email": "of***@nimark.ru", "phone": "+7 913 ***-**18", "mx": "OK", "mxs": "mx2.timeweb.ru", "http": "200", "src": "https://nimark.ru/", "date": "2026-12-13"}, {"n": "Санрено", "niche": "автосервис", "city": "Нижний Новгород", "site": "https://reno-nn.ru/", "email": "of***@san-reno.ru", "phone": "+7 831 ***-**08", "mx": "OK", "mxs": "emx.mail.ru", "http": "200", "src": "https://reno-nn.ru/contact", "date": "2026-12-13"}, {"n": "На Пролетарской", "niche": "стоматология", "city": "Нижний Новгород", "site": "https://stomatology-nnov.ru/", "email": "in***@stomatology-nnov.ru", "phone": "+7 831 ***-**05", "mx": "OK", "mxs": "mail.r52.ru", "http": "200", "src": "https://stomatology-nnov.ru/", "date": "2026-12-13"}];
+let city="",niche="";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const host=u=>u.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"");
+function render(){
+  const rows=DATA.filter(d=>(!city||d.city===city)&&(!niche||d.niche===niche));
+  document.getElementById("cnt").textContent=rows.length;
+  document.getElementById("empty").hidden=rows.length>0;
+  document.getElementById("tb").innerHTML=rows.map((d,i)=>"<tr><td>"+(i+1)+"</td><td><b>"+esc(d.n)+"</b></td><td>"+esc(d.niche)+"</td><td>"+esc(d.city)+"</td><td><a href='"+esc(d.site)+"' target='_blank' rel='noopener nofollow'>"+esc(host(d.site))+"</a></td><td>"+esc(d.email)+"</td><td>"+esc(d.phone)+"</td><td><span class='ok'>✓ MX проверен</span><br><span class='small'>"+esc(d.mxs)+"</span></td></tr>").join("");
+  document.getElementById("cards").innerHTML=rows.map(d=>"<div class='rc'><h3>"+esc(d.n)+"</h3><div class='meta'>"+esc(d.niche)+" · "+esc(d.city)+" &nbsp;<span class='ok'>✓ MX проверен</span></div><dl><dt>Сайт</dt><dd><a href='"+esc(d.site)+"' target='_blank' rel='noopener nofollow'>"+esc(host(d.site))+"</a></dd><dt>E-mail</dt><dd>"+esc(d.email)+"</dd><dt>Телефон</dt><dd>"+esc(d.phone)+"</dd><dt>MX</dt><dd class='small'>"+esc(d.mxs)+"</dd><dt>Источник</dt><dd><a href='"+esc(d.src)+"' target='_blank' rel='noopener nofollow'>открыть</a> <span class='small'>· "+esc(d.date)+"</span></dd></dl></div>").join("");
+}
+function bind(id,attr,set){
+  document.querySelectorAll("#"+id+" .chip").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll("#"+id+" .chip").forEach(x=>x.classList.remove("is-active"));
+    b.classList.add("is-active"); set(b.getAttribute(attr)); render();
+  }));
+}
+bind("fc","data-city",v=>city=v); bind("fn","data-niche",v=>niche=v);
+render();
+</script>
+</body>
+</html>

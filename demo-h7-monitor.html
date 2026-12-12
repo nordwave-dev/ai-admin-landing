@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Демо: отчёт мониторинга цен и наличия конкурентов + алерты в Telegram | AdminBot</title>
+  <meta name="description" content="Живой пример отчёта мониторинга цен: таблица товаров, изменение цены, подсветка снижения цены и наличия, пример уведомления в Telegram.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://nordwave-dev.github.io/ai-admin-landing/demo-h7-monitor.html">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    section{padding:0}
+    .demo-hero{padding:32px 0 8px} .demo-hero h1{font-size:clamp(24px,5.5vw,40px)}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+    .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+    .stat b{display:block;font-size:22px} .stat span{font-size:12px;color:var(--mut)}
+    .small{font-size:13px;color:var(--mut)}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+    .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer;color:var(--mut);font-weight:600}
+    .chip.is-active{border-color:var(--pri);color:#fff;background:var(--pri)}
+    .tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+    .t-down{background:#fee2e2;color:#b91c1c} .t-up{background:#fef3c7;color:#92400e} .t-stock{background:#dbeafe;color:#1d4ed8} .t-same{background:#f1f5f9;color:#64748b} .t-in{background:#dcfce7;color:#166534}
+    tr.r-down td{background:#fff5f5} tr.r-up td{background:#fffbeb} tr.r-stock td{background:#f5f9ff}
+    .rc.r-down{border-color:#fca5a5;background:#fff8f8} .rc.r-up{border-color:#fcd34d;background:#fffdf5} .rc.r-stock{border-color:#93c5fd;background:#f7fbff}
+    .tbl table{min-width:0} .tbl th,.tbl td{padding:9px 10px;font-size:14px}
+    .cards{display:none;gap:10px}
+    .rc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+    .rc h3{margin:0 0 6px;font-size:15px;line-height:1.3}
+    .rc .row{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:3px 0} .rc .row span:first-child{color:var(--mut)}
+    .legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+    .tg{max-width:420px;margin:14px auto;background:#8fb3d9 url() ;border-radius:22px;padding:14px 10px;background:linear-gradient(180deg,#a9c7e8,#8fb0d4)}
+    .tg__h{color:#fff;font-weight:700;text-align:center;font-size:14px;margin-bottom:8px;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+    .bub{background:#fff;border-radius:14px;border-bottom-left-radius:4px;padding:9px 12px;margin:6px 4px;font-size:14px;white-space:pre-line;box-shadow:0 1px 2px rgba(0,0,0,.12);word-break:break-word}
+    .bub a{font-size:13px} .bub .tm{display:block;text-align:right;font-size:11px;color:#94a3b8}
+    .cta-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:24px 0;text-align:center;box-shadow:var(--sh)}
+    .cta-box .btn{width:100%;max-width:420px}
+    h2{font-size:24px;margin-top:28px}
+    @media (max-width:760px){ .desk{display:none} .cards{display:grid} .stats{grid-template-columns:repeat(2,1fr)} }
+  </style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="index.html">🤖 <b>AdminBot</b></a>
+    <a class="btn btn--sm" style="margin-left:auto" href="https://t.me/ai_admin_serv_bot?start=h7_monitor_demo" target="_blank" rel="noopener">Подключить</a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="demo-hero">
+    <p class="eyebrow">Демо-отчёт · H7 мониторинг цен</p>
+    <h1>Мониторинг цен конкурентов: отчёт и алерты в Telegram</h1>
+    <p class="lead" style="font-size:17px">Так выглядит отчёт, который получает владелец магазина: список товаров, текущая цена, изменение к прошлой проверке и наличие. При изменении цены или наличия сразу приходит уведомление в Telegram.</p>
+    <div class="stats">
+      <div class="stat"><b>10</b><span>позиций проверено</span></div>
+      <div class="stat"><b style="color:#b91c1c">1</b><span>цена снижена</span></div>
+      <div class="stat"><b style="color:#92400e">1</b><span>цена выросла</span></div>
+      <div class="stat"><b style="color:#1d4ed8">1</b><span>изменение наличия</span></div>
+    </div>
+    <p class="small">Снимок цен и наличия — реальные данные с публичных карточек labirint.ru (раздел «Книги»), снятые скриптом 13.12.2026 04:02 (UTC+5); позиции выбраны как пример формата, это не данные клиента. <b>Изменения</b> к прошлой проверке — демонстрация формата: прошлый снимок у трёх позиций изменён искусственно (реальных скачков цен за время теста не было).</p>
+  </section>
+
+  <section>
+    <h2>Таблица мониторинга</h2>
+    <div class="legend"><span class="tag t-down">▼ цена снижена — риск демпинга</span><span class="tag t-up">▲ цена выросла</span><span class="tag t-stock">📦 изменилось наличие</span><span class="tag t-same">без изменений</span></div>
+    <div class="chips" id="f">
+      <button class="chip is-active" data-f="all">Все (10)</button>
+      <button class="chip" data-f="chg">Только изменения (3)</button>
+      <button class="chip" data-f="down">Снижение цены (1)</button>
+    </div>
+    <div class="article__table desk tbl">
+      <table>
+        <thead><tr><th>№</th><th>Товар</th><th>Было, ₽</th><th>Сейчас, ₽</th><th>Изменение</th><th>Наличие</th><th>Статус</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section>
+    <h2>Пример уведомлений в Telegram</h2>
+    <p class="small">Сообщения приходят в чат владельца или в группу менеджеров сразу после проверки, в которой найдено изменение.</p>
+    <div class="tg">
+      <div class="tg__h">🤖 Мониторинг цен</div>
+      <div id="tg"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Что входит</h2>
+    <ul class="ticks">
+      <li>Проверка цен и наличия по расписанию — от раза в сутки до раза в час.</li>
+      <li>Алерты в Telegram: товар, было → стало, ссылка на карточку.</li>
+      <li>История всех проверок в Google Sheets / CSV.</li>
+      <li>Только публичные страницы, без обхода защиты; где автосбор ограничен — через официальный API или выгрузки.</li>
+    </ul>
+    <div class="cta-box">
+      <h2 style="margin-top:0">Хотите такой отчёт по своим конкурентам?</h2>
+      <p class="small" style="margin-bottom:14px">Подключим мониторинг до 50 SKU. Для старта — бесплатный тест на 10 ваших артикулах.</p>
+      <a class="btn btn--lg" href="https://t.me/ai_admin_serv_bot?start=h7_monitor_demo" target="_blank" rel="noopener">Подключить мониторинг на 50 SKU</a>
+      <p class="small" style="margin-top:12px"><a href="price-monitor.html">Подробнее о мониторинге и ценах</a></p>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">© 2026 AdminBot. Самозанятый (НПД). <a href="index.html">На главную</a> · <a href="price-monitor.html">Мониторинг цен</a></div></footer>
+<script>
+const DATA=[{"i": 1, "name": "История. История России. 10-11 классы. Контурные карты. Базовый уровень. ФГОС - Валерия Тороп", "url": "https://www.labirint.ru/books/1003497/", "price": 171.0, "avail": "в наличии", "pprice": 171.0, "pavail": "в наличии"}, {"i": 2, "name": "ОГЭ-2027. Русский язык. 9 класс. Тематический тренинг - Сенина, Гармаш", "url": "https://www.labirint.ru/books/1029877/", "price": 552.0, "avail": "в наличии", "pprice": 618.0, "pavail": "в наличии"}, {"i": 3, "name": "ВПР. Математика. 4 класс. 25 вариантов. Типовые задания - Вольфсон, Высоцкий", "url": "https://www.labirint.ru/books/1030069/", "price": 642.0, "avail": "в наличии", "pprice": 642.0, "pavail": "в наличии"}, {"i": 4, "name": "ВПР. Русский язык. 4 класс. 25 вариантов. Типовые задания - Александра Турусова", "url": "https://www.labirint.ru/books/1030071/", "price": 642.0, "avail": "в наличии", "pprice": 642.0, "pavail": "в наличии"}, {"i": 5, "name": "ЕГЭ. Русский язык. 1000 заданий с ответами. Все задания части 1 - Галина Егораева", "url": "https://www.labirint.ru/books/1030237/", "price": 418.0, "avail": "в наличии", "pprice": 376.0, "pavail": "в наличии"}, {"i": 6, "name": "ЕГЭ-2027. Русский язык. 15 вариантов. Типовые варианты экзаменационных заданий - Дощинский, Абрамовская, Демушов", "url": "https://www.labirint.ru/books/1032771/", "price": 370.0, "avail": "в наличии", "pprice": 370.0, "pavail": "в наличии"}, {"i": 7, "name": "Голод как фактор. Влияние голода на поведение людей, социальную организацию и общественную жизнь - Питирим Сорокин", "url": "https://www.labirint.ru/books/1033817/", "price": 1834.0, "avail": "в наличии", "pprice": 1834.0, "pavail": "нет в наличии"}, {"i": 8, "name": "Революционная публицистика. 1917-1918 - Питирим Сорокин", "url": "https://www.labirint.ru/books/1033824/", "price": 2779.0, "avail": "в наличии", "pprice": 2779.0, "pavail": "в наличии"}, {"i": 9, "name": "Система социологии - Питирим Сорокин", "url": "https://www.labirint.ru/books/1033828/", "price": 3112.0, "avail": "в наличии", "pprice": 3112.0, "pavail": "в наличии"}, {"i": 10, "name": "Сочинения. 1915-1917 - Питирим Сорокин", "url": "https://www.labirint.ru/books/1033837/", "price": 1656.0, "avail": "в наличии", "pprice": 1656.0, "pavail": "в наличии"}];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>Math.round(n).toLocaleString("ru-RU");
+function info(d){
+  const dp=d.price-d.pprice, pct=d.pprice?dp/d.pprice*100:0, st=d.avail!==d.pavail;
+  let cls="",tag="";
+  if(dp<0){cls="r-down";tag="<span class='tag t-down'>▼ демпинг? цена снижена</span>";}
+  else if(dp>0){cls="r-up";tag="<span class='tag t-up'>▲ цена выросла</span>";}
+  if(st){cls=cls||"r-stock";tag+=" <span class='tag t-stock'>📦 наличие изменилось</span>";}
+  if(!tag)tag="<span class='tag t-same'>без изменений</span>";
+  const chg=dp===0?"—":(dp>0?"+":"−")+fmt(Math.abs(dp))+" ₽ ("+(dp>0?"+":"−")+Math.abs(pct).toFixed(1).replace(".",",")+"%)";
+  return {dp,pct,st,cls,tag,chg,changed:dp!==0||st};
+}
+let filter="all";
+function render(){
+  const rows=DATA.filter(d=>{const x=info(d);return filter==="all"||(filter==="chg"&&x.changed)||(filter==="down"&&x.dp<0);});
+  document.getElementById("tb").innerHTML=rows.map(d=>{const x=info(d);return "<tr class='"+x.cls+"'><td>"+d.i+"</td><td><a href='"+esc(d.url)+"' target='_blank' rel='noopener nofollow'>"+esc(d.name)+"</a></td><td>"+fmt(d.pprice)+"</td><td><b>"+fmt(d.price)+"</b></td><td>"+x.chg+"</td><td>"+(x.st?"<s class='small'>"+esc(d.pavail)+"</s> → ":"")+"<span class='tag t-in'>"+esc(d.avail)+"</span></td><td>"+x.tag+"</td></tr>";}).join("");
+  document.getElementById("cards").innerHTML=rows.map(d=>{const x=info(d);return "<div class='rc "+x.cls+"'><h3>"+d.i+". <a href='"+esc(d.url)+"' target='_blank' rel='noopener nofollow'>"+esc(d.name)+"</a></h3><div class='row'><span>Было → сейчас</span><b>"+(x.dp!==0?fmt(d.pprice)+" → ":"")+fmt(d.price)+" ₽</b></div><div class='row'><span>Изменение</span><span>"+x.chg+"</span></div><div class='row'><span>Наличие</span><span>"+(x.st?"<s class='small'>"+esc(d.pavail)+"</s> → ":"")+"<span class='tag t-in'>"+esc(d.avail)+"</span></span></div><div style='margin-top:6px'>"+x.tag+"</div></div>";}).join("");
+}
+document.querySelectorAll("#f .chip").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#f .chip").forEach(x=>x.classList.remove("is-active"));b.classList.add("is-active");filter=b.dataset.f;render();}));
+render();
+document.getElementById("tg").innerHTML=DATA.filter(d=>info(d).changed).map(d=>{const x=info(d);
+  let t="";
+  if(x.dp!==0) t="💰 "+esc(d.name)+"\n  Цена: "+fmt(d.pprice)+" → "+fmt(d.price)+" ₽ ("+(x.dp>0?"+":"−")+fmt(Math.abs(x.dp))+" ₽, "+(x.dp>0?"+":"−")+Math.abs(x.pct).toFixed(1).replace(".",",")+"%)"+(x.dp<0?"\n  ⚠️ Конкурент снизил цену — проверьте свою":"");
+  if(x.st) t+=(t?"\n":"")+"📦 "+esc(d.name)+"\n  Наличие: "+esc(d.pavail)+" → "+esc(d.avail);
+  return "<div class='bub'>"+t+"\n  <a href='"+esc(d.url)+"' target='_blank' rel='noopener nofollow'>"+esc(d.url)+"</a><span class='tm'>04:03</span></div>";
+}).join("");
+</script>
+</body>
+</html>
