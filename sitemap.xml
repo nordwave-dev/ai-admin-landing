@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://nordwave-dev.github.io/ai-admin-landing/articles/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -39,6 +39,18 @@
   <url>
     <loc>https://nordwave-dev.github.io/ai-admin-landing/articles/demo-tri-scenariya/</loc>
     <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nordwave-dev.github.io/ai-admin-landing/articles/avtoservis-vechernie-zayavki/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nordwave-dev.github.io/ai-admin-landing/articles/5-postov-salon-telegram/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
