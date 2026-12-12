@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Демо: симулятор закрытия смены в кальянной — расхождения по табаку и углю в граммах и ₽ | AdminBot</title>
+  <meta name="description" content="Интерактивный симулятор закрытия смены: выручка по кассе, расход табака, забивки, уголь — мгновенный расчёт расхождения и макет отчёта владельцу в Telegram.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://nordwave-dev.github.io/ai-admin-landing/demo-h3-hookah.html">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    section{padding:0}
+    .demo-hero{padding:28px 0 4px} .demo-hero h1{font-size:clamp(23px,5.5vw,38px)}
+    .small{font-size:13px;color:var(--mut)}
+    h2{font-size:22px;margin-top:26px}
+    .box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:var(--sh)}
+    .fld{margin:0 0 16px}
+    .fld__top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+    .fld label{font-weight:600;font-size:15px}
+    .fld input[type=number]{width:120px;padding:8px 10px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;text-align:right;font-weight:700}
+    .fld input[type=range]{width:100%;accent-color:var(--pri);height:28px}
+    details.adv{margin:6px 0 4px} details.adv summary{cursor:pointer;font-weight:600;color:var(--pri)}
+    .presets{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+    .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer;color:var(--mut);font-weight:600}
+    .chip.is-active{border-color:var(--pri);color:#fff;background:var(--pri)}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
+    .stat{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:12px 10px}
+    .stat b{display:block;font-size:22px} .stat span{font-size:12px;color:var(--mut)}
+    .stat.bad{background:#fff5f5;border-color:#fca5a5} .stat.bad b{color:#b91c1c}
+    .stat.ok{background:#f0fdf4;border-color:#86efac} .stat.ok b{color:#166534}
+    .verdict{border-radius:14px;padding:12px 14px;font-weight:600;margin:8px 0}
+    .v-bad{background:#fee2e2;color:#991b1b} .v-ok{background:#dcfce7;color:#166534} .v-sur{background:#fef3c7;color:#92400e}
+    .tg{max-width:420px;margin:14px auto;border-radius:22px;padding:14px 10px;background:linear-gradient(180deg,#a9c7e8,#8fb0d4)}
+    .tg__h{color:#fff;font-weight:700;text-align:center;font-size:14px;margin-bottom:8px;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+    .bub{background:#fff;border-radius:14px;border-bottom-left-radius:4px;padding:10px 12px;margin:6px 4px;font-size:14px;white-space:pre-line;box-shadow:0 1px 2px rgba(0,0,0,.12);word-break:break-word}
+    .bub .tm{display:block;text-align:right;font-size:11px;color:#94a3b8}
+    .cta-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:24px 0;text-align:center;box-shadow:var(--sh)}
+    .cta-box .btn{width:100%;max-width:440px}
+    .sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);border-top:1px solid var(--line);z-index:20;display:none}
+    .sticky .btn{width:100%}
+    @media (max-width:760px){ .sticky{display:block} body{padding-bottom:76px} }
+    table.cmp{width:100%;border-collapse:collapse;font-size:14px} table.cmp td,table.cmp th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right} table.cmp td:first-child,table.cmp th:first-child{text-align:left}
+  </style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="index.html">🤖 <b>AdminBot</b></a>
+    <a class="btn btn--sm" style="margin-left:auto" href="https://t.me/ai_admin_serv_bot?start=lp_hookah_demo" target="_blank" rel="noopener">Запустить бота</a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="demo-hero">
+    <p class="eyebrow">Интерактивный симулятор · H3 учёт смен</p>
+    <h1>Закрытие смены в кальянной: где расхождение по табаку и углю</h1>
+    <p class="lead" style="font-size:17px">Покрутите ползунки или введите свои цифры — расчёт расхождения в граммах и рублях и отчёт владельцу в Telegram обновятся сразу. Все стартовые цифры — условный пример, не данные реального заведения.</p>
+  </section>
+
+  <section class="box" aria-label="Данные смены">
+    <h2 style="margin-top:0">1. Данные смены</h2>
+    <div class="presets" id="presets">
+      <button type="button" class="chip is-active" data-p="demo">Пример: есть недостача</button>
+      <button type="button" class="chip" data-p="ok">Пример: смена сходится</button>
+      <button type="button" class="chip" data-p="busy">Пример: большая смена</button>
+    </div>
+
+    <div class="fld"><div class="fld__top"><label for="f-rev">Выручка по кассе за смену, ₽</label><input type="number" id="f-rev" min="0" max="500000" step="100" inputmode="numeric"></div><input type="range" id="r-rev" min="0" max="150000" step="500" aria-label="Выручка по кассе"></div>
+    <div class="fld"><div class="fld__top"><label for="f-bowls">Забивки (кальянов) по кассе, шт</label><input type="number" id="f-bowls" min="0" max="500" step="1" inputmode="numeric"></div><input type="range" id="r-bowls" min="0" max="120" step="1" aria-label="Забивки по кассе"></div>
+    <div class="fld"><div class="fld__top"><label for="f-tob">Расход табака за смену (факт), г</label><input type="number" id="f-tob" min="0" max="20000" step="5" inputmode="numeric"></div><input type="range" id="r-tob" min="0" max="4000" step="5" aria-label="Расход табака"></div>
+    <div class="fld"><div class="fld__top"><label for="f-coal">Расход угля за смену (факт), шт</label><input type="number" id="f-coal" min="0" max="3000" step="1" inputmode="numeric"></div><input type="range" id="r-coal" min="0" max="500" step="1" aria-label="Расход угля"></div>
+
+    <details class="adv">
+      <summary>Нормы и цены (можно изменить под своё заведение)</summary>
+      <div class="fld" style="margin-top:12px"><div class="fld__top"><label for="f-price">Цена кальяна в меню, ₽</label><input type="number" id="f-price" min="1" max="20000" step="50" inputmode="numeric"></div><input type="range" id="r-price" min="500" max="4000" step="50" aria-label="Цена кальяна"></div>
+      <div class="fld"><div class="fld__top"><label for="f-norm">Норма табака на чашу, г</label><input type="number" id="f-norm" min="1" max="60" step="1" inputmode="numeric"></div><input type="range" id="r-norm" min="8" max="40" step="1" aria-label="Норма табака"></div>
+      <div class="fld"><div class="fld__top"><label for="f-tprice">Цена табака за 100 г, ₽</label><input type="number" id="f-tprice" min="0" max="20000" step="50" inputmode="numeric"></div><input type="range" id="r-tprice" min="300" max="5000" step="50" aria-label="Цена табака"></div>
+      <div class="fld"><div class="fld__top"><label for="f-cnorm">Норма угля на кальян, шт</label><input type="number" id="f-cnorm" min="0" max="10" step="1" inputmode="numeric"></div><input type="range" id="r-cnorm" min="1" max="6" step="1" aria-label="Норма угля"></div>
+      <div class="fld"><div class="fld__top"><label for="f-cprice">Цена угля, ₽/шт</label><input type="number" id="f-cprice" min="0" max="500" step="1" inputmode="numeric"></div><input type="range" id="r-cprice" min="1" max="60" step="1" aria-label="Цена угля"></div>
+    </details>
+    <p class="small">Факт расхода = остаток на начало смены минус остаток на конец (то, что кальянщик взвешивает и считает при закрытии). Нормы по умолчанию: 20 г табака и 3 угля на кальян.</p>
+  </section>
+
+  <section class="box" aria-live="polite">
+    <h2 style="margin-top:0">2. Расчёт расхождения</h2>
+    <div id="verdict" class="verdict"></div>
+    <table class="cmp">
+      <thead><tr><th>Позиция</th><th>По норме</th><th>Факт</th><th>Расхождение</th></tr></thead>
+      <tbody>
+        <tr><td>Табак, г</td><td id="t-exp"></td><td id="t-fact"></td><td id="t-diff"></td></tr>
+        <tr><td>Уголь, шт</td><td id="c-exp"></td><td id="c-fact"></td><td id="c-diff"></td></tr>
+      </tbody>
+    </table>
+    <div class="stats">
+      <div class="stat" id="s-tg"><b id="v-tg"></b><span>расхождение по табаку</span></div>
+      <div class="stat" id="s-cost"><b id="v-cost"></b><span>себестоимость недостачи (табак + уголь)</span></div>
+      <div class="stat" id="s-bowls"><b id="v-bowls"></b><span>эквивалент непробитых кальянов (по табаку)</span></div>
+      <div class="stat" id="s-rev"><b id="v-rev"></b><span>недополученная выручка (оценка)</span></div>
+    </div>
+    <p class="small" id="rev-note"></p>
+  </section>
+
+  <section>
+    <h2>3. Отчёт владельцу в Telegram</h2>
+    <p class="small">Так выглядит сообщение, которое владелец получает сразу после закрытия смены.</p>
+    <div class="tg">
+      <div class="tg__h">🤖 Учёт смен · Кальянная</div>
+      <div class="bub" id="report"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="cta-box">
+      <h2 style="margin-top:0">Хотите такой отчёт после каждой смены?</h2>
+      <p class="small" style="margin-bottom:14px">Кальянщик закрывает смену в Telegram за 1 минуту, бот сверяет остатки с кассой и нормами. 2 490 ₽/мес, пилот 14 дней бесплатно. Это учётный софт для бизнеса, не реклама табачной продукции.</p>
+      <a class="btn btn--lg" href="https://t.me/ai_admin_serv_bot?start=lp_hookah_demo" target="_blank" rel="noopener">Запустить такого бота в кальянной</a>
+      <p class="small" style="margin-top:12px"><a href="hookah.html">Подробнее об учёте смен</a></p>
+    </div>
+  </section>
+</main>
+<div class="sticky"><a class="btn" href="https://t.me/ai_admin_serv_bot?start=lp_hookah_demo" target="_blank" rel="noopener">Запустить такого бота в кальянной</a></div>
+<footer class="foot"><div class="wrap">© 2026 AdminBot. Самозанятый (НПД). <a href="index.html">На главную</a> · <a href="hookah.html">Учёт смен для кальянных</a></div></footer>
+<script>
+(function(){
+"use strict";
+var KEYS=["rev","bowls","tob","coal","price","norm","tprice","cnorm","cprice"];
+var PRESETS={
+ demo:{rev:25200,bowls:21,tob:520,coal:71,price:1200,norm:20,tprice:1500,cnorm:3,cprice:10},
+ ok:{rev:25200,bowls:21,tob:420,coal:63,price:1200,norm:20,tprice:1500,cnorm:3,cprice:10},
+ busy:{rev:57600,bowls:48,tob:1110,coal:160,price:1200,norm:20,tprice:1500,cnorm:3,cprice:10}
+};
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return Math.round(n).toLocaleString("ru-RU")};
+var f1=function(n){return (Math.round(n*10)/10).toLocaleString("ru-RU")};
+var rub=function(n){return fmt(n)+" ₽"};
+function num(k){var v=parseFloat(String($("f-"+k).value).replace(",","."));return isFinite(v)&&v>=0?v:0;}
+function calc(d){
+  var expT=d.bowls*d.norm, expC=d.bowls*d.cnorm;
+  var diffT=d.tob-expT, diffC=d.coal-expC;          // >0 — израсходовано больше нормы (недостача)
+  var shortT=Math.max(0,diffT), shortC=Math.max(0,diffC);
+  var cost=shortT*d.tprice/100+shortC*d.cprice;
+  var unrecT=d.norm>0?shortT/d.norm:0;
+  var soldByRev=d.price>0?d.rev/d.price:0;
+  var lostRev=unrecT*d.price;
+  return {expT:expT,expC:expC,diffT:diffT,diffC:diffC,shortT:shortT,shortC:shortC,cost:cost,unrecT:unrecT,soldByRev:soldByRev,lostRev:lostRev,
+          surplusT:Math.max(0,-diffT)};
+}
+function plural(n,a,b,c){n=Math.abs(Math.round(n));var m10=n%10,m100=n%100;return m10===1&&m100!==11?a:(m10>=2&&m10<=4&&(m100<10||m100>=20)?b:c);}
+function sgn(n,unit){var a=Math.round(n*10)/10;return a===0?"0 "+unit:(a>0?"−":"+")+f1(Math.abs(a))+" "+unit;}
+function render(){
+  var d={};KEYS.forEach(function(k){d[k]=num(k)});
+  var r=calc(d);
+  $("t-exp").textContent=fmt(r.expT);$("t-fact").textContent=fmt(d.tob);$("t-diff").innerHTML="<b>"+sgn(r.diffT,"г")+"</b>";
+  $("c-exp").textContent=fmt(r.expC);$("c-fact").textContent=fmt(d.coal);$("c-diff").innerHTML="<b>"+sgn(r.diffC,"шт")+"</b>";
+  $("v-tg").textContent=(r.diffT>0?"−":r.diffT<0?"+":"")+f1(Math.abs(r.diffT))+" г";
+  $("v-cost").textContent=rub(r.cost);
+  $("v-bowls").textContent="≈ "+f1(r.unrecT);
+  $("v-rev").textContent="≈ "+rub(r.lostRev);
+  var bad=r.shortT>0||r.shortC>0;
+  ["s-tg","s-cost","s-bowls","s-rev"].forEach(function(id){$(id).className="stat "+(bad?"bad":"ok")});
+  var v=$("verdict");
+  if(bad){v.className="verdict v-bad";v.textContent="⚠️ Смена не сходится: расход больше нормы на "+f1(r.shortT)+" г табака"+(r.shortC>0?" и "+f1(r.shortC)+" шт угля":"")+" — себестоимость ≈ "+rub(r.cost)+".";
+    if(r.shortT===0&&r.shortC>0)v.textContent="⚠️ Смена не сходится: угля израсходовано больше нормы на "+f1(r.shortC)+" шт — себестоимость ≈ "+rub(r.cost)+".";
+  } else if(r.surplusT>0||r.diffC<0){v.className="verdict v-sur";v.textContent="ℹ️ Расход меньше нормы: возможно, забивали меньше нормы или остатки посчитаны неточно — стоит уточнить у смены.";}
+  else {v.className="verdict v-ok";v.textContent="✅ Смена сходится: расход совпадает с нормами и кассой.";}
+  var note="Выручка по кассе "+rub(d.rev)+" при цене "+rub(d.price)+" ≈ "+f1(r.soldByRev)+" оплаченных кальянов; в поле «забивки» указано "+fmt(d.bowls)+".";
+  if(Math.abs(r.soldByRev-d.bowls)>=1) note+=" Разница ≈ "+f1(Math.abs(r.soldByRev-d.bowls))+" — проверьте скидки, акции, дозабивки или ошибки в чеках.";
+  $("rev-note").textContent=note;
+  var L=["📊 Отчёт владельцу — смена закрыта","",
+    "💰 Выручка по кассе: "+rub(d.rev)+" ("+fmt(d.bowls)+" "+plural(d.bowls,"кальян","кальяна","кальянов")+")",
+    "🍃 Табак: по норме "+fmt(r.expT)+" г, факт "+fmt(d.tob)+" г → расхождение "+(r.diffT>0?"−":r.diffT<0?"+":"")+f1(Math.abs(r.diffT))+" г",
+    "🔥 Уголь: по норме "+fmt(r.expC)+" шт, факт "+fmt(d.coal)+" шт → расхождение "+(r.diffC>0?"−":r.diffC<0?"+":"")+f1(Math.abs(r.diffC))+" шт"];
+  if(bad){
+    L.push("","💸 Себестоимость недостачи: "+rub(r.cost));
+    if(r.unrecT>=0.5) L.push("⚠️ Похоже на ~"+f1(r.unrecT)+" непробитых кальянов → недополученная выручка ≈ "+rub(r.lostRev));
+  } else if(r.surplusT>0||r.diffC<0){L.push("","ℹ️ Расход ниже нормы — проверьте остатки.");}
+  else L.push("","✅ Расхождений нет.");
+  L.push("","ДЕМО, цифры условные. В рабочем режиме отчёт приходит владельцу после каждого закрытия смены.");
+  $("report").textContent=L.join("\n");
+  var t=new Date();$("report").appendChild(Object.assign(document.createElement("span"),{className:"tm",textContent:String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0")}));
+}
+function setAll(p){KEYS.forEach(function(k){$("f-"+k).value=p[k];$("r-"+k).value=Math.min(p[k],+$("r-"+k).max);});render();}
+KEYS.forEach(function(k){
+  $("f-"+k).addEventListener("input",function(){var v=num(k);$("r-"+k).value=Math.min(v,+$("r-"+k).max);render();});
+  $("r-"+k).addEventListener("input",function(){$("f-"+k).value=this.value;render();
+    document.querySelectorAll("#presets .chip").forEach(function(c){c.classList.remove("is-active")});});
+});
+document.querySelectorAll("#presets .chip").forEach(function(b){b.addEventListener("click",function(){
+  document.querySelectorAll("#presets .chip").forEach(function(c){c.classList.remove("is-active")});b.classList.add("is-active");
+  setAll(PRESETS[b.dataset.p]);});});
+setAll(PRESETS.demo);
+window.__H3_SIM=calc;
+})();
+</script>
+</body>
+</html>
