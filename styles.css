@@ -60,3 +60,9 @@ h1{font-size:clamp(30px,6vw,52px);letter-spacing:-.02em}h2{font-size:clamp(24px,
 .res--hot{background:#fff1f2;border-color:#fecdd3}.res--hot b{color:#e11d48}
 .res--ok{background:#ecfdf5;border-color:#a7f3d0}.res--ok b{color:#059669}
 @media (min-width:860px){.calc__box{grid-template-columns:1.1fr .9fr}.calc__form,.calc__res{padding:28px}}
+
+.niche{padding-bottom:24px}.niche__in{max-width:760px}.niche__note{color:var(--mut);font-size:14px;margin:0}
+.niche__body{padding-top:24px}.niche__body .ticks{margin-bottom:16px;color:var(--ink)}
+.niche__card{margin:28px 0}.niche__more{color:var(--mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.niche-link{display:block;text-decoration:none;color:inherit}.niche-link:hover{box-shadow:var(--sh)}.niche-link p{color:var(--mut)}
+.foot a{color:inherit}
