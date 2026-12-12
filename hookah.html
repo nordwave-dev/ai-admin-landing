@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Учёт смен и расходников для кальянной и бара в Telegram — остатки табака и угля | AdminBot</title>
+  <meta name="description" content="Telegram-бот для кальянных и баров: закрытие смены за минуту, сверка остатков табака, угля и алкоголя с кассой, отчёт владельцу после каждой смены. 2 490 ₽/мес, 14 дней пилота бесплатно.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="AdminBot">
+  <link rel="canonical" href="https://nordwave-dev.github.io/ai-admin-landing/hookah.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AdminBot">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://nordwave-dev.github.io/ai-admin-landing/hookah.html">
+  <meta property="og:title" content="Учёт смен и расходников для кальянной и бара в Telegram">
+  <meta property="og:description" content="Закрытие смены за минуту: остатки табака, угля и алкоголя сверяются с кассой, владелец получает отчёт. 2 490 ₽/мес.">
+  <meta property="og:image" content="https://nordwave-dev.github.io/ai-admin-landing/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Учёт смен и расходников для кальянной и бара в Telegram">
+  <meta name="twitter:description" content="Закрытие смены за минуту: остатки табака, угля и алкоголя сверяются с кассой, владелец получает отчёт. 2 490 ₽/мес.">
+  <meta name="twitter:image" content="https://nordwave-dev.github.io/ai-admin-landing/og-image.png">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="index.html">🤖 <b>AdminBot</b></a>
+    <nav class="nav__links">
+      <a href="#problem">Проблема</a><a href="#how">Как работает</a><a href="#calc">Калькулятор</a><a href="#price">Цена</a>
+    </nav>
+    <a class="btn btn--sm" href="https://t.me/ai_admin_serv_bot?start=lp_hookah" target="_blank" rel="noopener">Демо</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero niche">
+    <div class="wrap niche__in">
+      <p class="eyebrow">Для кальянных и баров</p>
+      <h1>Смена закрыта — и вы точно знаете, куда ушли табак и уголь</h1>
+      <p class="lead">Кальянщик закрывает смену в Telegram за минуту: вводит остатки табака, угля и алкоголя. Бот сверяет их с кассой и нормами на чашу и сразу присылает владельцу отчёт с расхождением в граммах и рублях.</p>
+      <div class="cta">
+        <a class="btn" href="https://t.me/ai_admin_serv_bot?start=lp_hookah" target="_blank" rel="noopener">Попробовать демо закрытия смены</a>
+        <a class="btn btn--ghost" href="#calc">Посчитать свои потери</a>
+      </div>
+      <p class="niche__note">Демо работает на условных цифрах. Это учётный софт для бизнеса, а не реклама табачной продукции.</p>
+    </div>
+  </section>
+
+  <section id="problem" class="niche__body">
+    <div class="wrap niche__in">
+      <h2>Где теряются деньги</h2>
+      <ul class="ticks">
+        <li><b>Недостача табака:</b> «на глаз» забивают больше нормы, банки пустеют быстрее, чем пробито кальянов;</li>
+        <li><b>Уголь:</b> его почти никто не считает поштучно, и к концу недели он внезапно заканчивается;</li>
+        <li><b>«Левые» кальяны:</b> забили для «своих», а в кассе их нет — табак списан, выручки нет;</li>
+        <li><b>Остатки в тетрадке или Excel:</b> владелец видит проблему через неделю или месяц, когда уже не понять, в какую смену она случилась.</li>
+      </ul>
+      <p>Каждый из этих пунктов по отдельности мелочь. Но за месяц из них складывается сумма, сопоставимая с зарплатой сотрудника. Сколько именно у вас, покажет калькулятор ниже.</p>
+    </div>
+  </section>
+
+  <section id="how" class="niche__body">
+    <div class="wrap niche__in">
+      <h2>Как это работает</h2>
+      <ol class="timeline">
+        <li>Мы заводим ваши позиции (табак, уголь, алкоголь) и нормы: сколько граммов на чашу, сколько угля на кальян.</li>
+        <li>В конце смены кальянщик или бармен вводит в боте остатки. Это занимает около минуты, на телефоне, без отдельного приложения.</li>
+        <li>Бот считает, сколько должно было остаться по продажам из кассы, и сравнивает с фактом.</li>
+        <li>Владелец получает в Telegram отчёт по смене: расхождение в граммах и ₽, примерно сколько кальянов «не пробито» и кто был на смене.</li>
+      </ol>
+      <div class="card niche__card">
+        <h3>Пример отчёта владельцу (демо, условные цифры)</h3>
+        <p class="formula">Смена закрыта · кальянов по кассе: 18
+Табак: ожидалось 640 г, факт 560 г → −80 г
+Уголь: ожидалось 66 шт, факт 54 шт → −12 шт
+Себестоимость недостачи: 1 320 ₽
+Похоже на ~4 непробитых кальяна</p>
+        <p style="margin-top:12px">Цифры вымышленные. Пройдите этот сценарий сами в боте: введите свои остатки и посмотрите отчёт.</p>
+        <p style="margin-top:12px"><a class="btn" href="https://t.me/ai_admin_serv_bot?start=lp_hookah" target="_blank" rel="noopener">Закрыть смену в демо-боте</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="calc" class="calc">
+    <div class="wrap">
+      <h2>Калькулятор потерь на табаке</h2>
+      <p class="sub">Сдвиньте ползунки под своё заведение. Начальные значения — пример, а не данные отрасли.</p>
+      <div class="calc__box">
+        <form class="calc__form" id="hookah-form" onsubmit="return false" autocomplete="off">
+          <div class="field">
+            <label for="h-day">Кальянов в день <b id="ho-day"></b></label>
+            <input type="range" id="h-day" min="1" max="200" step="1" value="30" aria-label="Кальянов в день">
+          </div>
+          <div class="field">
+            <label for="h-gram">Граммов табака на чашу <b id="ho-gram"></b></label>
+            <input type="range" id="h-gram" min="8" max="40" step="1" value="18" aria-label="Граммов табака на чашу">
+          </div>
+          <div class="field">
+            <label for="h-price">Цена табака за 100 г (закупка) <b id="ho-price"></b></label>
+            <input type="range" id="h-price" min="200" max="5000" step="50" value="1500" aria-label="Цена табака за 100 грамм, рублей">
+          </div>
+          <div class="field">
+            <label for="h-pct">Сколько табака уходит без учёта <b id="ho-pct"></b></label>
+            <input type="range" id="h-pct" min="0" max="40" step="1" value="5" aria-label="Процент недоучёта табака">
+          </div>
+        </form>
+        <div class="calc__res" aria-live="polite">
+          <div class="res"><span>Табака в месяц по продажам</span><b id="hr-used">—</b><small>30 дней × кальянов в день × граммов на чашу</small></div>
+          <div class="res"><span>Уходит без учёта</span><b id="hr-lostg">—</b><small id="hr-bowls">&nbsp;</small></div>
+          <div class="res res--hot"><span>Потери по закупочной цене</span><b id="hr-lost">—</b><small>только табак, без угля, алкоголя и недополученной выручки</small></div>
+          <div class="res res--ok"><span>Потери минус подписка 2 490 ₽</span><b id="hr-verdict">—</b><small id="hr-verdict-note">&nbsp;</small></div>
+          <a class="btn btn--block" href="https://t.me/ai_admin_serv_bot?start=lp_hookah" target="_blank" rel="noopener">Попробовать демо закрытия смены</a>
+        </div>
+      </div>
+      <p class="note">Оценка по вашим вводным, не гарантия результата. Учёт показывает расхождения, но решения по персоналу остаются за вами.</p>
+    </div>
+  </section>
+
+  <section id="price" class="niche__body">
+    <div class="wrap niche__in">
+      <div class="card niche__card">
+        <h3>2 490 ₽ в месяц за одно заведение</h3>
+        <ul class="ticks">
+          <li>закрытие смены в Telegram: табак, уголь, алкоголь;</li>
+          <li>сверка с продажами и нормами, отчёт владельцу после каждой смены;</li>
+          <li>настройка позиций и норм под ваше меню — входит в цену;</li>
+          <li>14 дней пилота бесплатно, без договора на год, можно отказаться в любой месяц.</li>
+        </ul>
+        <p style="margin-top:16px">Самозанятый (НПД), оплата по счёту. Вопросы и пилот: напишите в Telegram <a href="https://t.me/ai_manager_biz" target="_blank" rel="noopener">@ai_manager_biz</a>.</p>
+        <div class="cta">
+          <a class="btn" href="https://t.me/ai_admin_serv_bot?start=lp_hookah" target="_blank" rel="noopener">Демо в Telegram-боте</a>
+          <a class="btn btn--ghost" href="https://t.me/ai_manager_biz" target="_blank" rel="noopener">Написать @ai_manager_biz</a>
+        </div>
+      </div>
+      <p class="niche__more">Другие решения: <a class="btn btn--ghost btn--sm" href="index.html">ИИ-администратор для записи клиентов</a><a class="btn btn--ghost btn--sm" href="content.html">Контент 20 постов/мес</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">© 2026 AdminBot. Самозанятый (НПД). Сервис учёта для бизнеса, не продаёт и не рекламирует табачную продукцию. <a href="index.html">На главную</a></div>
+</footer>
+<script src="hookah-calc.js"></script>
+</body>
+</html>
