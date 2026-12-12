@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ИИ-администратор для вашего бизнеса за 7 дней — AdminBot</title>
+  <meta name="description" content="Бот-администратор в Telegram отвечает клиентам 24/7 по вашему прайсу, считает стоимость и записывает на свободное время. Запуск за 7 дней, от 29 900 ₽.">
+  <meta property="og:title" content="ИИ-администратор для вашего бизнеса за 7 дней">
+  <meta property="og:description" content="Не теряйте заявки ночью и в час пик. Бот отвечает по прайсу и записывает клиентов 24/7.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="#top">🤖 <b data-brand>AdminBot</b></a>
+    <nav class="nav__links">
+      <a href="#demo">Демо</a><a href="#price">Тарифы</a><a href="#steps">Запуск</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--sm" data-bot-link href="https://t.me/BOT_USERNAME" target="_blank" rel="noopener">Попробовать</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero__in">
+      <div>
+        <p class="eyebrow">Для салонов, автосервисов, клиник и студий</p>
+        <h1>ИИ-администратор для вашего бизнеса за&nbsp;7&nbsp;дней</h1>
+        <p class="lead">Бот в Telegram отвечает клиентам 24/7 по вашему прайсу, считает стоимость, подбирает свободное окно и записывает. Заявка сразу приходит вам в Telegram.</p>
+        <div class="cta">
+          <a class="btn" data-bot-link href="https://t.me/BOT_USERNAME" target="_blank" rel="noopener">Открыть демо-бота</a>
+          <a class="btn btn--ghost" href="#price">Тарифы</a>
+        </div>
+        <ul class="ticks">
+          <li>Отвечает за секунды, даже в 2 часа ночи</li>
+          <li>Цены — только из вашего прайса, без выдумок</li>
+          <li>Договор, чек самозанятого, данные на серверах в РФ</li>
+        </ul>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="phone__bar">💇‍♀️ Салон «Лаванда»</div>
+        <div class="chat" id="hero-chat"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pains">
+    <div class="wrap">
+      <h2>Где теряются клиенты</h2>
+      <div class="grid3">
+        <div class="card"><div class="ico">🌙</div><h3>Ночью и в выходные</h3><p>Клиенты пишут вечером, ночью и в выходные. Пока вы спите, клиент записывается к конкуренту.</p></div>
+        <div class="card"><div class="ico">⏳</div><h3>В час пик</h3><p>Администратор на ресепшене или мастер с клиентом — в мессенджере висят непрочитанные «сколько стоит?».</p></div>
+        <div class="card"><div class="ico">🔁</div><h3>Одни и те же вопросы</h3><p>Цена, адрес, «есть окно на субботу?». Бот снимает рутину, человеку остаются сложные диалоги.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="demo">
+    <div class="wrap">
+      <h2>Посмотрите, как он отвечает</h2>
+      <p class="sub">Выберите нишу — это реальные сценарии из нашего демо-бота.</p>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab is-active" role="tab" aria-selected="true" data-niche="beauty">💇‍♀️ Салон</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-niche="auto">🚗 Автосервис</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-niche="dental">🦷 Стоматология</button>
+      </div>
+      <div class="demo__box">
+        <div class="chat chat--big" id="demo-chat" aria-live="polite"></div>
+      </div>
+      <div class="center"><a class="btn" data-bot-link href="https://t.me/BOT_USERNAME" target="_blank" rel="noopener">Попробовать самому в Telegram</a></div>
+    </div>
+  </section>
+
+  <section class="feats">
+    <div class="wrap grid3">
+      <div class="card"><h3>💰 Знает ваш прайс</h3><p>Услуги, варианты (длина волос, радиус колёс), «от» и диапазоны. Считает предварительную стоимость.</p></div>
+      <div class="card"><h3>📅 Записывает сам</h3><p>Подбирает мастера/врача и свободное время по графику, собирает имя, телефон, марку авто — что нужно вам.</p></div>
+      <div class="card"><h3>🔔 Заявка — вам в Telegram</h3><p>Все детали в одном сообщении. Сложный вопрос — бот честно передаёт администратору.</p></div>
+    </div>
+  </section>
+
+  <section id="price" class="price">
+    <div class="wrap">
+      <h2>Прозрачные тарифы</h2>
+      <p class="sub">Запуск один раз + абонентская плата за сервер, ИИ и поддержку. Без годовых контрактов.</p>
+      <div class="grid2">
+        <div class="plan">
+          <h3>Старт</h3>
+          <p class="plan__price">29 900 ₽ <span>запуск</span></p>
+          <p class="plan__sub">+ 3 900 ₽/мес сопровождение</p>
+          <ul>
+            <li>Бот в Telegram</li>
+            <li>Прайс, FAQ, адрес и график — ваши данные</li>
+            <li>Сбор заявок и уведомления вам в Telegram</li>
+            <li>ИИ-ответы с защитой от выдуманных цен</li>
+            <li>1 правка базы знаний в месяц</li>
+          </ul>
+          <a class="btn btn--ghost btn--block" data-contact-link href="https://t.me/BOT_USERNAME?start=lead" target="_blank" rel="noopener">Обсудить</a>
+        </div>
+        <div class="plan plan--pro">
+          <span class="badge">Популярный</span>
+          <h3>Про</h3>
+          <p class="plan__price">49 900 ₽ <span>запуск</span></p>
+          <p class="plan__sub">+ 6 900 ₽/мес сопровождение</p>
+          <ul>
+            <li>Всё из «Старт»</li>
+            <li>2 канала: Telegram + VK или сайт</li>
+            <li>Запись на слоты, выбор мастера/врача</li>
+            <li>Заявки в Google-таблицу, напоминания клиентам</li>
+            <li>Безлимит правок базы знаний</li>
+          </ul>
+          <a class="btn btn--block" data-contact-link href="https://t.me/BOT_USERNAME?start=lead" target="_blank" rel="noopener">Хочу «Про»</a>
+        </div>
+      </div>
+      <p class="note">Оплата поэтапно: 50% на старте, 50% после приёмки. Чек самозанятого / счёт для юрлиц.</p>
+    </div>
+  </section>
+
+  <section id="steps" class="steps">
+    <div class="wrap">
+      <h2>Запуск за 7 дней</h2>
+      <ol class="timeline">
+        <li><b>День 1.</b> Короткий созвон или переписка: услуги, цены, график, частые вопросы.</li>
+        <li><b>День 2–3.</b> Собираем базу знаний и сценарий записи, показываем бота на ваших данных.</li>
+        <li><b>День 4–5.</b> Правки по вашим комментариям, подключение уведомлений и таблицы.</li>
+        <li><b>День 6.</b> Тест с вашими администраторами на реальных вопросах.</li>
+        <li><b>День 7.</b> Запуск, ссылка в профиле/на сайте, приёмка и инструкция.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <h2>Частые вопросы</h2>
+      <details><summary>Бот не начнёт придумывать цены и скидки?</summary><p>Нет. Он отвечает только по вашей базе знаний. Каждый ответ ИИ проверяется: если в нём цена не из прайса или «скидка», которой нет, ответ заменяется проверенным шаблоном. Не знает ответа — передаёт администратору.</p></details>
+      <details><summary>Как с персональными данными и 152-ФЗ?</summary><p>Вы — оператор персональных данных, мы обрабатываем их по вашему поручению (ч. 3 ст. 6 152-ФЗ) и подписываем соответствующий документ. Данные клиентов хранятся на серверах в РФ, бот собирает только необходимое для записи: имя и телефон.</p></details>
+      <details><summary>Как оформляется работа?</summary><p>По договору-оферте. Оплата переводом с чеком самозанятого («Мой налог»), для юрлиц и ИП — по счёту. 50% предоплата, 50% после приёмки.</p></details>
+      <details><summary>Нужно ли что-то устанавливать?</summary><p>Нет. Бот работает в Telegram, клиенты пишут ему как обычному контакту. Ссылку размещаете в шапке профиля, на сайте, в Яндекс Картах и 2ГИС.</p></details>
+      <details><summary>А если у меня YCLIENTS или другая CRM?</summary><p>На тарифе «Про» передаём заявки в Google-таблицу; интеграцию с вашей CRM обсуждаем отдельно после пилота.</p></details>
+      <details><summary>Что будет, если Telegram недоступен?</summary><p>Мы не отвечаем за сбои сторонних платформ, но на «Про» можно подключить второй канал (VK или сайт), чтобы не зависеть от одного мессенджера.</p></details>
+      <details><summary>Можно отказаться?</summary><p>Да, сопровождение помесячное. Отключаемся в любой момент, базу знаний отдаём вам.</p></details>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap center">
+      <h2>Покажем бота на данных вашего бизнеса — бесплатно</h2>
+      <p class="sub">Пришлите ссылку на сайт или прайс — соберём демо за 1 день.</p>
+      <a class="btn btn--lg" data-contact-link href="https://t.me/BOT_USERNAME?start=lead" target="_blank" rel="noopener">Получить демо</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">© <span id="year">2026</span> <span data-brand>AdminBot</span>. Самозанятый (НПД). Реквизиты — в договоре-оферте.</div>
+</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
