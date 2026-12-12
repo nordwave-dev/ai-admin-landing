@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nordwave-dev.github.io/ai-admin-landing/sitemap.xml

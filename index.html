@@ -3,10 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ИИ-администратор для вашего бизнеса за 7 дней — AdminBot</title>
-  <meta name="description" content="Бот-администратор в Telegram отвечает клиентам 24/7 по вашему прайсу, считает стоимость и записывает на свободное время. Запуск за 7 дней, от 29 900 ₽.">
+  <title>ИИ-администратор для бизнеса за 7 дней — Telegram-бот для салонов, автосервисов и клиник | AdminBot</title>
+  <meta name="description" content="Telegram-бот-администратор отвечает клиентам 24/7 по вашему прайсу, считает стоимость и записывает на свободное время. Калькулятор потерянных заявок. Запуск за 7 дней, от 29 900 ₽.">
+  <meta name="keywords" content="ИИ-администратор, Telegram-бот для записи, бот для салона красоты, бот для автосервиса, бот для стоматологии, автоматизация записи клиентов, чат-бот администратор">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="AdminBot">
+  <link rel="canonical" href="https://nordwave-dev.github.io/ai-admin-landing/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AdminBot">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://nordwave-dev.github.io/ai-admin-landing/">
   <meta property="og:title" content="ИИ-администратор для вашего бизнеса за 7 дней">
-  <meta property="og:description" content="Не теряйте заявки ночью и в час пик. Бот отвечает по прайсу и записывает клиентов 24/7.">
+  <meta property="og:description" content="Сколько заявок вы теряете вечером и в выходные? Посчитайте в калькуляторе. Бот отвечает по прайсу и записывает клиентов 24/7. Запуск от 29 900 ₽.">
+  <meta property="og:image" content="https://nordwave-dev.github.io/ai-admin-landing/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AdminBot — ИИ-администратор в Telegram для салонов, автосервисов и клиник">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ИИ-администратор для вашего бизнеса за 7 дней">
+  <meta name="twitter:description" content="Бот отвечает клиентам 24/7 по вашему прайсу и записывает на удобное время. Калькулятор потерянных заявок на странице.">
+  <meta name="twitter:image" content="https://nordwave-dev.github.io/ai-admin-landing/og-image.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"ИИ-администратор в Telegram","provider":{"@type":"Organization","name":"AdminBot","url":"https://nordwave-dev.github.io/ai-admin-landing/"},"serviceType":"Разработка Telegram-бота для записи клиентов","areaServed":"RU","offers":{"@type":"Offer","price":"29900","priceCurrency":"RUB"}}</script>
   <meta name="theme-color" content="#4f46e5">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
@@ -16,7 +33,7 @@
   <div class="wrap nav__in">
     <a class="logo" href="#top">🤖 <b data-brand>AdminBot</b></a>
     <nav class="nav__links">
-      <a href="#demo">Демо</a><a href="#price">Тарифы</a><a href="#steps">Запуск</a><a href="#faq">FAQ</a>
+      <a href="#demo">Демо</a><a href="#calc">Калькулятор</a><a href="#price">Тарифы</a><a href="#steps">Запуск</a><a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn--sm" data-bot-link href="https://t.me/BOT_USERNAME" target="_blank" rel="noopener">Попробовать</a>
   </div>
@@ -54,6 +71,41 @@
         <div class="card"><div class="ico">⏳</div><h3>В час пик</h3><p>Администратор на ресепшене или мастер с клиентом — в мессенджере висят непрочитанные «сколько стоит?».</p></div>
         <div class="card"><div class="ico">🔁</div><h3>Одни и те же вопросы</h3><p>Цена, адрес, «есть окно на субботу?». Бот снимает рутину, человеку остаются сложные диалоги.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section id="calc" class="calc">
+    <div class="wrap">
+      <h2>Калькулятор потерянных заявок</h2>
+      <p class="sub">Сдвиньте ползунки под свой бизнес — увидите, сколько клиентов уходит без ответа и как быстро окупится запуск.</p>
+      <div class="calc__box">
+        <form class="calc__form" id="calc-form" onsubmit="return false" autocomplete="off">
+          <div class="field">
+            <label for="c-day">Обращений в день <b id="o-day"></b></label>
+            <input type="range" id="c-day" min="1" max="200" step="1" value="15" aria-label="Обращений в день">
+          </div>
+          <div class="field">
+            <label for="c-off">Приходит после 20:00 и в выходные <b id="o-off"></b></label>
+            <input type="range" id="c-off" min="5" max="80" step="1" value="30" aria-label="Доля обращений после 20:00 и в выходные, %">
+          </div>
+          <div class="field">
+            <label for="c-check">Средний чек <b id="o-check"></b></label>
+            <input type="range" id="c-check" min="300" max="60000" step="100" value="3000" aria-label="Средний чек, рублей">
+          </div>
+          <div class="field">
+            <label for="c-conv">Доля обращений, которые записались бы при быстром ответе <b id="o-conv"></b></label>
+            <input type="range" id="c-conv" min="5" max="60" step="1" value="20" aria-label="Конверсия обращения в запись, %">
+          </div>
+        </form>
+        <div class="calc__res" aria-live="polite">
+          <div class="res"><span>Заявок уходит без ответа</span><b id="r-missed">—</b><small>обращений в месяц вне рабочего времени</small></div>
+          <div class="res res--hot"><span>Теряете выручки</span><b id="r-lost">—</b><small>в месяц при вашем среднем чеке</small></div>
+          <div class="res"><span>Бот вернёт (≈70%)</span><b id="r-back">—</b><small>за вычетом сопровождения 3 900 ₽/мес: <i id="r-net">—</i></small></div>
+          <div class="res res--ok"><span>Запуск 29 900 ₽ окупится за</span><b id="r-pay">—</b><small id="r-pay-note">&nbsp;</small></div>
+          <a class="btn btn--block" data-contact-link href="https://t.me/BOT_USERNAME?start=lead" target="_blank" rel="noopener">Получить бота под мои цифры</a>
+        </div>
+      </div>
+      <p class="note">Оценка по вашим вводным (30 дней в месяце), не гарантия результата. Доля «возвращённых» заявок (70%) — наше допущение, а не обещание.</p>
     </div>
   </section>
 
@@ -158,5 +210,6 @@
 </footer>
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="calc.js"></script>
 </body>
 </html>

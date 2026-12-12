@@ -42,3 +42,21 @@ h1{font-size:clamp(30px,6vw,52px);letter-spacing:-.02em}h2{font-size:clamp(24px,
 .final{background:linear-gradient(135deg,#eef2ff,#f5f3ff)}.foot{padding:28px 0;color:var(--mut);font-size:14px;text-align:center}
 @media (max-width:860px){.hero__in{grid-template-columns:1fr;gap:28px}.grid3,.grid2{grid-template-columns:1fr}.nav__links{display:none}.nav .btn{margin-left:auto}section{padding:48px 0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+
+/* ===== Калькулятор потерянных заявок (mobile-first) ===== */
+.calc{background:linear-gradient(180deg,#fff,#f5f3ff)}
+.calc__box{display:grid;grid-template-columns:1fr;gap:20px;max-width:960px;margin:0 auto}
+.calc__form,.calc__res{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.field{margin:0 0 20px}.field:last-child{margin:0}
+.field label{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:15px;margin-bottom:10px;line-height:1.3}
+.field label b{color:var(--pri);white-space:nowrap}
+.calc input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;background:#e0e7ff;outline:none;margin:6px 0;touch-action:pan-y}
+.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--pri2));border:3px solid #fff;box-shadow:0 2px 8px rgba(79,70,229,.45);cursor:pointer}
+.calc input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--pri);border:3px solid #fff;box-shadow:0 2px 8px rgba(79,70,229,.45);cursor:pointer}
+.calc input[type=range]:focus-visible{box-shadow:0 0 0 3px rgba(79,70,229,.35)}
+.calc__res{display:grid;gap:12px;align-content:start}
+.res{background:#f8fafc;border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.res span{display:block;color:var(--mut);font-size:14px}.res b{display:block;font-size:30px;line-height:1.15;margin:2px 0;letter-spacing:-.01em}.res small{color:var(--mut);font-size:13px}
+.res--hot{background:#fff1f2;border-color:#fecdd3}.res--hot b{color:#e11d48}
+.res--ok{background:#ecfdf5;border-color:#a7f3d0}.res--ok b{color:#059669}
+@media (min-width:860px){.calc__box{grid-template-columns:1.1fr .9fr}.calc__form,.calc__res{padding:28px}}
