@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ИИ-администратор в Telegram: три сценария демо — салон, стоматология, автосервис | AdminBot</title>
+  <meta name="description" content="Разбираем на демо, как Telegram-бот-администратор отвечает клиентам по прайсу, записывает и передаёт заявку: салон красоты, стоматология, автосервис. Демо с вымышленными данными.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="AdminBot">
+  <link rel="canonical" href="https://nordwave-dev.github.io/ai-admin-landing/articles/demo-tri-scenariya/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AdminBot">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://nordwave-dev.github.io/ai-admin-landing/articles/demo-tri-scenariya/">
+  <meta property="og:title" content="ИИ-администратор в Telegram: три сценария демо — салон, стоматология, автосервис | AdminBot">
+  <meta property="og:description" content="Разбираем на демо, как Telegram-бот-администратор отвечает клиентам по прайсу, записывает и передаёт заявку: салон красоты, стоматология, автосервис. Демо с вымышленными данными.">
+  <meta property="og:image" content="https://nordwave-dev.github.io/ai-admin-landing/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="../../index.html">🤖 <b>AdminBot</b></a>
+    <nav class="nav__links">
+      <a href="../../index.html#demo">Демо</a><a href="../../index.html#calc">Калькулятор</a><a href="../../index.html#price">Тарифы</a><a href="../../articles/">Статьи</a>
+    </nav>
+    <a class="btn btn--sm" href="https://t.me/ai_admin_serv_bot" target="_blank" rel="noopener">Попробовать</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero niche article">
+    <div class="wrap niche__in article__in">
+      <p class="eyebrow">Статья · разбор демо</p>
+      <h1>ИИ-администратор, который отвечает клиентам в 2 часа ночи: три сценария демо</h1>
+      <p class="lead">Клиент пишет в 22:40: «Сколько стоит окрашивание?», «Болит зуб, когда можно прийти?», «Сколько стоит замена колодок?». Администратор уже не на смене. Утром клиент может быть записан в другом месте.</p>
+      <p class="note">Ниже — сценарии из демонстрационного бота. Это именно демо с вымышленными адресами и ценами, а не кейс клиента с цифрами: реальных кейсов у нас пока нет, и выдумывать их мы не будем.</p>
+    </div>
+  </section>
+  <section class="niche__body article__body">
+    <div class="wrap niche__in article__in">
+      <p>Мы собрали Telegram-бота-администратора и демо для трёх ниш. Сценарии можно повторить самому за пару минут — достаточно нажать /start и выбрать нишу.</p>
+
+      <h2>💇‍♀️ Сценарий 1. Салон красоты</h2>
+      <p>Вы пишете: «Сколько стоит окрашивание?»</p>
+      <p>Бот не называет одну цену наугад — уточняет длину волос и отвечает по прайсу. Сложное окрашивание (балаяж, airtouch) честно оставляет на консультацию мастера. Дальше предлагает время, берёт имя и телефон, а администратору в Telegram приходит готовая заявка.</p>
+
+      <h2>🦷 Сценарий 2. Стоматология</h2>
+      <p>Вы пишете: «Сколько стоит чистка зубов?» или «Болит зуб».</p>
+      <p>Бот называет цену гигиены из прайса и предлагает ближайшее окно. На «болит зуб» он не лечит и не ставит диагноз (это делает врач), а предлагает записаться и сообщает, что при острой боли постараются принять в день обращения. Всё, что выходит за рамки, уходит человеку.</p>
+
+      <h2>🚗 Сценарий 3. Автосервис</h2>
+      <p>Вы пишете: «Хочу переобуться».</p>
+      <p>Бот спрашивает радиус колёс (R15, R17, R19…), считает стоимость шиномонтажа, подбирает свободное время, спрашивает марку автомобиля и отправляет заявку мастеру-приёмщику.</p>
+
+      <h2>Чем это отличается от «просто чат-бота»</h2>
+      <ul class="ticks">
+        <li>Цены только из вашего прайса — выдумывать не должен.</li>
+        <li>Не знает ответа — зовёт человека, а не сочиняет.</li>
+        <li>Заявка приходит одним сообщением: кто, что, когда, телефон.</li>
+        <li>Запуск под ваш бизнес — около 7 дней, 29 900 ₽ + 3 900 ₽/мес за сопровождение (<a href="../../index.html#price">тарифы</a>).</li>
+      </ul>
+
+      <h2>Чего он не делает</h2>
+      <p>Не приводит новых клиентов — только не теряет тех, кто уже написал. Не ставит диагнозы. Не заменяет живого администратора в сложных ситуациях.</p>
+
+      <h2>Нужен ли он именно вам</h2>
+      <p>Прикинуть, сколько заявок вы теряете вечером, можно в <a href="../../index.html#calc">калькуляторе</a> — там ваши цифры. Если выходит мало, бот вам не нужен, и калькулятор так и скажет. Подробный расчёт — в статье <a href="../zayavki-posle-20/">«Сколько заявок теряет клиника, салон или СТО после 20:00»</a>.</p>
+
+      <div class="card article__cta">
+        <h3>Попробуйте сломать демо</h3>
+        <p>/start → выберите нишу → задавайте самые неудобные вопросы. Демо работает на вымышленных данных. Если хотите такого бота под свою клинику, салон или СТО — нажмите в боте «Хочу такого бота».</p>
+        <p style="margin-top:14px"><a class="btn" href="https://t.me/ai_admin_serv_bot?start=article2" target="_blank" rel="noopener">Открыть демо в Telegram</a></p>
+      </div>
+      <p class="niche__more">Решения по нишам: <a class="btn btn--ghost btn--sm" href="../../salon.html">Салон красоты</a><a class="btn btn--ghost btn--sm" href="../../stomatologiya.html">Стоматология</a><a class="btn btn--ghost btn--sm" href="../../avtoservis.html">Автосервис</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">© 2026 AdminBot. Самозанятый (НПД). <a href="../../index.html">На главную</a> · <a href="../../articles/">Статьи</a> · <a href="../../salon.html">Салон красоты</a> · <a href="../../stomatologiya.html">Стоматология</a> · <a href="../../avtoservis.html">Автосервис</a></div>
+</footer>
+</body>
+</html>
