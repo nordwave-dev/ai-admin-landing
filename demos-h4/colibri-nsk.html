@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Демо-макет для Колибри (Новосибирск) — не официальный сайт</title>
+<meta name="description" content="Демонстрационный макет первого экрана, подготовленный для компании Колибри. Не является официальным сайтом компании.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧽</text></svg>">
+<meta name="theme-color" content="#1f5fd1">
+<style>:root{--bg:#f7f6f3;--ink:#1e1c19;--muted:#66605a;--accent:#2f5d8a;--accent2:#7fa6cc;--dark:#1c2f42;--card:#ffffff;--soft:#e6edf4}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:inherit}
+.demo{position:sticky;top:0;z-index:50;background:#facc15;color:#1c1917;border-bottom:2px solid #a16207;font-size:14px;line-height:1.35}
+.demo a{display:block;max-width:960px;margin:0 auto;padding:10px 16px;text-decoration:none}
+.demo b{display:inline-block;white-space:nowrap;background:#1c1917;color:#facc15;border-radius:6px;padding:1px 7px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-right:6px}
+.demo u{font-weight:700}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0 6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.brand span.ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--soft);font-size:20px}
+.brand small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.hero{padding:22px 0 34px}
+.hero h1{font-size:clamp(28px,7.2vw,48px);line-height:1.12;margin:10px 0 14px;letter-spacing:-.01em}
+.hero p.lead{font-size:17px;color:var(--muted);margin:0 0 18px;max-width:620px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.chips li{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:460px;padding:17px 20px;border-radius:16px;background:var(--accent);color:#fff;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 10px 24px -10px var(--accent)}
+.btn--tg{background:#229ED9;box-shadow:0 10px 24px -10px #229ED9}
+.btn small{font-weight:600;opacity:.9}
+.btns{display:grid;gap:12px}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+section h2{font-size:24px;margin:0 0 16px}
+.sec{padding:30px 0}
+.grid{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid rgba(127,127,127,.14);border-radius:18px;padding:18px}
+.card .i{font-size:26px}
+.card h3{margin:8px 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:12px}
+ol.steps li{counter-increment:s;display:flex;gap:14px;background:var(--card);border:1px solid rgba(127,127,127,.14);border-radius:18px;padding:16px}
+ol.steps li::before{content:counter(s);flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:800}
+ol.steps b{display:block;font-size:17px}
+ol.steps span{color:var(--muted);font-size:15px}
+.cta-box{background:var(--dark);color:#fff;border-radius:22px;padding:24px 18px;margin:10px 0 30px}
+.cta-box h2{margin-bottom:6px}
+.cta-box p{margin:0 0 16px;opacity:.85}
+.cta-box .btn{max-width:none}
+footer{padding:22px 0 34px;border-top:1px solid rgba(127,127,127,.18);font-size:13px;color:var(--muted)}
+footer .demo2{background:#facc15;color:#1c1917;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px}
+footer .demo2 a{font-weight:700}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}ol.steps{grid-template-columns:repeat(3,1fr)}.btns{grid-template-columns:1fr 1fr;max-width:720px}.hero{padding-top:40px}}
+
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.opt{border:1.5px solid rgba(127,127,127,.28);background:var(--card);border-radius:999px;padding:10px 14px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
+.opt.is-active{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.lbl{font-weight:700;font-size:15px;margin:0 0 8px}
+.fld__top{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px;margin-bottom:4px}
+.fld__top output{font-weight:800;color:var(--accent);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--accent);height:30px}
+.res{background:var(--soft);border-radius:14px;padding:14px;margin-top:10px}
+.res b{display:block;font-size:17px;margin-bottom:6px;color:var(--accent)}
+.res p{margin:0;font-size:15px}
+</style>
+</head>
+<body>
+<div class="demo" role="note"><a href="https://t.me/ai_admin_serv_bot?start=h4_demo_colibri-nsk" target="_blank" rel="noopener"><b>Демо-макет</b>ДЕМО-МАКЕТ · 1-й экран для Колибри · не является официальным сайтом · Полный сайт за 24ч — 4 900 ₽ · <u>Обсудить в Telegram →</u></a></div>
+<header class="wrap top">
+  <div class="brand"><span class="ic">🧽</span><div>Колибри<small>Клининг и грязезащитные ковры · Новосибирск</small></div></div>
+</header>
+<main>
+  <section class="hero"><div class="wrap">
+    <h1>Уборка помещений и аренда грязезащитных ковров в Новосибирске</h1>
+    <p class="lead">Компания «Колибри» работает с 2007 года: комплексная уборка помещений, уборка офисов и производственных площадей, аренда и обслуживание входных грязезащитных ковров. Договор заключается с организациями.</p>
+    <ul class="chips"><li>Новосибирск, ул. С. Шамшиных, 16</li><li>Работает с 2007 года</li><li>Уборка офисов и производств</li><li>Аренда ковров</li></ul>
+    <div class="btns">
+      <a class="btn" href="#zayavka">Оставить заявку</a>
+      <a class="btn btn--tg" href="#zayavka"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.3 11.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.6c.9-.3 1.7.2 1.4 1.7z"/></svg> Написать в Telegram</a>
+    </div>
+    <p class="note">Кнопки на этом демо-макете ведут к блоку «Как записаться» ниже.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Что мы делаем</h2>
+    <div class="grid"><div class="card"><div class="i">🏢</div><h3>Уборка офисов</h3><p>Комплексная уборка офисных помещений.</p></div><div class="card"><div class="i">🏭</div><h3>Производственные помещения</h3><p>Уборка производственных площадей и цехов.</p></div><div class="card"><div class="i">🚪</div><h3>Грязезащитные ковры</h3><p>Аренда входных ковров, регулярная замена и доставка.</p></div></div>
+  </div></section>
+
+  
+  <section class="sec" id="raschet"><div class="wrap">
+    <h2>Интерактивный расчёт заявки (демо)</h2>
+    <div class="card">
+      <p class="lbl">Что нужно сделать?</p>
+      <div class="opts" id="opts"><button type="button" class="opt is-active" data-t="Аренда грязезащитных ковров">Аренда грязезащитных ковров</button><button type="button" class="opt" data-t="Уборка офиса">Уборка офиса</button><button type="button" class="opt" data-t="Уборка производства">Уборка производства</button><button type="button" class="opt" data-t="Комплексная уборка">Комплексная уборка</button></div>
+      <div class="fld__top"><label for="area">Количество ковров, шт.</label><output id="o-area"></output></div>
+      <input type="range" id="area" min="1" max="20" step="1" value="2">
+      <p class="lbl" style="margin-top:14px">Когда нужно начать?</p>
+      <div class="opts" id="when"><button type="button" class="opt is-active" data-t="в ближайшие дни">в ближайшие дни</button><button type="button" class="opt" data-t="в течение недели">в течение недели</button><button type="button" class="opt" data-t="в течение месяца">в течение месяца</button></div>
+      <div class="res" aria-live="polite"><b>Черновик заявки для менеджера</b><p id="draft"></p></div>
+      <p class="note">Демо: стоимость здесь не рассчитывается — условия и цену согласует менеджер компании. Данные никуда не отправляются.</p>
+    </div>
+  </div></section>
+
+  <section class="sec" id="zayavka"><div class="wrap">
+    <h2>Как начать сотрудничество</h2>
+    <ol class="steps"><li><div><b>Оставьте заявку</b><span>Напишите, что нужно: уборка или аренда ковров.</span></div></li><li><div><b>Согласование</b><span>Специалист уточнит объём и условия.</span></div></li><li><div><b>Договор и работа</b><span>Услуги оказываются по договору.</span></div></li></ol>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="cta-box">
+      <h2>Оставить заявку</h2>
+      <p>На демо-макете кнопки показаны как пример. Полная версия свяжет их с Telegram, WhatsApp или телефоном компании Колибри.</p>
+      <a class="btn btn--tg" href="https://t.me/ai_admin_serv_bot?start=h4_demo_colibri-nsk" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.3 11.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.6c.9-.3 1.7.2 1.4 1.7z"/></svg> Хочу такой сайт — написать в Telegram</a>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap">
+  <div class="demo2"><b>Это демонстрационный макет, а не официальный сайт компании Колибри.</b> ДЕМО-МАКЕТ · 1-й экран для Колибри · не является официальным сайтом. Полный сайт за 24ч — 4 900 ₽. <a href="https://t.me/ai_admin_serv_bot?start=h4_demo_colibri-nsk" target="_blank" rel="noopener">Написать в Telegram</a></div>
+  Тексты составлены по открытой информации с сайта colibri-sib.ru. Цены и отзывы намеренно не указаны.
+</div></footer>
+<script>
+(function(){
+"use strict";
+var pick=function(sel){var b=document.querySelector(sel+' .is-active');return b?b.dataset.t:''};
+function upd(){
+  var a=+document.getElementById('area').value;
+  document.getElementById('o-area').textContent=a+' шт.';
+  document.getElementById('draft').textContent='«'+pick('#opts')+'», количество ковров около '+a+' шт., срок начала: '+pick('#when')+'. В полной версии такая заявка сразу приходит менеджеру '+'Колибри'+' в Telegram или WhatsApp.';
+}
+['#opts','#when'].forEach(function(sel){
+  document.querySelectorAll(sel+' .opt').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll(sel+' .opt').forEach(function(x){x.classList.remove('is-active')});b.classList.add('is-active');upd();});});
+});
+document.getElementById('area').addEventListener('input',upd);upd();
+})();
+</script>
+</body>
+</html>
