@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Демо-макет: предпросмотр B2B-базы для its.agency — не официальный сайт</title>
+<meta name="description" content="Персональный предпросмотр B2B-базы с MX-проверкой, подготовленный для its.agency. Не является официальным сайтом компании.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1d4ed8">
+<style>
+:root{--bg:#f7f8fb;--ink:#111827;--muted:#5b6472;--accent:#1d4ed8;--soft:#eff6ff;--line:#e5e7eb}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.demo{background:#facc15;color:#1c1917;border-bottom:2px solid #a16207;font-size:13.5px;line-height:1.35;padding:10px 16px}
+.demo--top{position:sticky;top:0;z-index:50}
+.demo b{display:inline-block;background:#1c1917;color:#facc15;border-radius:6px;padding:1px 7px;font-size:12px;letter-spacing:.04em;margin-right:4px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.hero{padding:22px 0 8px}
+.eyebrow{display:inline-block;background:var(--soft);color:var(--accent);font-weight:700;font-size:13px;border-radius:999px;padding:5px 12px}
+h1{font-size:clamp(23px,6.2vw,36px);line-height:1.15;margin:12px 0 10px;letter-spacing:-.01em}
+.lead{color:var(--muted);font-size:16px;margin:0 0 8px}
+h2{font-size:21px;margin:26px 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.kpi b{display:block;font-size:20px} .kpi span{font-size:11.5px;color:var(--muted)}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 6px 20px -14px rgba(0,0,0,.25)}
+.ok{display:inline-block;background:#dcfce7;color:#166534;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700;white-space:nowrap}
+.cards{display:grid;gap:10px}
+.rc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.rc h3{margin:0 0 2px;font-size:16.5px} .rc .meta{font-size:13px;color:var(--muted);margin-bottom:6px}
+.rc dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:14px} .rc dt{color:var(--muted)} .rc dd{margin:0;word-break:break-all}
+.rc a{color:var(--accent)}
+.scroll{overflow-x:auto;display:none}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff} th,td{padding:8px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top} th{font-size:12.5px;color:var(--muted)}
+@media (min-width:700px){ .cards{display:none} .scroll{display:block;border:1px solid var(--line);border-radius:16px} }
+.note{background:var(--soft);border:1px solid #bfdbfe;border-radius:14px;padding:10px 12px;font-size:14px;margin:12px 0 0}
+.fld{margin:0 0 14px}
+.fld__top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:600;font-size:15px;margin-bottom:4px}
+.fld__top output{font-weight:800;color:var(--accent);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--accent);height:30px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.res div{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
+.res b{display:block;font-size:22px} .res span{font-size:12px;color:var(--muted)}
+.res .main{grid-column:1/-1;background:#f0fdf4;border-color:#86efac} .res .main b{font-size:30px;color:#166534}
+.small{font-size:12.5px;color:var(--muted)}
+.cta{background:#111827;color:#fff;border-radius:20px;padding:20px 16px;margin:26px 0;text-align:center}
+.cta h2{margin:0 0 6px}
+.tariff{display:inline-block;background:#facc15;color:#1c1917;font-weight:800;border-radius:10px;padding:6px 12px;margin:4px 0 14px;font-size:14.5px;line-height:1.35}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border-radius:14px;background:#229ED9;color:#fff;font-weight:800;font-size:17px;text-decoration:none}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);border-top:1px solid var(--line);z-index:20;display:none}
+.sticky .btn{padding:13px;font-size:16px}
+@media (max-width:760px){ .sticky{display:block} body{padding-bottom:76px} }
+footer{padding:0 0 30px}
+.demo--bot{border:2px solid #a16207;border-radius:12px;margin-bottom:12px}
+footer p{font-size:12.5px;color:var(--muted);margin:0}
+</style>
+</head>
+<body>
+<div class="demo demo--top" role="note"><b>ДЕМО-МАКЕТ</b> · Персональный предпросмотр B2B-базы для its.agency · Не является официальным сайтом компании</div>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">📇 B2B-базы для агентств · Санкт-Петербург</span>
+    <h1>Предпросмотр B2B-базы для its.agency: 10 реальных компаний с MX-проверкой</h1>
+    <p class="lead">Фрагмент нашей проверенной выборки, собранной 13.12.2026 из открытых сайтов компаний. У каждой строки есть источник и дата проверки, домен почты проверен по MX (принимает почту). Ниша и город под задачи its.agency подбираются отдельно — это пример формата.</p>
+    <div class="kpis">
+      <div class="kpi"><b>10</b><span>строк в предпросмотре</span></div>
+      <div class="kpi"><b>10/10</b><span>MX проверен</span></div>
+      <div class="kpi"><b>10/10</b><span>сайты отвечали 200</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>📋 Фрагмент базы</h2>
+    <div class="cards"><div class="rc"><h3>1. center-detailing.ru</h3><div class="meta">детейлинг · Санкт-Петербург &nbsp;<span class="ok">✓ MX проверен</span></div><dl><dt>Сайт</dt><dd><a href="https://center-detailing.ru" target="_blank" rel="noopener nofollow">center-detailing.ru</a></dd><dt>E-mail</dt><dd>i***@center-detailing.ru</dd><dt>Телефон</dt><dd>—</dd><dt>MX</dt><dd class="small">mx2.beget.com</dd><dt>Источник</dt><dd><a href="https://center-detailing.ru/contacts/" target="_blank" rel="noopener nofollow">открыть</a></dd></dl></div><div class="rc"><h3>2. proff-remont.ru</h3><div class="meta">ремонт квартир · Москва &nbsp;<span class="ok">✓ MX проверен</span></div><dl><dt>Сайт</dt><dd><a href="https://proff-remont.ru" target="_blank" rel="noopener nofollow">proff-remont.ru</a></dd><dt>E-mail</dt><dd>i***@proff-remont.ru</dd><dt>Телефон</dt><dd>—</dd><dt>MX</dt><dd class="small">mail.proff-remont.ru</dd><dt>Источник</dt><dd><a href="https://proff-remont.ru/" target="_blank" rel="noopener nofollow">открыть</a></dd></dl></div><div class="rc"><h3>3. remont.io</h3><div class="meta">ремонт квартир · Москва &nbsp;<span class="ok">✓ MX проверен</span></div><dl><dt>Сайт</dt><dd><a href="https://remont.io" target="_blank" rel="noopener nofollow">remont.io</a></dd><dt>E-mail</dt><dd>i***@remont.io</dd><dt>Телефон</dt><dd>—</dd><dt>MX</dt><dd class="small">mx1.remont.io</dd><dt>Источник</dt><dd><a href="https://remont.io/kontakty/" target="_blank" rel="noopener nofollow">открыть</a></dd></dl></div><div class="rc"><h3>4. point-remont.ru</h3><div class="meta">ремонт квартир · Москва &nbsp;<span class="ok">✓ MX проверен</span></div><dl><dt>Сайт</dt><dd><a href="https://point-remont.ru" target="_blank" rel="noopener nofollow">point-remont.ru</a></dd><dt>E-mail</dt><dd>i***@point-remont.ru</dd><dt>Телефон</dt><dd>—</dd><dt>MX</dt><dd class="small">emx.mail.ru</dd><dt>Источник</dt><dd><a href="https://point-remont.ru/" target="_blank" rel="noopener nofollow">открыть</a></dd></dl></div><div class="rc"><h3>5. cleaning-moscow.ru</h3><div class="meta">клининг · Москва &nbsp;<span class="ok">✓ MX проверен</span></div><dl><dt>Сайт</dt><dd><a href="https://cleaning-moscow.ru" target="_blank" rel="noopener nofollow">cleaning-moscow.ru</a></dd><dt>E-mail</dt><dd>i***@cleaning-moscow.ru</dd><dt>Телефон</dt><dd>—</dd><dt>MX</dt><dd class="small">mx1.hosting.reg.ru</dd><dt>Источник</dt><dd><a href="https://cleaning-moscow.ru/kontakty/" target="_blank" rel="noopener nofollow">открыть</a></dd></dl></div><div class="rc"><h3>6. clinero.ru</h3><div class="meta">клининг · Москва &nbsp;<span class="ok">✓ MX проверен</span></div><dl><dt>Сайт</dt><dd><a href="https://clinero.ru" target="_blank" rel="noopener nofollow">clinero.ru</a></dd><dt>E-mail</dt><dd>h***@clinero.ru</dd><dt>Телефон</dt><dd>—</dd><dt>MX</dt><dd class="small">mail.clinero.ru</dd><dt>Источник</dt><dd><a href="https://clinero.ru/kontakty/" target="_blank" rel="noopener nofollow">открыть</a></dd></dl></div><div class="rc"><h3>7. Vikilini</h3><div class="meta">клининг · Россия &nbsp;<span class="ok">✓ MX проверен</span></div><dl><dt>Сайт</dt><dd><a href="https://vikilini.ru" target="_blank" rel="noopener nofollow">vikilini.ru</a></dd><dt>E-mail</dt><dd>o***@vikilini.ru</dd><dt>Телефон</dt><dd>—</dd><dt>MX</dt><dd class="small">mx1.hosting.reg.ru</dd><dt>Источник</dt><dd><a href="https://vikilini.ru/contact/" target="_blank" rel="noopener nofollow">открыть</a></dd></dl></div><div class="rc"><h3>8. cleantastic.ru</h3><div class="meta">химчистка · Ростов-на-Дону &nbsp;<span class="ok">✓ MX проверен</span></div><dl><dt>Сайт</dt><dd><a href="https://cleantastic.ru" target="_blank" rel="noopener nofollow">cleantastic.ru</a></dd><dt>E-mail</dt><dd>i***@cleantastic.ru</dd><dt>Телефон</dt><dd>—</dd><dt>MX</dt><dd class="small">mx1.hosting.reg.ru</dd><dt>Источник</dt><dd><a href="https://cleantastic.ru/contacts" target="_blank" rel="noopener nofollow">открыть</a></dd></dl></div><div class="rc"><h3>9. chistka-mebeli.ru</h3><div class="meta">химчистка · Москва &nbsp;<span class="ok">✓ MX проверен</span></div><dl><dt>Сайт</dt><dd><a href="https://chistka-mebeli.ru" target="_blank" rel="noopener nofollow">chistka-mebeli.ru</a></dd><dt>E-mail</dt><dd>i***@chistka-mebeli.ru</dd><dt>Телефон</dt><dd>—</dd><dt>MX</dt><dd class="small">mx1.ipipe.ru</dd><dt>Источник</dt><dd><a href="https://chistka-mebeli.ru/" target="_blank" rel="noopener nofollow">открыть</a></dd></dl></div><div class="rc"><h3>10. lenbytservis.ru</h3><div class="meta">ремонт техники · Россия &nbsp;<span class="ok">✓ MX проверен</span></div><dl><dt>Сайт</dt><dd><a href="https://lenbytservis.ru" target="_blank" rel="noopener nofollow">lenbytservis.ru</a></dd><dt>E-mail</dt><dd>l***@gmail.com</dd><dt>Телефон</dt><dd>—</dd><dt>MX</dt><dd class="small">gmail-smtp-in.l.google.com</dd><dt>Источник</dt><dd><a href="https://lenbytservis.ru/contacts/" target="_blank" rel="noopener nofollow">открыть</a></dd></dl></div></div>
+    <div class="scroll"><table>
+      <thead><tr><th>№</th><th>Компания</th><th>Ниша</th><th>Город</th><th>Сайт</th><th>E-mail</th><th>Телефон</th><th>MX</th></tr></thead>
+      <tbody><tr><td>1</td><td><b>center-detailing.ru</b></td><td>детейлинг</td><td>Санкт-Петербург</td><td><a href="https://center-detailing.ru" target="_blank" rel="noopener nofollow">center-detailing.ru</a></td><td>i***@center-detailing.ru</td><td>—</td><td><span class="ok">✓ MX</span><br><span class="small">mx2.beget.com</span></td></tr><tr><td>2</td><td><b>proff-remont.ru</b></td><td>ремонт квартир</td><td>Москва</td><td><a href="https://proff-remont.ru" target="_blank" rel="noopener nofollow">proff-remont.ru</a></td><td>i***@proff-remont.ru</td><td>—</td><td><span class="ok">✓ MX</span><br><span class="small">mail.proff-remont.ru</span></td></tr><tr><td>3</td><td><b>remont.io</b></td><td>ремонт квартир</td><td>Москва</td><td><a href="https://remont.io" target="_blank" rel="noopener nofollow">remont.io</a></td><td>i***@remont.io</td><td>—</td><td><span class="ok">✓ MX</span><br><span class="small">mx1.remont.io</span></td></tr><tr><td>4</td><td><b>point-remont.ru</b></td><td>ремонт квартир</td><td>Москва</td><td><a href="https://point-remont.ru" target="_blank" rel="noopener nofollow">point-remont.ru</a></td><td>i***@point-remont.ru</td><td>—</td><td><span class="ok">✓ MX</span><br><span class="small">emx.mail.ru</span></td></tr><tr><td>5</td><td><b>cleaning-moscow.ru</b></td><td>клининг</td><td>Москва</td><td><a href="https://cleaning-moscow.ru" target="_blank" rel="noopener nofollow">cleaning-moscow.ru</a></td><td>i***@cleaning-moscow.ru</td><td>—</td><td><span class="ok">✓ MX</span><br><span class="small">mx1.hosting.reg.ru</span></td></tr><tr><td>6</td><td><b>clinero.ru</b></td><td>клининг</td><td>Москва</td><td><a href="https://clinero.ru" target="_blank" rel="noopener nofollow">clinero.ru</a></td><td>h***@clinero.ru</td><td>—</td><td><span class="ok">✓ MX</span><br><span class="small">mail.clinero.ru</span></td></tr><tr><td>7</td><td><b>Vikilini</b></td><td>клининг</td><td>Россия</td><td><a href="https://vikilini.ru" target="_blank" rel="noopener nofollow">vikilini.ru</a></td><td>o***@vikilini.ru</td><td>—</td><td><span class="ok">✓ MX</span><br><span class="small">mx1.hosting.reg.ru</span></td></tr><tr><td>8</td><td><b>cleantastic.ru</b></td><td>химчистка</td><td>Ростов-на-Дону</td><td><a href="https://cleantastic.ru" target="_blank" rel="noopener nofollow">cleantastic.ru</a></td><td>i***@cleantastic.ru</td><td>—</td><td><span class="ok">✓ MX</span><br><span class="small">mx1.hosting.reg.ru</span></td></tr><tr><td>9</td><td><b>chistka-mebeli.ru</b></td><td>химчистка</td><td>Москва</td><td><a href="https://chistka-mebeli.ru" target="_blank" rel="noopener nofollow">chistka-mebeli.ru</a></td><td>i***@chistka-mebeli.ru</td><td>—</td><td><span class="ok">✓ MX</span><br><span class="small">mx1.ipipe.ru</span></td></tr><tr><td>10</td><td><b>lenbytservis.ru</b></td><td>ремонт техники</td><td>Россия</td><td><a href="https://lenbytservis.ru" target="_blank" rel="noopener nofollow">lenbytservis.ru</a></td><td>l***@gmail.com</td><td>—</td><td><span class="ok">✓ MX</span><br><span class="small">gmail-smtp-in.l.google.com</span></td></tr></tbody>
+    </table></div>
+    <div class="note">🔒 В предпросмотре e-mail показаны в виде <code>i***@domain.ru</code>, телефоны частично скрыты. <b>В полной выгрузке Excel — открытые MX-валидные email + прямые TG ЛПР</b> (если Telegram указан на сайте компании).</div>
+  </section>
+
+  <section>
+    <h2>⏱ Калькулятор: сколько часов экономит готовая база</h2>
+    <div class="box">
+      <div class="fld"><div class="fld__top"><label for="r-n">Сколько контактов нужно</label><output id="o-n"></output></div>
+        <input type="range" id="r-n" min="50" max="1000" step="50" value="200"></div>
+      <div class="fld"><div class="fld__top"><label for="r-m">Минут на ручной поиск и проверку 1 контакта</label><output id="o-m"></output></div>
+        <input type="range" id="r-m" min="2" max="20" step="1" value="6"></div>
+      <div class="fld"><div class="fld__top"><label for="r-c">Стоимость часа SDR / менеджера, ₽</label><output id="o-c"></output></div>
+        <input type="range" id="r-c" min="200" max="2000" step="50" value="500"></div>
+      <div class="res" aria-live="polite">
+        <div><b id="o-manual"></b><span>часов ручного сбора</span></div>
+        <div><b id="o-ready"></b><span>часов на проверку готовой базы</span></div>
+        <div class="main"><span>экономия времени SDR</span><b id="o-save"></b><span id="o-money"></span></div>
+      </div>
+      <p class="small" style="margin:10px 0 0">Формула: контакты × минут на контакт ÷ 60; на проверку готовой базы заложено 0,5 часа. Ползунки стартуют с условных значений для примера — поставьте свои. Стоимость часа — ваша оценка, не данные its.agency.</p>
+    </div>
+  </section>
+
+  <section class="cta" id="try">
+    <h2>Получить базу под сегмент its.agency?</h2>
+    <p style="margin:0 0 6px;opacity:.85">Напишите нишу и город — пришлём тестовую выборку 25 строк бесплатно, в открытом виде.</p>
+    <div class="tariff">от 4 900 ₽ за 200 MX-валидных контактов / 9 900 ₽ за 500 контактов, тест 25 строк бесплатно</div>
+    <a class="btn" href="https://t.me/ai_admin_serv_bot?start=h5_base_demo" target="_blank" rel="noopener">Запросить тестовые 25 строк в Telegram</a>
+  </section>
+</main>
+<div class="sticky"><a class="btn" href="https://t.me/ai_admin_serv_bot?start=h5_base_demo" target="_blank" rel="noopener">Тестовые 25 строк бесплатно</a></div>
+<footer class="wrap">
+  <div class="demo demo--bot" role="note"><b>ДЕМО-МАКЕТ</b> · Персональный предпросмотр B2B-базы для its.agency · Не является официальным сайтом компании</div>
+  <p>Демонстрационный макет подготовлен сервисом AdminBot. Название «its.agency» используется только для персонализации показа. В таблице — только публичные контакты организаций с их сайтов, частично скрытые для приватности.</p>
+</footer>
+<script>
+(function(){
+"use strict";
+var rn=document.getElementById("r-n"),rm=document.getElementById("r-m"),rc=document.getElementById("r-c");
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return Math.round(n).toLocaleString("ru-RU")};
+var f1=function(n){return (Math.round(n*10)/10).toLocaleString("ru-RU")};
+function calc(){
+  var n=+rn.value,m=+rm.value,c=+rc.value;
+  var manual=n*m/60, ready=0.5, save=Math.max(0,manual-ready);
+  $("o-n").textContent=fmt(n);$("o-m").textContent=m+" мин";$("o-c").textContent=fmt(c)+" ₽";
+  $("o-manual").textContent=f1(manual)+" ч";$("o-ready").textContent=f1(ready)+" ч";
+  $("o-save").textContent="≈ "+f1(save)+" ч";
+  $("o-money").textContent="≈ "+fmt(save*c)+" ₽ времени сотрудника";
+}
+[rn,rm,rc].forEach(function(x){x.addEventListener("input",calc)});calc();
+})();
+</script>
+</body>
+</html>

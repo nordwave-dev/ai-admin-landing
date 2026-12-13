@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Демо-макет: закрытие смены и учёт табака/угля для Сплетни Бар — не официальный сайт</title>
+<meta name="description" content="Персональное демо закрытия смены в Telegram, подготовленное для Сплетни Бар. Не является официальным сайтом компании.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#7c2d12">
+<style>
+:root{--bg:#f7f8fb;--ink:#111827;--muted:#5b6472;--accent:#b45309;--soft:#fffbeb;--line:#e5e7eb}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.demo{background:#facc15;color:#1c1917;border-bottom:2px solid #a16207;font-size:13.5px;line-height:1.35;padding:10px 16px}
+.demo--top{position:sticky;top:0;z-index:50}
+.demo b{display:inline-block;background:#1c1917;color:#facc15;border-radius:6px;padding:1px 7px;font-size:12px;letter-spacing:.04em;margin-right:4px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.hero{padding:22px 0 8px}
+.eyebrow{display:inline-block;background:var(--soft);color:var(--accent);font-weight:700;font-size:13px;border-radius:999px;padding:5px 12px}
+.tag{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:6px;padding:0 6px;font-size:11px;font-weight:800;letter-spacing:.03em;vertical-align:middle;margin-left:4px}
+h1{font-size:clamp(23px,6.2vw,36px);line-height:1.15;margin:12px 0 10px;letter-spacing:-.01em}
+.lead{color:var(--muted);font-size:16px;margin:0 0 8px}
+h2{font-size:21px;margin:26px 0 12px}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 6px 20px -14px rgba(0,0,0,.25)}
+.grp{font-weight:800;font-size:14px;color:var(--accent);margin:14px 0 8px;text-transform:uppercase;letter-spacing:.03em}
+.grp:first-child{margin-top:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f label{display:block;font-size:13.5px;font-weight:600;margin-bottom:4px}
+.f input{width:100%;padding:12px 10px;font-size:18px;font-weight:700;border:1.5px solid var(--line);border-radius:12px;text-align:right;background:#fffdf5}
+.f small{display:block;color:var(--muted);font-size:11.5px;margin-top:3px}
+details.adv{margin:14px 0 2px} details.adv summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:14px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:13.5px;cursor:pointer;color:var(--muted);font-weight:600}
+.chip.is-active{border-color:var(--accent);color:#fff;background:var(--accent)}
+.verdict{border-radius:14px;padding:12px 14px;font-weight:600;margin:0 0 10px}
+.v-bad{background:#fee2e2;color:#991b1b} .v-ok{background:#dcfce7;color:#166534} .v-sur{background:#fef3c7;color:#92400e}
+.scroll{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:14px} table.cmp td,table.cmp th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right} table.cmp td:first-child,table.cmp th:first-child{text-align:left}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
+.stat{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:12px 10px}
+.stat b{display:block;font-size:21px} .stat span{font-size:12px;color:var(--muted)}
+.stat.bad{background:#fff5f5;border-color:#fca5a5} .stat.bad b{color:#b91c1c}
+.stat.ok{background:#f0fdf4;border-color:#86efac} .stat.ok b{color:#166534}
+.tg{max-width:420px;margin:10px auto;border-radius:22px;padding:12px 10px;background:linear-gradient(180deg,#a9c7e8,#8fb0d4)}
+.tg__h{text-align:center;color:#1f3b57;font-weight:700;font-size:13px;margin:2px 0 8px}
+.bub{background:#fff;border-radius:14px;border-bottom-left-radius:4px;padding:10px 12px;font-size:14.5px;white-space:pre-line;box-shadow:0 1px 2px rgba(0,0,0,.12);word-break:break-word}
+.bub .tm{display:block;text-align:right;font-size:11px;color:#94a3b8}
+.small{font-size:12.5px;color:var(--muted)}
+.steps{display:grid;gap:8px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px 10px 44px;position:relative;font-size:15px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.cta{background:#111827;color:#fff;border-radius:20px;padding:20px 16px;margin:26px 0;text-align:center}
+.cta h2{margin:0 0 6px}
+.tariff{display:inline-block;background:#facc15;color:#1c1917;font-weight:800;border-radius:10px;padding:6px 12px;margin:4px 0 14px;font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border-radius:14px;background:#229ED9;color:#fff;font-weight:800;font-size:17px;text-decoration:none}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);border-top:1px solid var(--line);z-index:20;display:none}
+.sticky .btn{padding:13px;font-size:16px}
+@media (max-width:760px){ .sticky{display:block} body{padding-bottom:76px} }
+footer{padding:0 0 30px}
+.demo--bot{border:2px solid #a16207;border-radius:12px;margin-bottom:12px}
+footer p{font-size:12.5px;color:var(--muted);margin:0}
+</style>
+</head>
+<body>
+<div class="demo demo--top" role="note"><b>ДЕМО-МАКЕТ</b> · Персональное демо для Сплетни Бар · Не является официальным сайтом компании</div>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">💨 кальянная · Екатеринбург</span>
+    <h1>Закрытие смены и учёт табака/угля для Сплетни Бар в Telegram за 60 секунд</h1>
+    <p class="lead">Кальянщик в конце смены вводит в бот остатки табака и угля и выручку нал/безнал. Бот сам считает расход, сверяет его с нормами и кассой и сразу присылает владельцу отчёт. Ниже — тренажёр: поменяйте цифры и посмотрите, как меняется расчёт.</p>
+    <p class="small">Все значения в полях помечены <span class="tag">ПРИМЕР</span> — это условные цифры для демонстрации, а не данные Сплетни Бар.</p>
+  </section>
+
+  <section>
+    <h2>🧾 Тренажёр закрытия смены</h2>
+    <div class="box">
+      <div class="presets" id="presets">
+        <button type="button" class="chip is-active" data-p="demo">Пример: есть недостача</button>
+        <button type="button" class="chip" data-p="ok">Пример: смена сходится</button>
+        <button type="button" class="chip" data-p="busy">Пример: большая смена</button>
+      </div>
+
+      <div class="grp">🍃 Табак, граммы <span class="tag">ПРИМЕР</span></div>
+      <div class="grid2">
+        <div class="f"><label for="f-ts">Остаток на начало смены, г</label><input type="number" id="f-ts" min="0" step="5" inputmode="decimal"><small>пример</small></div>
+        <div class="f"><label for="f-te">Остаток на конец смены, г</label><input type="number" id="f-te" min="0" step="5" inputmode="decimal"><small>пример</small></div>
+      </div>
+
+      <div class="grp">🔥 Уголь, пачки <span class="tag">ПРИМЕР</span></div>
+      <div class="grid2">
+        <div class="f"><label for="f-cs">Остаток на начало смены, пачек</label><input type="number" id="f-cs" min="0" step="1" inputmode="decimal"><small>пример</small></div>
+        <div class="f"><label for="f-ce">Остаток на конец смены, пачек</label><input type="number" id="f-ce" min="0" step="1" inputmode="decimal"><small>пример</small></div>
+      </div>
+
+      <div class="grp">💰 Выручка и кальяны <span class="tag">ПРИМЕР</span></div>
+      <div class="grid2">
+        <div class="f"><label for="f-cash">Выручка наличными, ₽</label><input type="number" id="f-cash" min="0" step="100" inputmode="numeric"><small>пример</small></div>
+        <div class="f"><label for="f-card">Выручка безнал, ₽</label><input type="number" id="f-card" min="0" step="100" inputmode="numeric"><small>пример</small></div>
+      </div>
+      <div class="grid2" style="margin-top:10px">
+        <div class="f"><label for="f-bowls">Кальянов пробито по кассе, шт</label><input type="number" id="f-bowls" min="0" step="1" inputmode="numeric"><small>пример</small></div>
+        <div class="f"><label for="f-cpp">Кубиков в одной пачке угля</label><input type="number" id="f-cpp" min="1" step="1" inputmode="numeric"><small>пример</small></div>
+      </div>
+
+      <details class="adv">
+        <summary>Нормы и цены (пример — можно поставить свои)</summary>
+        <div class="grid2" style="margin-top:10px">
+          <div class="f"><label for="f-norm">Норма табака на кальян, г</label><input type="number" id="f-norm" min="1" step="1" inputmode="decimal"><small>пример</small></div>
+          <div class="f"><label for="f-cnorm">Норма угля на кальян, кубиков</label><input type="number" id="f-cnorm" min="0" step="1" inputmode="decimal"><small>пример</small></div>
+          <div class="f"><label for="f-price">Цена кальяна, ₽</label><input type="number" id="f-price" min="1" step="50" inputmode="numeric"><small>пример</small></div>
+          <div class="f"><label for="f-tprice">Цена табака за 100 г, ₽</label><input type="number" id="f-tprice" min="0" step="50" inputmode="numeric"><small>пример</small></div>
+        </div>
+        <div class="f" style="margin-top:10px"><label for="f-pprice">Цена пачки угля, ₽</label><input type="number" id="f-pprice" min="0" step="10" inputmode="numeric"><small>пример</small></div>
+      </details>
+      <p class="small" style="margin:12px 0 0">Факт расхода = остаток на начало минус остаток на конец смены. Нормы по умолчанию в примере: 20 г табака и 3 кубика угля на кальян.</p>
+    </div>
+  </section>
+
+  <section aria-live="polite">
+    <h2>📊 Мгновенный расчёт расхождения</h2>
+    <div class="box">
+      <div id="verdict" class="verdict"></div>
+      <div class="scroll">
+      <table class="cmp">
+        <thead><tr><th>Позиция</th><th>По норме</th><th>Факт</th><th>Расхождение</th></tr></thead>
+        <tbody>
+          <tr><td>Табак, г</td><td id="t-exp"></td><td id="t-fact"></td><td id="t-diff"></td></tr>
+          <tr><td>Уголь, кубиков</td><td id="c-exp"></td><td id="c-fact"></td><td id="c-diff"></td></tr>
+          <tr><td>Выручка, ₽</td><td id="r-exp"></td><td id="r-fact"></td><td id="r-diff"></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="stats">
+        <div class="stat" id="s-rev"><b id="v-rev"></b><span>выручка за смену: нал + безнал</span></div>
+        <div class="stat" id="s-cost"><b id="v-cost"></b><span>себестоимость недостачи (табак + уголь)</span></div>
+        <div class="stat" id="s-bowls"><b id="v-bowls"></b><span>эквивалент непробитых кальянов (по табаку)</span></div>
+        <div class="stat" id="s-lost"><b id="v-lost"></b><span>недополученная выручка (оценка)</span></div>
+      </div>
+      <p class="small" id="rev-note" style="margin:8px 0 0"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>📲 Готовый отчёт владельцу в Telegram</h2>
+    <p class="small">Так выглядит сообщение, которое владелец Сплетни Бар получал бы сразу после закрытия смены. Обновляется при каждом изменении полей.</p>
+    <div class="tg">
+      <div class="tg__h">🤖 Учёт смен · Сплетни Бар (демо)</div>
+      <div class="bub" id="report"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Как это работает в Сплетни Бар</h2>
+    <ol class="steps">
+      <li>Кальянщик открывает бота в Telegram и вводит остатки табака (г) и угля (пачки) на начало смены.</li>
+      <li>В конце смены вводит остатки на конец и выручку нал/безнал — около 60 секунд.</li>
+      <li>Бот считает расход, сравнивает с нормами и кассой и присылает владельцу отчёт с расхождениями.</li>
+    </ol>
+  </section>
+
+  <section class="cta" id="try">
+    <h2>Запустить учёт смен для Сплетни Бар?</h2>
+    <p style="margin:0 0 6px;opacity:.85">Настроим нормы табака и угля под ваше заведение.</p>
+    <div class="tariff">Запуск 14 900 ₽ + 2 900 ₽/мес, тест 7 дней</div>
+    <a class="btn" href="https://t.me/ai_admin_serv_bot?start=lp_hookah_demo" target="_blank" rel="noopener">Обсудить запуск в Telegram</a>
+  </section>
+</main>
+<div class="sticky"><a class="btn" href="https://t.me/ai_admin_serv_bot?start=lp_hookah_demo" target="_blank" rel="noopener">Обсудить запуск · тест 7 дней</a></div>
+<footer class="wrap">
+  <div class="demo demo--bot" role="note"><b>ДЕМО-МАКЕТ</b> · Персональное демо для Сплетни Бар · Не является официальным сайтом компании</div>
+  <p>Демонстрационный макет подготовлен сервисом AdminBot. Название «Сплетни Бар» используется только для персонализации показа. Цифры в тренажёре условные. Данные из полей никуда не отправляются. Это учётный инструмент для бизнеса, а не реклама табачной продукции.</p>
+</footer>
+<script>
+(function(){
+"use strict";
+var NAME="Сплетни Бар";
+var KEYS=["ts","te","cs","ce","cash","card","bowls","cpp","norm","cnorm","price","tprice","pprice"];
+var PRESETS={
+ demo:{ts:2500,te:1980,cs:8,ce:5,cash:9600,card:15600,bowls:21,cpp:72,norm:20,cnorm:3,price:1200,tprice:1500,pprice:450},
+ ok:{ts:2500,te:2080,cs:8,ce:7,cash:9600,card:15600,bowls:21,cpp:72,norm:20,cnorm:3,price:1200,tprice:1500,pprice:450},
+ busy:{ts:3200,te:2090,cs:12,ce:6,cash:21600,card:36000,bowls:48,cpp:72,norm:20,cnorm:3,price:1200,tprice:1500,pprice:450}
+};
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return Math.round(n).toLocaleString("ru-RU")};
+var f1=function(n){return (Math.round(n*10)/10).toLocaleString("ru-RU")};
+var rub=function(n){return fmt(n)+" ₽"};
+function num(k){var v=parseFloat(String($("f-"+k).value).replace(",","."));return isFinite(v)&&v>=0?v:0;}
+function calc(d){
+  var factT=Math.max(0,d.ts-d.te), factP=Math.max(0,d.cs-d.ce);
+  var cpp=d.cpp>0?d.cpp:1, factC=factP*cpp;
+  var expT=d.bowls*d.norm, expC=d.bowls*d.cnorm;
+  var diffT=factT-expT, diffC=factC-expC;
+  var shortT=Math.max(0,diffT), shortC=Math.max(0,diffC);
+  var rev=d.cash+d.card, expRev=d.bowls*d.price, diffRev=rev-expRev;
+  var cost=shortT*d.tprice/100+shortC/cpp*d.pprice;
+  var unrecT=d.norm>0?shortT/d.norm:0;
+  return {factT:factT,factP:factP,factC:factC,expT:expT,expC:expC,diffT:diffT,diffC:diffC,shortT:shortT,shortC:shortC,
+    rev:rev,expRev:expRev,diffRev:diffRev,cost:cost,unrecT:unrecT,lostRev:unrecT*d.price,
+    surplusT:Math.max(0,-diffT),surplusC:Math.max(0,-diffC),badStart:(d.te>d.ts)||(d.ce>d.cs)};
+}
+function plural(n,a,b,c){n=Math.abs(Math.round(n));var m10=n%10,m100=n%100;return m10===1&&m100!==11?a:(m10>=2&&m10<=4&&(m100<10||m100>=20)?b:c);}
+function sgn(n,unit){var a=Math.round(n*10)/10;return a===0?"0 "+unit:(a>0?"−":"+")+f1(Math.abs(a))+" "+unit;}
+function sgnR(n){var a=Math.round(n);return a===0?"0 ₽":(a>0?"+":"−")+fmt(Math.abs(a))+" ₽";}
+function render(){
+  var d={};KEYS.forEach(function(k){d[k]=num(k)});
+  var r=calc(d);
+  $("t-exp").textContent=fmt(r.expT);$("t-fact").textContent=fmt(r.factT);$("t-diff").innerHTML="<b>"+sgn(r.diffT,"г")+"</b>";
+  $("c-exp").textContent=fmt(r.expC);$("c-fact").textContent=fmt(r.factC);$("c-diff").innerHTML="<b>"+sgn(r.diffC,"шт")+"</b>";
+  $("r-exp").textContent=fmt(r.expRev);$("r-fact").textContent=fmt(r.rev);$("r-diff").innerHTML="<b>"+sgnR(r.diffRev)+"</b>";
+  $("v-rev").textContent=rub(r.rev);
+  $("v-cost").textContent=rub(r.cost);
+  $("v-bowls").textContent="≈ "+f1(r.unrecT);
+  $("v-lost").textContent="≈ "+rub(r.lostRev);
+  var bad=r.shortT>0||r.shortC>0;
+  ["s-cost","s-bowls","s-lost"].forEach(function(id){$(id).className="stat "+(bad?"bad":"ok")});
+  $("s-rev").className="stat";
+  var v=$("verdict");
+  if(r.badStart){v.className="verdict v-sur";v.textContent="ℹ️ Остаток на конец больше, чем на начало — проверьте ввод или приход товара в течение смены.";}
+  else if(bad){v.className="verdict v-bad";
+    var parts=[];if(r.shortT>0)parts.push(f1(r.shortT)+" г табака");if(r.shortC>0)parts.push(f1(r.shortC)+" "+plural(r.shortC,"кубик","кубика","кубиков")+" угля ("+f1(r.shortC/(d.cpp>0?d.cpp:1))+" пачки)");
+    v.textContent="⚠️ Смена не сходится: расход больше нормы на "+parts.join(" и ")+" — себестоимость ≈ "+rub(r.cost)+".";}
+  else if(r.surplusT>0||r.surplusC>0){v.className="verdict v-sur";v.textContent="ℹ️ Расход меньше нормы: возможно, забивали меньше нормы или остатки посчитаны неточно — стоит уточнить у смены.";}
+  else {v.className="verdict v-ok";v.textContent="✅ Смена сходится: расход совпадает с нормами.";}
+  var note="Выручка "+rub(r.rev)+" (нал "+rub(d.cash)+" + безнал "+rub(d.card)+") при цене кальяна "+rub(d.price)+" — это ≈ "+f1(d.price>0?r.rev/d.price:0)+" оплаченных кальянов; по кассе пробито "+fmt(d.bowls)+".";
+  if(Math.abs(r.diffRev)>=d.price&&d.price>0) note+=" Разница с кассой ≈ "+rub(Math.abs(r.diffRev))+" — проверьте скидки, бар, дозабивки или ошибки в чеках.";
+  $("rev-note").textContent=note;
+  var L=["📊 "+NAME+" — смена закрыта","",
+    "💰 Выручка: "+rub(r.rev)+" (нал "+rub(d.cash)+" · безнал "+rub(d.card)+")",
+    "🧾 Кальянов по кассе: "+fmt(d.bowls),
+    "🍃 Табак: "+fmt(d.ts)+" → "+fmt(d.te)+" г, расход "+fmt(r.factT)+" г; по норме "+fmt(r.expT)+" г → "+sgn(r.diffT,"г"),
+    "🔥 Уголь: "+f1(d.cs)+" → "+f1(d.ce)+" пачек, расход "+f1(r.factP)+" "+plural(r.factP,"пачка","пачки","пачек")+" ("+fmt(r.factC)+" шт); по норме "+fmt(r.expC)+" шт → "+sgn(r.diffC,"шт")];
+  if(r.badStart) L.push("","ℹ️ Проверьте остатки: на конец указано больше, чем на начало.");
+  else if(bad){
+    L.push("","💸 Себестоимость недостачи: "+rub(r.cost));
+    if(r.unrecT>=0.5) L.push("⚠️ Похоже на ~"+f1(r.unrecT)+" непробитых кальянов → недополученная выручка ≈ "+rub(r.lostRev));
+  } else if(r.surplusT>0||r.surplusC>0) L.push("","ℹ️ Расход ниже нормы — проверьте остатки.");
+  else L.push("","✅ Расхождений нет.");
+  L.push("","ДЕМО-МАКЕТ: цифры — пример, не данные "+NAME+". В рабочем режиме отчёт приходит владельцу после каждого закрытия смены.");
+  var rep=$("report");rep.textContent=L.join("\n");
+  var t=new Date();var tm=document.createElement("span");tm.className="tm";tm.textContent=String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0");rep.appendChild(tm);
+}
+function setAll(p){KEYS.forEach(function(k){$("f-"+k).value=p[k]});render();}
+KEYS.forEach(function(k){$("f-"+k).addEventListener("input",function(){render();
+  document.querySelectorAll("#presets .chip").forEach(function(c){c.classList.remove("is-active")});});});
+document.querySelectorAll("#presets .chip").forEach(function(b){b.addEventListener("click",function(){
+  document.querySelectorAll("#presets .chip").forEach(function(c){c.classList.remove("is-active")});b.classList.add("is-active");
+  setAll(PRESETS[b.dataset.p]);});});
+setAll(PRESETS.demo);
+window.__H3_PERSONAL=calc;
+})();
+</script>
+</body>
+</html>
