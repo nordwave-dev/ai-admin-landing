@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор потерь бизнеса на пропущенных и ночных заявках — онлайн | AdminBot</title>
+  <meta name="description" content="Бесплатный онлайн-калькулятор: сколько выручки теряет стоматология, салон красоты или автосервис на обращениях после 20:00 и пропущенных заявках — в месяц и в год, и за сколько окупится ИИ-администратор в Telegram.">
+  <meta name="keywords" content="калькулятор потерь бизнеса, пропущенные заявки, ночные заявки, потерянные клиенты, окупаемость чат-бота, ИИ-администратор">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="AdminBot">
+  <link rel="canonical" href="https://nordwave-dev.github.io/ai-admin-landing/kalkulyator-poter.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AdminBot">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://nordwave-dev.github.io/ai-admin-landing/kalkulyator-poter.html">
+  <meta property="og:title" content="Калькулятор потерь на пропущенных и ночных заявках">
+  <meta property="og:description" content="Посчитайте за 30 секунд, сколько выручки уходит на обращениях после 20:00 и пропущенных звонках, и когда окупится ИИ-администратор.">
+  <meta property="og:image" content="https://nordwave-dev.github.io/ai-admin-landing/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Калькулятор потерь на пропущенных и ночных заявках">
+  <meta name="twitter:description" content="Потери в месяц и в год + срок окупаемости ИИ-администратора по вашим цифрам.">
+  <meta name="twitter:image" content="https://nordwave-dev.github.io/ai-admin-landing/og-image.png">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%89%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .tool-hero{padding:40px 0 8px;text-align:center}
+    .tool-hero h1{font-size:clamp(28px,6vw,46px)}
+    .tool-hero .lead{max-width:760px;margin:0 auto 12px}
+    .crumbs{font-size:14px;color:var(--mut);margin:0 0 14px}
+    .calc{padding-top:20px}
+    .niches-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 20px}
+    .niches-pick input{position:absolute;opacity:0;width:1px;height:1px}
+    .niches-pick label{display:block;text-align:center;margin:0;padding:11px 6px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:600;font-size:15px;color:var(--mut);cursor:pointer}
+    .niches-pick input:checked+label{border-color:var(--pri);color:var(--pri);background:#eef2ff}
+    .niches-pick input:focus-visible+label{outline:2px solid var(--pri);outline-offset:2px}
+    .numrow{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:center}
+    .numrow input[type=number]{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;font-family:inherit}
+    .hint{display:block;color:var(--mut);font-size:13px;font-weight:400;margin-top:6px}
+    .formula-box{max-width:960px;margin:0 auto}
+    .formula-box p{margin:6px 0}
+    .lnk{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+    @media (max-width:400px){.wrap{padding:0 14px}.res b{font-size:26px}.numrow{grid-template-columns:1fr 96px}}
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Калькулятор потерь бизнеса на пропущенных и ночных заявках","url":"https://nordwave-dev.github.io/ai-admin-landing/kalkulyator-poter.html","description":"Онлайн-калькулятор потерь выручки на обращениях после 20:00 и пропущенных заявках для стоматологий, салонов красоты, автосервисов и других услуг; оценка окупаемости ИИ-администратора.","applicationCategory":"BusinessApplication","operatingSystem":"Any (браузер)","browserRequirements":"Требуется JavaScript","inLanguage":"ru","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"},"publisher":{"@type":"Organization","name":"AdminBot","url":"https://nordwave-dev.github.io/ai-admin-landing/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Как калькулятор считает потери?","acceptedAnswer":{"@type":"Answer","text":"Потери в месяц = обращения в месяц × доля обращений после 20:00 или пропущенных × доля обращений, которые стали бы клиентами при быстром ответе × средний чек. Потери в год = потери в месяц × 12. Это оценка по вашим вводным, а не гарантия."}},{"@type":"Question","name":"Почему учитывается не 100% обращений без ответа?","acceptedAnswer":{"@type":"Answer","text":"Часть клиентов перезвонит сама или дождётся ответа утром. Поэтому калькулятор умножает обращения без ответа на долю тех, кто записался бы при быстром ответе (по умолчанию 20%, можно изменить)."}},{"@type":"Question","name":"Как считается окупаемость ИИ-администратора?","acceptedAnswer":{"@type":"Answer","text":"Берём тариф «Старт»: запуск 29 900 ₽ и сопровождение 3 900 ₽/мес. Допускаем, что бот возвращает около 70% потерянной выручки — это наше допущение, а не обещание. Срок окупаемости = 29 900 ₽ ÷ (возвращённая выручка − 3 900 ₽)."}},{"@type":"Question","name":"Можно ли проверить расчёт на своём бизнесе?","acceptedAnswer":{"@type":"Answer","text":"Да. Откройте демо ИИ-администратора в Telegram и задайте вопросы так, как их задают ваши клиенты. Демо бесплатное."}}]}</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="index.html">🤖 <b>AdminBot</b></a>
+    <nav class="nav__links"><a href="index.html">ИИ-администратор</a><a href="landing24.html">Лендинг за 24 часа</a><a href="stoimost-saita.html">Стоимость сайта</a><a href="guides.html">Гайды</a><a href="#faq">FAQ</a></nav>
+    <a class="btn btn--sm" href="https://t.me/ai_admin_serv_bot?start=seo_loss" target="_blank" rel="noopener">Демо в Telegram</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Главная</a> › <a href="guides.html">Гайды</a> › Калькулятор потерь</p>
+      <p class="eyebrow">Бесплатный онлайн-инструмент для малого бизнеса</p>
+      <h1>Калькулятор потерь на пропущенных и ночных заявках</h1>
+      <p class="lead">Выберите нишу и подставьте свои цифры — сразу увидите, сколько выручки уходит в месяц и в год на обращениях после 20:00 и пропущенных заявках, и за сколько окупится ИИ-администратор.</p>
+    </div>
+  </section>
+
+  <section class="calc" id="calc">
+    <div class="wrap">
+      <div class="calc__box">
+        <form class="calc__form" id="loss-form" onsubmit="return false" autocomplete="off">
+          <div class="field">
+            <span id="lbl-niche" style="display:block;font-weight:600;font-size:15px;margin-bottom:10px">Ваша ниша</span>
+            <div class="niches-pick" role="radiogroup" aria-labelledby="lbl-niche">
+              <input type="radio" name="niche" id="n-dent" value="dent" checked><label for="n-dent">🦷 Стоматология</label>
+              <input type="radio" name="niche" id="n-salon" value="salon"><label for="n-salon">💇‍♀️ Салон красоты</label>
+              <input type="radio" name="niche" id="n-auto" value="auto"><label for="n-auto">🚗 Автосервис</label>
+              <input type="radio" name="niche" id="n-other" value="other"><label for="n-other">🧰 Другая услуга</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-month">Обращений в месяц (звонки, сообщения, заявки) <b id="o-month"></b></label>
+            <div class="numrow">
+              <input type="range" id="c-month" min="10" max="3000" step="10" value="300" aria-label="Обращений в месяц">
+              <input type="number" id="n-month" min="1" max="100000" step="1" inputmode="numeric" value="300" aria-label="Обращений в месяц, число">
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-off">Доля обращений после 20:00 или пропущенных <b id="o-off"></b></label>
+            <input type="range" id="c-off" min="0" max="100" step="1" value="30" aria-label="Доля обращений после 20:00 или пропущенных, %">
+            <span class="hint">Если не знаете — посмотрите в журнале звонков или статистике мессенджера за неделю.</span>
+          </div>
+          <div class="field">
+            <label for="c-check">Средний чек <b id="o-check"></b></label>
+            <div class="numrow">
+              <input type="range" id="c-check" min="300" max="60000" step="100" value="6000" aria-label="Средний чек, рублей">
+              <input type="number" id="n-check" min="1" max="10000000" step="100" inputmode="numeric" value="6000" aria-label="Средний чек, число">
+            </div>
+            <span class="hint" id="niche-hint">Стартовое значение для стоматологии — пример, замените на свой средний чек.</span>
+          </div>
+          <div class="field">
+            <label for="c-conv">Доля обращений, которые стали бы клиентами при быстром ответе <b id="o-conv"></b></label>
+            <input type="range" id="c-conv" min="5" max="80" step="1" value="20" aria-label="Конверсия обращения в клиента, %">
+            <span class="hint">Допущение: не каждый, кто не дождался ответа, стал бы клиентом. По умолчанию 20%.</span>
+          </div>
+        </form>
+        <div class="calc__res" aria-live="polite">
+          <div class="res"><span>Обращений без ответа</span><b id="r-missed">—</b><small>в месяц: после 20:00 или пропущенные</small></div>
+          <div class="res res--hot"><span>Потери выручки в месяц</span><b id="r-lost">—</b><small id="r-lost-note">&nbsp;</small></div>
+          <div class="res res--hot"><span>Потери выручки в год</span><b id="r-year">—</b><small>потери в месяц × 12</small></div>
+          <div class="res"><span>ИИ-администратор может вернуть (≈70%)</span><b id="r-back">—</b><small>за вычетом сопровождения 3 900 ₽/мес: <i id="r-net">—</i></small></div>
+          <div class="res res--ok"><span>Запуск «Старт» 29 900 ₽ окупится за</span><b id="r-pay">—</b><small id="r-pay-note">&nbsp;</small></div>
+          <a class="btn btn--block" href="https://t.me/ai_admin_serv_bot?start=seo_loss" target="_blank" rel="noopener">Попробовать демо ИИ-администратора в Telegram</a>
+        </div>
+      </div>
+      <p class="note">Оценка по вашим вводным, не гарантия результата. Доля «возвращённых» заявок (70%) — наше допущение, а не обещание.</p>
+    </div>
+  </section>
+
+  <section class="niche__body">
+    <div class="wrap formula-box">
+      <h2>Как считается</h2>
+      <div class="formula">потери в месяц = обращения в месяц × доля после 20:00 или пропущенных × доля ставших бы клиентами × средний чек
+потери в год   = потери в месяц × 12
+окупаемость   = 29 900 ₽ ÷ (потери в месяц × 70% − 3 900 ₽/мес)</div>
+      <p>Тарифы ИИ-администратора — как на <a href="index.html#price">главной странице</a>: «Старт» — 29 900 ₽ запуск + 3 900 ₽/мес сопровождение; «Про» — 49 900 ₽ запуск + 6 900 ₽/мес.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="faq niche__body">
+    <div class="wrap">
+      <h2>Частые вопросы</h2>
+      <details><summary>Как калькулятор считает потери?</summary><p>Потери в месяц = обращения в месяц × доля обращений после 20:00 или пропущенных × доля обращений, которые стали бы клиентами при быстром ответе × средний чек. Потери в год = потери в месяц × 12. Это оценка по вашим вводным, а не гарантия.</p></details>
+      <details><summary>Почему учитывается не 100% обращений без ответа?</summary><p>Часть клиентов перезвонит сама или дождётся ответа утром. Поэтому калькулятор умножает обращения без ответа на долю тех, кто записался бы при быстром ответе (по умолчанию 20%, можно изменить).</p></details>
+      <details><summary>Как считается окупаемость ИИ-администратора?</summary><p>Берём тариф «Старт»: запуск 29 900 ₽ и сопровождение 3 900 ₽/мес. Допускаем, что бот возвращает около 70% потерянной выручки — это наше допущение, а не обещание. Срок окупаемости = 29 900 ₽ ÷ (возвращённая выручка − 3 900 ₽).</p></details>
+      <details><summary>Можно ли проверить расчёт на своём бизнесе?</summary><p>Да. Откройте демо ИИ-администратора в Telegram и задайте вопросы так, как их задают ваши клиенты. Демо бесплатное.</p></details>
+      <div class="lnk">
+        <a class="btn btn--ghost btn--sm" href="index.html">🤖 ИИ-администратор</a>
+        <a class="btn btn--ghost btn--sm" href="landing24.html">🌐 Лендинг за 24 часа</a>
+        <a class="btn btn--ghost btn--sm" href="stoimost-saita.html">🧮 Стоимость лендинга</a>
+        <a class="btn btn--ghost btn--sm" href="guides.html">📚 Гайды</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">© 2026 AdminBot. Самозанятый (НПД). <a href="index.html">На главную</a> · <a href="landing24.html">Лендинг за 24 часа</a> · <a href="stoimost-saita.html">Калькулятор стоимости лендинга</a> · <a href="guides.html">Гайды</a> · <a href="articles/">Статьи</a></div>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var LAUNCH = 29900, MONTHLY = 3900, RECOVER = 0.7;
+  var PRESET = { dent: { check: 6000, label: "стоматологии" }, salon: { check: 2500, label: "салона красоты" }, auto: { check: 5000, label: "автосервиса" }, other: { check: 3000, label: "услуги" } };
+  function $(id) { return document.getElementById(id); }
+  var fmt = function (n) { return Math.round(n).toLocaleString("ru-RU"); };
+  var rub = function (n) { return fmt(n) + "\u00a0₽"; };
+  function clamp(v, lo, hi) { v = Number(v); if (!isFinite(v)) v = lo; return Math.min(hi, Math.max(lo, v)); }
+  var month = $("c-month"), nMonth = $("n-month"), off = $("c-off"), check = $("c-check"), nCheck = $("n-check"), conv = $("c-conv");
+  if (!month) return;
+  var checkEdited = false;
+
+  function calc(m, offPct, chk, convPct) {
+    var missed = m * offPct / 100;
+    var lost = missed * convPct / 100 * chk;
+    var back = lost * RECOVER;
+    var net = back - MONTHLY;
+    return { missed: missed, lost: lost, year: lost * 12, clients: missed * convPct / 100, back: back, net: net, days: net > 0 ? LAUNCH / net * 30 : null };
+  }
+
+  function syncPair(range, num, fromNum) {
+    if (fromNum) {
+      var v = clamp(num.value, +num.min, +num.max);
+      range.value = clamp(v, +range.min, +range.max);
+      return v;
+    }
+    num.value = range.value;
+    return +range.value;
+  }
+
+  function render() {
+    var m = clamp(nMonth.value, 1, 100000);
+    var c = clamp(nCheck.value, 1, 10000000);
+    var o = +off.value, v = +conv.value;
+    $("o-month").textContent = fmt(m);
+    $("o-off").textContent = o + "%";
+    $("o-check").textContent = rub(c);
+    $("o-conv").textContent = v + "%";
+    var r = calc(m, o, c, v);
+    $("r-missed").textContent = "≈ " + fmt(r.missed);
+    $("r-lost").textContent = rub(r.lost);
+    $("r-lost-note").textContent = "≈ " + fmt(r.clients) + " клиентов × " + rub(c);
+    $("r-year").textContent = rub(r.year);
+    $("r-back").textContent = rub(r.back);
+    $("r-net").textContent = (r.net >= 0 ? "+" : "−") + rub(Math.abs(r.net)) + "/мес";
+    var pay = $("r-pay"), note = $("r-pay-note");
+    if (r.days === null) { pay.textContent = "не окупится"; note.textContent = "при таких цифрах возвращённая выручка меньше стоимости сопровождения"; }
+    else if (r.days < 1) { pay.textContent = "меньше суток"; note.textContent = "по выручке, с учётом платы за сопровождение"; }
+    else if (r.days <= 45) { pay.textContent = "≈ " + Math.round(r.days) + " дн."; note.textContent = "по выручке, с учётом платы за сопровождение"; }
+    else { pay.textContent = "≈ " + (Math.round(r.days / 30 * 10) / 10).toLocaleString("ru-RU") + " мес."; note.textContent = "по выручке, с учётом платы за сопровождение"; }
+  }
+
+  month.addEventListener("input", function () { syncPair(month, nMonth, false); render(); });
+  nMonth.addEventListener("input", function () { if (nMonth.value !== "") { syncPair(month, nMonth, true); render(); } });
+  nMonth.addEventListener("change", function () { nMonth.value = clamp(nMonth.value, 1, 100000); syncPair(month, nMonth, true); render(); });
+  check.addEventListener("input", function () { checkEdited = true; syncPair(check, nCheck, false); render(); });
+  nCheck.addEventListener("input", function () { checkEdited = true; if (nCheck.value !== "") { syncPair(check, nCheck, true); render(); } });
+  nCheck.addEventListener("change", function () { nCheck.value = clamp(nCheck.value, 1, 10000000); syncPair(check, nCheck, true); render(); });
+  off.addEventListener("input", render);
+  conv.addEventListener("input", render);
+
+  var radios = document.querySelectorAll('input[name="niche"]');
+  Array.prototype.forEach.call(radios, function (r) {
+    r.addEventListener("change", function () {
+      if (!r.checked) return;
+      var p = PRESET[r.value];
+      if (!checkEdited) { check.value = p.check; nCheck.value = p.check; $("niche-hint").textContent = "Стартовое значение для " + p.label + " — пример, замените на свой средний чек."; }
+      else { $("niche-hint").textContent = "Ваш средний чек. При выборе ниши он больше не меняется автоматически."; }
+      render();
+    });
+  });
+  render();
+  window.__LOSS_CALC = calc;
+})();
+</script>
+</body>
+</html>
