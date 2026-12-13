@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Астра Таро — карта дня Таро онлайн в Telegram и число судьбы 2027 | бесплатно</title>
+  <meta name="description" content="Выберите одну из 3 закрытых карт Таро и получите бесплатную карту дня с расшифровкой в Telegram-боте «Астра Таро». Расчёт числа судьбы и личного года 2027 по дате рождения. Сервис для самопознания и развлечения.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://nordwave-dev.github.io/ai-admin-landing/tarot.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://nordwave-dev.github.io/ai-admin-landing/tarot.html">
+  <meta property="og:title" content="Астра Таро — карта дня и число судьбы 2027 в Telegram">
+  <meta property="og:description" content="Выберите карту прямо на странице и получите полную расшифровку бесплатно в Telegram.">
+  <meta property="og:image" content="https://nordwave-dev.github.io/ai-admin-landing/assets/astra-avatar.jpg">
+  <meta name="theme-color" content="#120d1f">
+  <style>
+    :root{--bg:#120d1f;--card:#1e1633;--gold:#e8c27a;--gold2:#f6dfae;--txt:#f3ecff;--muted:#bfb3d6;--line:#3a2c5c}
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#2a1d4a 0%,var(--bg) 60%);color:var(--txt);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+    .wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+    .hero{text-align:center}
+    .avatar{width:132px;height:165px;object-fit:cover;object-position:50% 30%;border-radius:18px;border:2px solid var(--gold);box-shadow:0 8px 30px rgba(0,0,0,.45)}
+    h1{font-size:26px;line-height:1.25;margin:14px 0 8px}
+    h1 span{color:var(--gold)}
+    .lead{color:var(--muted);margin:0 0 18px}
+    h2{font-size:21px;margin:34px 0 10px;color:var(--gold2)}
+    h3{font-size:17px;margin:0 0 6px}
+    a{color:var(--gold2)}
+    .pick{background:rgba(30,22,51,.75);border:1px solid var(--line);border-radius:20px;padding:18px 12px 16px;text-align:center}
+    .pick p.hint{margin:0 0 14px;color:var(--muted)}
+    .cards{display:flex;gap:10px;justify-content:center;perspective:1000px}
+    .tcard{flex:1 1 0;max-width:118px;aspect-ratio:2/3.1;border:0;padding:0;background:transparent;cursor:pointer;position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.3,1);-webkit-tap-highlight-color:transparent}
+    .tcard:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;border-radius:12px}
+    .tcard.flipped{transform:rotateY(180deg)}
+    .tcard.dim{opacity:.55}
+    .face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+    .back{background:repeating-linear-gradient(45deg,#2b1f4d 0 8px,#33255c 8px 16px);border:2px solid var(--gold);box-shadow:inset 0 0 0 5px #1a1230,0 6px 16px rgba(0,0,0,.4)}
+    .back b{font-size:30px;color:var(--gold);text-shadow:0 0 12px rgba(232,194,122,.6)}
+    .back i{font-style:normal;font-size:13px;color:var(--gold2);margin-top:6px}
+    .front{transform:rotateY(180deg);background:linear-gradient(160deg,#fbf3df,#e9d3a0);border:2px solid #b98d3e;color:#2a1d10;padding:6px}
+    .front .em{font-size:38px;line-height:1}
+    .front .nm{font-weight:700;font-size:14px;margin-top:6px;line-height:1.2}
+    .result{display:none;margin-top:16px;text-align:left;background:#160f28;border:1px solid var(--gold);border-radius:14px;padding:14px}
+    .result.show{display:block;animation:fade .4s ease}
+    @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .result .kw{color:var(--gold);font-size:14px;margin:0 0 6px}
+    .cta{display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#f1cf8a,#d9a64e);color:#241806;font-weight:700;font-size:17px;line-height:1.3;padding:15px 16px;border-radius:14px;margin:14px 0 8px;box-shadow:0 6px 20px rgba(217,166,78,.35)}
+    .cta.secondary{background:transparent;color:var(--gold2);border:1px solid var(--gold);box-shadow:none;font-size:15px;padding:12px}
+    .chan{text-align:center;margin:6px 0 0;font-size:15px}
+    .grid{display:grid;gap:12px}
+    .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+    .box p{margin:0;color:var(--muted)}
+    .price{color:var(--gold);font-weight:700;white-space:nowrap}
+    ol.steps{padding-left:20px;color:var(--muted)}
+    details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+    summary{cursor:pointer;font-weight:600}
+    details p{margin:8px 0 0;color:var(--muted)}
+    .note{font-size:14px;color:var(--muted);border-left:3px solid var(--gold);padding-left:12px;margin-top:26px}
+    footer{margin-top:28px;font-size:13px;color:#8f83a8;text-align:center}
+    @media (min-width:600px){h1{font-size:32px}.avatar{width:160px;height:200px}.cards{gap:18px}.tcard{max-width:140px}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Как получить карту дня Таро онлайн бесплатно?", "acceptedAnswer": {"@type": "Answer", "text": "Откройте Telegram-бота «Астра Таро» @astra_taro_day_bot и нажмите «Старт». Бесплатная карта дня доступна раз в сутки, число судьбы по дате рождения тоже рассчитывается бесплатно."}},
+      {"@type": "Question", "name": "Как рассчитать число судьбы?", "acceptedAnswer": {"@type": "Answer", "text": "Сложите все цифры даты рождения и сводите сумму к одной цифре. Например, 14.03.1995: 1+4+0+3+1+9+9+5 = 32, 3+2 = 5 — число судьбы 5. В боте достаточно прислать дату в формате ДД.ММ.ГГГГ."}},
+      {"@type": "Question", "name": "Что такое личный год 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Это число, которое в нумерологии описывает главную тему года для человека. Его считают по дню и месяцу рождения и цифрам 2027 года."}},
+      {"@type": "Question", "name": "Сколько стоят расклады?", "acceptedAnswer": {"@type": "Answer", "text": "Карта дня и число судьбы — бесплатно. Глубокий расклад из 3 карт на любовь или деньги — 50 Telegram Stars, Матрица судьбы и прогноз на 2027 — 100 Stars, VIP на 30 дней — 250 Stars."}},
+      {"@type": "Question", "name": "Это точные предсказания?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Таро и нумерология здесь — инструмент для самопознания, размышления и развлечения, а не замена решениям и консультациям специалистов."}}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <img class="avatar" src="assets/astra-avatar.jpg" width="640" height="1137" alt="Астра — AI-персонаж сервиса «Астра Таро», держит три карты Таро" fetchpriority="high" decoding="async">
+      <h1>Астра Таро · <span>карта дня</span> и число судьбы 2027</h1>
+      <p class="lead">Выберите одну из трёх закрытых карт — и узнайте, какую подсказку она несёт именно сегодня.</p>
+    </header>
+
+    <section class="pick" aria-labelledby="pick-title">
+      <h2 id="pick-title" style="margin-top:0">Выберите свою карту</h2>
+      <p class="hint">Нажмите на ту карту, которая притягивает взгляд ✨</p>
+      <div class="cards" role="group" aria-label="Три закрытые карты Таро">
+        <button class="tcard" type="button" data-i="0" aria-label="Карта 1, закрыта">
+          <span class="face back"><b>✦</b><i>1</i></span>
+          <span class="face front" aria-hidden="true"><span class="em" data-em></span><span class="nm" data-nm></span></span>
+        </button>
+        <button class="tcard" type="button" data-i="1" aria-label="Карта 2, закрыта">
+          <span class="face back"><b>✦</b><i>2</i></span>
+          <span class="face front" aria-hidden="true"><span class="em" data-em></span><span class="nm" data-nm></span></span>
+        </button>
+        <button class="tcard" type="button" data-i="2" aria-label="Карта 3, закрыта">
+          <span class="face back"><b>✦</b><i>3</i></span>
+          <span class="face front" aria-hidden="true"><span class="em" data-em></span><span class="nm" data-nm></span></span>
+        </button>
+      </div>
+      <div class="result" id="result" aria-live="polite">
+        <h3 id="r-title"></h3>
+        <p class="kw" id="r-kw"></p>
+        <p id="r-text" style="margin:0"></p>
+        <a class="cta" href="https://t.me/astra_taro_day_bot?start=src_web_tarot" rel="noopener">🔮 Получить полную расшифровку бесплатно в Telegram</a>
+        <p class="chan">Ежедневная общая карта дня — в канале <a href="https://t.me/astra_taro_day" rel="noopener">@astra_taro_day</a></p>
+      </div>
+      <noscript><p>Для интерактивного выбора включите JavaScript или сразу откройте бота: <a href="https://t.me/astra_taro_day_bot?start=src_web_tarot">@astra_taro_day_bot</a></p></noscript>
+    </section>
+
+    <p style="margin-top:18px"><a class="cta secondary" href="https://t.me/astra_taro_day_bot?start=src_web_tarot" rel="noopener">🔮 Открыть «Астра Таро» в Telegram</a></p>
+
+    <h2>Карта дня Таро онлайн в Telegram</h2>
+    <p>Карта дня — одна карта из колоды Таро (78 карт: 22 Старших и 56 Младших Арканов), которую вытягивают утром или перед важным решением. Её читают не как точное предсказание, а как тему дня и мягкий совет: на чём сосредоточиться, чего не торопить, как поступить в отношениях или с деньгами.</p>
+    <ol class="steps">
+      <li>Откройте бота <a href="https://t.me/astra_taro_day_bot?start=src_web_tarot" rel="noopener">@astra_taro_day_bot</a> и нажмите «Старт».</li>
+      <li>Выберите «Карта дня» — бот откроет вашу личную карту с трактовкой.</li>
+      <li>Прочитайте совет по любви и деньгам и выберите одну мысль на день.</li>
+    </ol>
+
+    <h2>Число судьбы и личный год 2027</h2>
+    <p>Число судьбы в нумерологии считают по дате рождения: складывают все её цифры и сводят сумму к одной цифре (иногда оставляют 11 или 22). Например, 14.03.1995 → 1+4+0+3+1+9+9+5 = 32 → 3+2 = <b>5</b>. Личный год 2027 показывает главную тему наступающего года: его считают по дню и месяцу рождения и цифрам 2027 года.</p>
+    <p>В боте достаточно прислать дату рождения в формате <b>ДД.ММ.ГГГГ</b> — бесплатное число судьбы придёт сразу, а полный разбор (квадрат Пифагора, сильные стороны и прогноз личного года на 2027) доступен отдельно.</p>
+
+    <h2>Что бесплатно, а что стоит Telegram Stars</h2>
+    <div class="grid">
+      <div class="box"><h3>🃏 Карта дня и 🔢 число судьбы — <span class="price">бесплатно</span></h3><p>Личная карта дня раз в сутки и расчёт числа судьбы по дате рождения.</p></div>
+      <div class="box"><h3>❤️ Расклад на любовь / 💰 на деньги — <span class="price">50 ⭐</span></h3><p>Глубокий расклад из 3 карт: прошлое (или ситуация), настоящее (или препятствие), будущее и совет.</p></div>
+      <div class="box"><h3>🔢 Матрица судьбы / 2027 — <span class="price">100 ⭐</span></h3><p>Полный разбор: число судьбы, квадрат Пифагора и прогноз личного года на 2027.</p></div>
+      <div class="box"><h3>👑 VIP на 30 дней — <span class="price">250 ⭐</span></h3><p>Безлимитные глубокие расклады и разборы Матрицы судьбы на 30 дней.</p></div>
+    </div>
+    <p style="color:var(--muted)">Оплата проходит прямо в чате Telegram через Telegram Stars, без сторонних платёжных сайтов.</p>
+
+    <h2>Частые вопросы</h2>
+    <details open><summary>Как получить карту дня Таро онлайн бесплатно?</summary><p>Откройте <a href="https://t.me/astra_taro_day_bot?start=src_web_tarot" rel="noopener">@astra_taro_day_bot</a> и нажмите «Старт». Бесплатная карта дня доступна раз в сутки.</p></details>
+    <details><summary>Нужна ли регистрация?</summary><p>Нет, достаточно Telegram. Бот не просит телефон или почту.</p></details>
+    <details><summary>Как рассчитать число судьбы?</summary><p>Сложите все цифры даты рождения и сводите сумму к одной цифре. Или просто пришлите дату в формате ДД.ММ.ГГГГ боту.</p></details>
+    <details><summary>Сколько стоят глубокие расклады?</summary><p>Расклад на любовь или деньги — 50 ⭐, Матрица судьбы и прогноз на 2027 — 100 ⭐, VIP на 30 дней — 250 ⭐.</p></details>
+    <details><summary>Можно получить бесплатный расклад?</summary><p>Да: в боте есть реферальная программа — пригласите друзей и получите дополнительный расклад.</p></details>
+    <details><summary>Где смотреть общую карту дня каждый день?</summary><p>В Telegram-канале <a href="https://t.me/astra_taro_day" rel="noopener">Астра Таро · Карта дня</a>.</p></details>
+
+    <p class="note">«Астра Таро» — сервис для самопознания и развлечения. Трактовки карт и нумерологические расчёты не являются точными предсказаниями и не заменяют консультации врачей, психологов, юристов или финансовых специалистов. Для лиц старше 18 лет.</p>
+    <footer>Астра Таро · <a href="https://t.me/astra_taro_day_bot?start=src_web_tarot" rel="noopener">бот в Telegram</a> · <a href="https://t.me/astra_taro_day" rel="noopener">канал</a></footer>
+  </main>
+
+  <script>
+  (function () {
+    var deck = [
+      {em: "☀️", nm: "Солнце", kw: "радость · успех · ясность", t: "Карта света и уверенности: день подходит для открытых разговоров и шагов, которые давно откладывались."},
+      {em: "🌙", nm: "Верховная Жрица", kw: "интуиция · тайна · мудрость", t: "Ответ уже есть внутри вас. Сегодня полезнее прислушаться к себе, чем к чужим советам."},
+      {em: "🪄", nm: "Маг", kw: "воля · мастерство · инициатива", t: "У вас есть все ресурсы для задуманного. Карта советует действовать и заявить о себе."},
+      {em: "👑", nm: "Императрица", kw: "изобилие · творчество · забота", t: "Всё, что вы взращиваете с любовью, приносит плоды. День хорош для заботы о себе и близких."},
+      {em: "🏇", nm: "Колесница", kw: "победа · воля · движение", t: "Движение вперёд через самоконтроль. Держите фокус — и цель станет ближе."},
+      {em: "🦁", nm: "Сила", kw: "мужество · терпение · сострадание", t: "Мягкая сила сильнее давления. Терпение и доброта сегодня работают лучше спора."},
+      {em: "🎡", nm: "Колесо Фортуны", kw: "судьба · перемены · удача", t: "Цикл меняется. Будьте открыты новым возможностям, но не полагайтесь только на везение."},
+      {em: "🏺", nm: "Умеренность", kw: "баланс · терпение · гармония", t: "Спокойствие и мера дают лучший результат. Не спешите и найдите золотую середину."},
+      {em: "🌍", nm: "Мир", kw: "завершение · целостность · гармония", t: "Этап подходит к завершению. Хороший момент подвести итоги и выйти на новый уровень."},
+      {em: "🏮", nm: "Отшельник", kw: "поиск · мудрость · уединение", t: "Немного тишины поможет услышать себя. Ответы приходят, когда становится спокойно."},
+      {em: "🃟", nm: "Шут", kw: "начало · свобода · спонтанность", t: "Новое начало и лёгкость. Первый шаг в неизвестность сейчас безопаснее, чем кажется."},
+      {em: "💞", nm: "Влюблённые", kw: "любовь · выбор · гармония", t: "Важный выбор лучше делать сердцем, но честно с самим собой."}
+    ];
+    // перемешиваем и раздаём 3 разные карты
+    for (var i = deck.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".tcard"));
+    var chosen = false;
+    var result = document.getElementById("result");
+    cards.forEach(function (btn, idx) {
+      var c = deck[idx];
+      btn.querySelector("[data-em]").textContent = c.em;
+      btn.querySelector("[data-nm]").textContent = c.nm;
+      btn.addEventListener("click", function () {
+        if (chosen) return;
+        chosen = true;
+        btn.classList.add("flipped");
+        btn.setAttribute("aria-label", "Карта " + (idx + 1) + ": " + c.nm);
+        cards.forEach(function (o) { if (o !== btn) { o.classList.add("dim"); o.disabled = true; } });
+        document.getElementById("r-title").textContent = c.em + " Ваша карта — " + c.nm;
+        document.getElementById("r-kw").textContent = c.kw;
+        document.getElementById("r-text").textContent = c.t + " Это лишь короткий тизер: полная расшифровка с советом по любви и деньгам — бесплатно в боте.";
+        setTimeout(function () {
+          result.classList.add("show");
+          try { result.scrollIntoView({behavior: "smooth", block: "nearest"}); } catch (e) {}
+        }, 450);
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
