@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Демо-макет ИИ-администратора для ZetAuto (Санкт-Петербург) — не официальный сайт</title>
+<meta name="description" content="Персональное демо ИИ-администратора, подготовленное для ZetAuto. Не является официальным сайтом компании.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔧</text></svg>">
+<meta name="theme-color" content="#1d4ed8">
+<style>
+:root{--bg:#f7f8fb;--ink:#111827;--muted:#5b6472;--accent:#1d4ed8;--soft:#eff6ff;--line:#e5e7eb}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.demo{background:#facc15;color:#1c1917;border-bottom:2px solid #a16207;font-size:13.5px;line-height:1.35;padding:10px 16px}
+.demo--top{position:sticky;top:0;z-index:50}
+.demo b{display:inline-block;background:#1c1917;color:#facc15;border-radius:6px;padding:1px 7px;font-size:12px;letter-spacing:.04em;margin-right:4px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.hero{padding:22px 0 8px}
+.eyebrow{display:inline-block;background:var(--soft);color:var(--accent);font-weight:700;font-size:13px;border-radius:999px;padding:5px 12px}
+h1{font-size:clamp(24px,6.4vw,38px);line-height:1.15;margin:12px 0 10px;letter-spacing:-.01em}
+.lead{color:var(--muted);font-size:16px;margin:0 0 8px}
+h2{font-size:21px;margin:26px 0 12px}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 6px 20px -14px rgba(0,0,0,.25)}
+.qs{display:grid;gap:8px;margin:0 0 12px}
+.q{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
+.q.is-active{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.chat{background:linear-gradient(180deg,#d6e6f5,#c3d7ec);border-radius:18px;padding:10px;min-height:180px}
+.chat__h{text-align:center;color:#1f3b57;font-weight:700;font-size:13px;margin:2px 0 8px}
+.msg{max-width:86%;padding:9px 12px;border-radius:14px;margin:6px 0;font-size:15px;box-shadow:0 1px 2px rgba(0,0,0,.12);white-space:pre-line}
+.msg--u{background:#e1ffc7;margin-left:auto;border-bottom-right-radius:4px}
+.msg--b{background:#fff;border-bottom-left-radius:4px}
+.msg .tm{display:block;text-align:right;font-size:11px;color:#94a3b8;margin-top:2px}
+.cap{background:#fff;border-radius:14px;padding:10px;margin:8px 0 2px}
+.cap label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.cap .row{display:flex;gap:6px}
+.cap input{flex:1;min-width:0;padding:11px 10px;font-size:16px;border:1.5px solid var(--line);border-radius:10px}
+.cap button{border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;font-size:15px;padding:0 14px;cursor:pointer}
+.cap small{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+.hint{color:var(--muted);font-size:14px;text-align:center;padding:26px 8px}
+.fld{margin:0 0 14px}
+.fld__top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:600;font-size:15px;margin-bottom:4px}
+.fld__top output{font-weight:800;color:var(--accent);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--accent);height:30px}
+.res{background:var(--soft);border-radius:14px;padding:14px;text-align:center}
+.res span{font-size:13px;color:var(--muted)}
+.res b{display:block;font-size:30px;color:var(--accent);margin:2px 0}
+.small{font-size:12.5px;color:var(--muted)}
+.cta{background:#111827;color:#fff;border-radius:20px;padding:20px 16px;margin:26px 0;text-align:center}
+.cta h2{margin:0 0 6px}
+.tariff{display:inline-block;background:#facc15;color:#1c1917;font-weight:800;border-radius:10px;padding:6px 12px;margin:4px 0 14px;font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border-radius:14px;background:#229ED9;color:#fff;font-weight:800;font-size:17px;text-decoration:none}
+footer{padding:0 0 30px}
+.demo--bot{border:2px solid #a16207;border-radius:12px;margin-bottom:12px}
+footer p{font-size:12.5px;color:var(--muted);margin:0}
+</style>
+</head>
+<body>
+<div class="demo demo--top" role="note"><b>ДЕМО-МАКЕТ</b> · Персональное демо ИИ-администратора для ZetAuto · Не является официальным сайтом компании</div>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">🔧 автосервис · Санкт-Петербург</span>
+    <h1>Как ИИ-администратор отвечает клиентам ZetAuto в 23:15</h1>
+    <p class="lead">Нажмите на типичный вечерний вопрос — и посмотрите, как бот отвечает клиентам «ZetAuto» сразу, в любое время, и предлагает записаться на завтра. Это демонстрация: диалог примерный, адрес и услуги взяты с открытого сайта компании, цены не указаны.</p>
+  </section>
+
+  <section>
+    <h2>💬 Попробуйте сами: задайте вопрос</h2>
+    <div class="box">
+      <div class="qs" id="qs"><button type="button" class="q" data-i="0">Нужен шиномонтаж, хочу записаться</button><button type="button" class="q" data-i="1">Сколько стоит ремонт подвески?</button><button type="button" class="q" data-i="2">Есть ли у вас эвакуатор?</button><button type="button" class="q" data-i="3">Где находятся ваши сервисы?</button></div>
+      <div class="chat" aria-live="polite">
+        <div class="chat__h">🔧 ZetAuto · ИИ-администратор (демо)</div>
+        <div id="log"><div class="hint">Выберите вопрос выше ☝️</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🧮 Сколько выручки теряется ночью?</h2>
+    <div class="box">
+      <div class="fld"><div class="fld__top"><label for="r-n">Сколько ночных заявок в неделю сейчас уходит без ответа?</label><output id="o-n"></output></div>
+        <input type="range" id="r-n" min="0" max="30" step="1" value="5"></div>
+      <div class="fld"><div class="fld__top"><label for="r-c">Средний чек за ремонт, ₽ (укажите свой)</label><output id="o-c"></output></div>
+        <input type="range" id="r-c" min="500" max="30000" step="500" value="5000"></div>
+      <div class="res" aria-live="polite"><span>Упущенная выручка в месяц (оценка)</span><b id="o-m"></b><span id="o-f"></span></div>
+      <p class="small" style="margin:10px 0 0">Расчёт: заявки в неделю × средний чек × 4,3 недели. Ползунки стартуют с условных значений для примера — это не данные ZetAuto. Реальная доля вернувшихся клиентов зависит от ниши.</p>
+    </div>
+  </section>
+
+  <section class="cta" id="try">
+    <h2>Хотите проверить на живом боте?</h2>
+    <p style="margin:0 0 6px;opacity:.85">Тест-демо за 24 часа — настроим ответы под ваши услуги и прайс.</p>
+    <div class="tariff">Старт от 29 900 ₽ запуск, тест-демо за 24 часа</div>
+    <a class="btn" href="https://t.me/ai_admin_serv_bot?start=demo_zetauto-spb" target="_blank" rel="noopener">Попробовать живого бота в Telegram</a>
+  </section>
+</main>
+<footer class="wrap">
+  <div class="demo demo--bot" role="note"><b>ДЕМО-МАКЕТ</b> · Персональное демо ИИ-администратора для ZetAuto · Не является официальным сайтом компании</div>
+  <p>Демонстрационный макет подготовлен сервисом AdminBot. Название «ZetAuto» используется только для персонализации показа. Адреса сервисов и услуги взяты с открытого сайта zetauto.ru; цены и отзывы намеренно не указаны. Данные из формы демо никуда не отправляются.</p>
+</footer>
+<script>
+(function(){
+"use strict";
+var QA=[{"q": "Нужен шиномонтаж, хочу записаться", "a": "Здравствуйте! Спасибо, что написали в сеть автосервисов «ZetAuto». Помогу оформить заявку на шиномонтаж. Напишите марку и модель автомобиля, размер колёс, удобный сервис и день и оставьте номер телефона — администратор подтвердит запись."}, {"q": "Сколько стоит ремонт подвески?", "a": "Стоимость ремонта зависит от марки и модели автомобиля и объёма работ, поэтому точную сумму назовёт мастер «ZetAuto» после диагностики. Могу оформить заявку: напишите марку и модель авто и оставьте номер телефона."}, {"q": "Есть ли у вас эвакуатор?", "a": "Да, среди услуг «ZetAuto» есть эвакуатор. Чтобы оформить заявку, напишите, где находится автомобиль, марку и модель и оставьте номер телефона — администратор уточнит детали."}, {"q": "Где находятся ваши сервисы?", "a": "У сети «ZetAuto» 15 сервисных центров в разных районах Санкт-Петербурга, например на Белградской ул., 9А (Купчино), Богатырском проспекте, 14к2 и в Кудрово на пр-кте Строителей, 25 с2. Выполняются компьютерная диагностика, ТО, шиномонтаж, развал-схождение, ремонт подвески, тормозной системы, двигателя и автоэлектрики. Если хотите, сразу оформлю заявку в удобный сервис."}];
+var log=document.getElementById("log");
+function el(cls,txt,tm){var d=document.createElement("div");d.className=cls;d.textContent=txt;if(tm){var s=document.createElement("span");s.className="tm";s.textContent=tm;d.appendChild(s);}return d;}
+function pick(i,btn){
+  document.querySelectorAll(".q").forEach(function(b){b.classList.remove("is-active")});btn.classList.add("is-active");
+  log.innerHTML="";
+  log.appendChild(el("msg msg--u",QA[i].q,"23:15"));
+  var t=document.createElement("div");t.className="msg msg--b";t.textContent="печатает…";log.appendChild(t);
+  setTimeout(function(){
+    t.remove();
+    log.appendChild(el("msg msg--b",QA[i].a,"23:15"));
+    var cap=document.createElement("div");cap.className="cap";
+    cap.innerHTML='<label for="ph">📅 Записаться на завтра — оставьте телефон или Telegram</label><div class="row"><input id="ph" type="text" inputmode="tel" placeholder="+7 ___ ___-__-__ или @username" autocomplete="off"><button type="button" id="send">Отправить</button></div><small>Демо: введённые данные никуда не отправляются и не сохраняются.</small>';
+    log.appendChild(cap);
+    cap.querySelector("#send").addEventListener("click",function(){
+      var v=cap.querySelector("#ph").value.trim();
+      cap.remove();
+      if(v) log.appendChild(el("msg msg--u","Мой контакт: "+v,"23:16"));
+      log.appendChild(el("msg msg--b","Спасибо! Заявку на завтра передал бы администратору ZetAuto, и с вами связались бы для подтверждения. Это демо-макет — данные никуда не отправлены. Хотите увидеть живого бота? Нажмите кнопку «Попробовать живого бота в Telegram» ниже.","23:16"));
+    });
+    log.parentNode.scrollIntoView({behavior:"smooth",block:"nearest"});
+  },450);
+}
+document.querySelectorAll(".q").forEach(function(b){b.addEventListener("click",function(){pick(+b.dataset.i,b)})});
+var rn=document.getElementById("r-n"),rc=document.getElementById("r-c");
+var fmt=function(n){return Math.round(n).toLocaleString("ru-RU")};
+function calc(){var n=+rn.value,c=+rc.value;document.getElementById("o-n").textContent=n;document.getElementById("o-c").textContent=fmt(c)+" ₽";
+ document.getElementById("o-m").textContent="≈ "+fmt(n*c*4.3)+" ₽";
+ document.getElementById("o-f").textContent=n+" × "+fmt(c)+" ₽ × 4,3 нед.";}
+rn.addEventListener("input",calc);rc.addEventListener("input",calc);calc();
+})();
+</script>
+</body>
+</html>
