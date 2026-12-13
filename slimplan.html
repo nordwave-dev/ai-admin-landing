@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор калорий и КБЖУ онлайн для похудения без голода + меню на день в Telegram | СлимПлан</title>
+  <meta name="description" content="Бесплатный калькулятор калорий и КБЖУ онлайн: укажите пол, возраст, рост, вес, активность и цель — получите норму ккал в день и белки, жиры, углеводы. Меню на день и план питания на неделю — в Telegram-боте «СлимПлан» @slimplan_day_bot.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://nordwave-dev.github.io/ai-admin-landing/slimplan.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://nordwave-dev.github.io/ai-admin-landing/slimplan.html">
+  <meta property="og:title" content="СлимПлан — калькулятор калорий и КБЖУ + меню на день в Telegram">
+  <meta property="og:description" content="Рассчитайте свою норму калорий и Б/Ж/У прямо на странице и получите меню на день бесплатно в Telegram.">
+  <meta name="theme-color" content="#0b1f14">
+  <style>
+    :root{--bg:#0b1f14;--card:#12301f;--acc:#5fd68a;--acc2:#b6f2cb;--txt:#eefaf1;--muted:#b3cdb9;--line:#24553a}
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#164a2c 0%,var(--bg) 60%);color:var(--txt);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+    .wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+    .hero{text-align:center}
+    .logo{font-size:52px;line-height:1}
+    h1{font-size:26px;line-height:1.25;margin:12px 0 8px}
+    h1 span{color:var(--acc)}
+    .lead{color:var(--muted);margin:0 0 18px}
+    h2{font-size:21px;margin:34px 0 10px;color:var(--acc2)}
+    h3{font-size:17px;margin:0 0 6px}
+    a{color:var(--acc2)}
+    .calc{background:rgba(18,48,31,.8);border:1px solid var(--line);border-radius:20px;padding:18px 14px 16px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+    input,select{width:100%;font:inherit;font-size:16px;color:var(--txt);background:#0d2417;border:1px solid var(--line);border-radius:12px;padding:11px 12px;-webkit-appearance:none;appearance:none}
+    select{background-image:linear-gradient(45deg,transparent 50%,var(--acc2) 50%),linear-gradient(135deg,var(--acc2) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:32px}
+    input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+    .seg{display:flex;gap:8px}
+    .seg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+    .seg label{flex:1;margin:0;text-align:center;padding:11px 8px;border:1px solid var(--line);border-radius:12px;background:#0d2417;color:var(--txt);font-size:16px;cursor:pointer}
+    .seg input:checked+label{background:var(--acc);color:#06240f;border-color:var(--acc);font-weight:700}
+    .seg input:focus-visible+label{outline:2px solid var(--acc2);outline-offset:2px}
+    .btn{display:block;width:100%;border:0;cursor:pointer;text-align:center;text-decoration:none;background:linear-gradient(135deg,#6fe39a,#34b866);color:#05220e;font:inherit;font-weight:700;font-size:17px;line-height:1.3;padding:15px 16px;border-radius:14px;margin:16px 0 6px;box-shadow:0 6px 20px rgba(52,184,102,.35)}
+    .err{display:none;color:#ffb4a8;font-size:14px;margin:8px 0 0}
+    .err.show{display:block}
+    .result{display:none;margin-top:14px;background:#0a1c12;border:1px solid var(--acc);border-radius:14px;padding:14px}
+    .result.show{display:block;animation:fade .4s ease}
+    @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .kcal{text-align:center}
+    .kcal b{display:block;font-size:40px;line-height:1.1;color:var(--acc)}
+    .kcal span{color:var(--muted);font-size:14px}
+    .macros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+    .macros div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center}
+    .macros b{display:block;font-size:20px;color:var(--acc2)}
+    .macros span{font-size:13px;color:var(--muted)}
+    .sub{margin:10px 0 0;font-size:14px;color:var(--muted);text-align:center}
+    .grid{display:grid;gap:12px}
+    .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+    .box p{margin:0;color:var(--muted)}
+    .price{color:var(--acc);font-weight:700;white-space:nowrap}
+    ol.steps{padding-left:20px;color:var(--muted)}
+    details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+    summary{cursor:pointer;font-weight:600}
+    details p{margin:8px 0 0;color:var(--muted)}
+    .note{font-size:14px;color:var(--muted);border-left:3px solid var(--acc);padding-left:12px;margin-top:26px}
+    footer{margin-top:28px;font-size:13px;color:#86a890;text-align:center}
+    @media (min-width:600px){h1{font-size:32px}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Как рассчитать норму калорий для похудения?", "acceptedAnswer": {"@type": "Answer", "text": "Сначала считают базовый обмен по формуле Миффлина-Сан Жеора: 10 × вес (кг) + 6,25 × рост (см) − 5 × возраст + 5 для мужчин или − 161 для женщин. Затем умножают на коэффициент активности (1,2–1,725) и для похудения уменьшают результат примерно на 15%. Калькулятор на этой странице делает это автоматически."}},
+      {"@type": "Question", "name": "Сколько белка, жиров и углеводов нужно в день?", "acceptedAnswer": {"@type": "Answer", "text": "В расчёте СлимПлана белок — 1,6–1,8 г на кг веса в зависимости от цели, жиры — около 28% калорийности, остальное — углеводы, но не меньше 30% калорийности."}},
+      {"@type": "Question", "name": "Можно ли худеть без голода?", "acceptedAnswer": {"@type": "Answer", "text": "Да, умеренный дефицит около 15% от нормы обычно переносится комфортнее жёстких диет. Калькулятор не опускает норму для похудения ниже 1200 ккал для женщин и 1500 ккал для мужчин."}},
+      {"@type": "Question", "name": "Как получить меню на день и план питания в Telegram?", "acceptedAnswer": {"@type": "Answer", "text": "Откройте бота «СлимПлан» @slimplan_day_bot, нажмите «Старт» и ответьте на вопросы анкеты. Расчёт КБЖУ и меню на день — бесплатно."}},
+      {"@type": "Question", "name": "Сколько стоит план питания?", "acceptedAnswer": {"@type": "Answer", "text": "Расчёт КБЖУ и меню на день — бесплатно. План на 7 дней со списком покупок — 75 Telegram Stars, план на 30 дней с трекером — 150 Stars, VIP на 30 дней — 250 Stars."}}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="logo" aria-hidden="true">🥗</div>
+      <h1>СлимПлан · <span>калькулятор калорий и КБЖУ</span> для похудения</h1>
+      <p class="lead">Узнайте свою норму калорий и белков, жиров и углеводов за 10 секунд — и получите готовое меню на день в Telegram.</p>
+    </header>
+
+    <section class="calc" aria-labelledby="calc-title">
+      <h2 id="calc-title" style="margin-top:0">Быстрый расчёт КБЖУ</h2>
+      <form id="kcal-form" novalidate>
+        <span id="sex-label" style="display:block;font-size:14px;color:var(--muted);margin:0 0 4px">Пол</span>
+        <div class="seg" role="radiogroup" aria-labelledby="sex-label">
+          <input type="radio" name="sex" id="sex-f" value="f" checked><label for="sex-f">Женщина</label>
+          <input type="radio" name="sex" id="sex-m" value="m"><label for="sex-m">Мужчина</label>
+        </div>
+        <div class="row">
+          <div><label for="age">Возраст, лет</label><input type="number" id="age" inputmode="numeric" min="14" max="90" placeholder="30"></div>
+          <div><label for="height">Рост, см</label><input type="number" id="height" inputmode="decimal" min="120" max="230" placeholder="168"></div>
+        </div>
+        <div class="row">
+          <div><label for="weight">Вес, кг</label><input type="number" id="weight" inputmode="decimal" min="35" max="250" placeholder="72"></div>
+          <div><label for="goal">Цель</label>
+            <select id="goal">
+              <option value="lose" selected>Похудение</option>
+              <option value="maintain">Поддержание</option>
+              <option value="gain">Набор массы</option>
+            </select>
+          </div>
+        </div>
+        <label for="activity">Активность</label>
+        <select id="activity">
+          <option value="1.2" selected>Минимальная (сидячая работа)</option>
+          <option value="1.375">Лёгкая (спорт 1–3 раза в неделю)</option>
+          <option value="1.55">Средняя (спорт 3–5 раз в неделю)</option>
+          <option value="1.725">Высокая (спорт 6–7 раз в неделю)</option>
+        </select>
+        <button class="btn" type="submit">Рассчитать норму КБЖУ</button>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+
+      <div class="result" id="result" aria-live="polite">
+        <div class="kcal"><b id="r-kcal">—</b><span id="r-goal">ккал в день</span></div>
+        <div class="macros">
+          <div><b id="r-p">—</b><span>белки, г</span></div>
+          <div><b id="r-f">—</b><span>жиры, г</span></div>
+          <div><b id="r-c">—</b><span>углеводы, г</span></div>
+        </div>
+        <p class="sub" id="r-sub"></p>
+        <a class="btn" href="https://t.me/slimplan_day_bot?start=src_web_slimplan" rel="noopener">🥗 Получить меню на день и план питания в Telegram</a>
+      </div>
+      <noscript><p>Для расчёта на странице включите JavaScript или сразу откройте бота: <a href="https://t.me/slimplan_day_bot?start=src_web_slimplan">@slimplan_day_bot</a></p></noscript>
+    </section>
+
+    <p style="margin-top:14px"><a class="btn" style="background:transparent;color:var(--acc2);border:1px solid var(--acc);box-shadow:none;font-size:15px;padding:12px" href="https://t.me/slimplan_day_bot?start=src_web_slimplan" rel="noopener">🥗 Открыть «СлимПлан» в Telegram</a></p>
+
+    <h2>Как рассчитать норму калорий для похудения</h2>
+    <p>Калькулятор использует формулу Миффлина-Сан Жеора — одну из самых точных для оценки базового обмена веществ (BMR):</p>
+    <ol class="steps">
+      <li><b>BMR</b> = 10 × вес (кг) + 6,25 × рост (см) − 5 × возраст + 5 (мужчины) или − 161 (женщины).</li>
+      <li><b>Норма с учётом активности</b> = BMR × коэффициент (от 1,2 при сидячем образе жизни до 1,725 при ежедневных тренировках).</li>
+      <li><b>Цель:</b> похудение — минус 15% от нормы, поддержание — норма, набор массы — плюс 12%.</li>
+      <li><b>Б/Ж/У:</b> белок 1,6–1,8 г на кг веса, жиры около 28% калорий, остальное — углеводы.</li>
+    </ol>
+    <p>Умеренный дефицит около 15% позволяет снижать вес без постоянного чувства голода и срывов. Чтобы калорийность не была слишком низкой, расчёт для похудения не опускается ниже 1200 ккал для женщин и 1500 ккал для мужчин.</p>
+
+    <h2>Меню на день и план питания в Telegram</h2>
+    <ol class="steps">
+      <li>Откройте бота <a href="https://t.me/slimplan_day_bot?start=src_web_slimplan" rel="noopener">@slimplan_day_bot</a> и нажмите «Старт».</li>
+      <li>Ответьте на вопросы анкеты: пол, возраст, рост, вес, активность и цель.</li>
+      <li>Получите расчёт КБЖУ и пример меню на день — бесплатно.</li>
+      <li>При желании закажите план на 7 или 30 дней со списком покупок.</li>
+    </ol>
+
+    <h2>Что бесплатно, а что стоит Telegram Stars</h2>
+    <div class="grid">
+      <div class="box"><h3>🥗 Расчёт КБЖУ и меню на день — <span class="price">бесплатно</span></h3><p>Персональная норма калорий, Б/Ж/У и пример меню на один день.</p></div>
+      <div class="box"><h3>📋 План на 7 дней + список покупок — <span class="price">75 ⭐</span></h3><p>Меню на неделю: завтрак, обед, перекус, ужин под вашу норму и готовый список покупок.</p></div>
+      <div class="box"><h3>🏆 План на 30 дней + трекер — <span class="price">150 ⭐</span></h3><p>4 недели меню с ротацией, список покупок, трекер веса и советы при срывах.</p></div>
+      <div class="box"><h3>👑 VIP Клуб стройности 30 дней — <span class="price">250 ⭐</span></h3><p>Безлимитные планы на 7 и 30 дней, пересчёт при изменении анкеты и трекер веса.</p></div>
+    </div>
+    <p style="color:var(--muted)">Оплата проходит прямо в чате Telegram через Telegram Stars, без сторонних платёжных сайтов.</p>
+
+    <h2>Частые вопросы</h2>
+    <details open><summary>Как рассчитать норму калорий для похудения?</summary><p>Посчитайте базовый обмен по формуле Миффлина-Сан Жеора, умножьте на коэффициент активности и уменьшите результат примерно на 15%. Или просто заполните калькулятор выше.</p></details>
+    <details><summary>Сколько белка, жиров и углеводов нужно в день?</summary><p>Белок — 1,6–1,8 г на кг веса в зависимости от цели, жиры — около 28% калорийности, остальное — углеводы.</p></details>
+    <details><summary>Можно ли худеть без голода?</summary><p>Да, умеренный дефицит около 15% обычно переносится комфортнее жёстких диет, а достаточное количество белка помогает сохранять сытость.</p></details>
+    <details><summary>Как получить меню на день в Telegram?</summary><p>Откройте <a href="https://t.me/slimplan_day_bot?start=src_web_slimplan" rel="noopener">@slimplan_day_bot</a>, нажмите «Старт» и ответьте на вопросы анкеты. Расчёт и меню на день — бесплатно.</p></details>
+    <details><summary>Нужна ли регистрация?</summary><p>Нет, достаточно Telegram. Бот не просит телефон или почту.</p></details>
+    <details><summary>Сколько стоит план питания?</summary><p>План на 7 дней со списком покупок — 75 ⭐, план на 30 дней с трекером — 150 ⭐, VIP на 30 дней — 250 ⭐.</p></details>
+
+    <p class="note">«СлимПлан» — информационный инструмент расчёта КБЖУ и примерного меню, а не медицинская консультация. При заболеваниях, беременности, кормлении грудью, приёме лекарств или расстройствах пищевого поведения сначала проконсультируйтесь с врачом. Калькулятор рассчитан на возраст от 14 лет.</p>
+    <footer>СлимПлан · <a href="https://t.me/slimplan_day_bot?start=src_web_slimplan" rel="noopener">бот в Telegram</a> · <a href="tarot.html">Астра Таро</a> · <a href="saveclip.html">SaveClip</a></footer>
+  </main>
+
+  <script>
+  (function () {
+    var form = document.getElementById("kcal-form");
+    var err = document.getElementById("err");
+    var result = document.getElementById("result");
+    function num(id) { return parseFloat(String(document.getElementById(id).value).replace(",", ".")); }
+    function showErr(msg) { err.textContent = msg; err.classList.add("show"); result.classList.remove("show"); }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var sexEl = form.querySelector('input[name="sex"]:checked');
+      var sex = sexEl ? sexEl.value : "f";
+      var age = num("age"), h = num("height"), w = num("weight");
+      if (!(age >= 14 && age <= 90)) return showErr("Укажите возраст от 14 до 90 лет.");
+      if (!(h >= 120 && h <= 230)) return showErr("Укажите рост от 120 до 230 см.");
+      if (!(w >= 35 && w <= 250)) return showErr("Укажите вес от 35 до 250 кг.");
+      err.classList.remove("show");
+      var act = parseFloat(document.getElementById("activity").value);
+      var goal = document.getElementById("goal").value;
+      var bmr = 10 * w + 6.25 * h - 5 * age + (sex === "m" ? 5 : -161);
+      var tdee = bmr * act;
+      var kf = {lose: 0.85, maintain: 1.0, gain: 1.12}[goal];
+      var target = tdee * kf, floored = false;
+      var floor = sex === "m" ? 1500 : 1200;
+      if (goal === "lose" && target < floor) { target = floor; floored = true; }
+      var kcal = Math.round(target);
+      var protein = {lose: 1.8, maintain: 1.6, gain: 1.8}[goal] * w;
+      var fat = kcal * 0.28 / 9;
+      var carbs = (kcal - protein * 4 - fat * 9) / 4;
+      if (carbs < kcal * 0.30 / 4) {
+        protein = Math.max(1.2 * w, (kcal - fat * 9 - kcal * 0.30) / 4);
+        carbs = (kcal - protein * 4 - fat * 9) / 4;
+      }
+      var goalTxt = {lose: "ккал в день для похудения", maintain: "ккал в день для поддержания веса", gain: "ккал в день для набора массы"}[goal];
+      document.getElementById("r-kcal").textContent = kcal.toLocaleString("ru-RU");
+      document.getElementById("r-goal").textContent = goalTxt;
+      document.getElementById("r-p").textContent = Math.round(protein);
+      document.getElementById("r-f").textContent = Math.round(fat);
+      document.getElementById("r-c").textContent = Math.round(Math.max(carbs, 0));
+      document.getElementById("r-sub").textContent = "Норма с активностью ≈ " + Math.round(tdee).toLocaleString("ru-RU") + " ккал · базовый обмен ≈ " + Math.round(bmr).toLocaleString("ru-RU") + " ккал" + (floored ? " · ниже безопасного минимума не опускаем" : "");
+      result.classList.add("show");
+      try { result.scrollIntoView({behavior: "smooth", block: "nearest"}); } catch (x) {}
+    });
+    ["age", "height", "weight"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", function () {
+        if (result.classList.contains("show")) form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit", {cancelable: true}));
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
