@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тест уровня стресса и выгорания онлайн + техника 5-4-3-2-1 и дыхание 4-7-8 | Тихий Компас</title>
+  <meta name="description" content="Бесплатный мини-чек уровня стресса: ответьте на 3 вопроса прямо на странице и получите ориентир. Полный тест выгорания из 7 вопросов, техника заземления 5-4-3-2-1, дыхание 4-7-8 и дневник эмоций — в Telegram-боте «Тихий Компас» @antistress_day_bot.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://nordwave-dev.github.io/ai-admin-landing/antistress.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://nordwave-dev.github.io/ai-admin-landing/antistress.html">
+  <meta property="og:title" content="Тихий Компас — мини-чек уровня стресса + техники при тревоге в Telegram">
+  <meta property="og:description" content="3 быстрых вопроса — ориентир уровня стресса. Полный тест выгорания и техники 5-4-3-2-1 и 4-7-8 бесплатно в Telegram.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>">
+  <meta name="theme-color" content="#071a24">
+  <style>
+    :root{--bg:#071a24;--card:#0e2a38;--acc:#3fd0c9;--acc2:#a6f0ea;--txt:#eef8fb;--muted:#a9c6d1;--line:#1e4a5c}
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#0f3d52 0%,var(--bg) 60%);color:var(--txt);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+    .wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+    .hero{text-align:center}
+    .logo{font-size:52px;line-height:1}
+    h1{font-size:26px;line-height:1.25;margin:12px 0 8px}
+    h1 span{color:var(--acc)}
+    .lead{color:var(--muted);margin:0 0 18px}
+    h2{font-size:21px;margin:34px 0 10px;color:var(--acc2)}
+    h3{font-size:17px;margin:0 0 6px}
+    a{color:var(--acc2)}
+    .calc{background:rgba(14,42,56,.85);border:1px solid var(--line);border-radius:20px;padding:18px 14px 16px}
+    .q{border:0;padding:0;margin:0 0 16px}
+    .q legend{font-weight:600;font-size:16px;margin-bottom:8px;padding:0}
+    .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+    .opts input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+    .opts label{margin:0;text-align:center;padding:10px 2px;border:1px solid var(--line);border-radius:12px;background:#0a2230;color:var(--txt);font-size:13px;line-height:1.25;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center}
+    .opts input:checked+label{background:var(--acc);color:#04252a;border-color:var(--acc);font-weight:700}
+    .opts input:focus-visible+label{outline:2px solid var(--acc2);outline-offset:2px}
+    .btn{display:block;width:100%;border:0;cursor:pointer;text-align:center;text-decoration:none;background:linear-gradient(135deg,#4fdcd4,#1fa3b0);color:#03252b;font:inherit;font-weight:700;font-size:17px;line-height:1.35;padding:15px 16px;border-radius:14px;margin:14px 0 6px;box-shadow:0 6px 20px rgba(31,163,176,.35)}
+    .err{display:none;color:#ffb4a8;font-size:14px;margin:8px 0 0}
+    .err.show{display:block}
+    .result{display:none;margin-top:14px;background:#06161f;border:1px solid var(--acc);border-radius:14px;padding:14px}
+    .result.show{display:block;animation:fade .4s ease}
+    @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .score{text-align:center}
+    .score b{display:block;font-size:38px;line-height:1.1;color:var(--acc)}
+    .score span{color:var(--muted);font-size:14px}
+    .lvl{font-size:19px;font-weight:700;text-align:center;margin:10px 0 6px}
+    .result p{margin:6px 0;color:var(--muted)}
+    .grid{display:grid;gap:12px}
+    .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+    .box p{margin:0;color:var(--muted)}
+    .price{color:var(--acc);font-weight:700;white-space:nowrap}
+    ol.steps{padding-left:20px;color:var(--muted)}
+    details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+    summary{cursor:pointer;font-weight:600}
+    details p{margin:8px 0 0;color:var(--muted)}
+    .crisis{background:#2a1418;border:1px solid #8a3a44;border-radius:14px;padding:14px;margin-top:26px}
+    .crisis a{color:#ffd0d0;font-weight:700}
+    .note{font-size:14px;color:var(--muted);border-left:3px solid var(--acc);padding-left:12px;margin-top:16px}
+    footer{margin-top:28px;font-size:13px;color:#7fa3b0;text-align:center}
+    @media (min-width:600px){h1{font-size:32px}.opts label{font-size:15px}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Как понять, что у меня высокий уровень стресса или выгорание?", "acceptedAnswer": {"@type": "Answer", "text": "Обратите внимание, если за последние 2 недели часто повторяются напряжение и тревога без явной причины, трудно расслабиться, сон не восстанавливает силы, а дела вызывают опустошённость и раздражительность. Мини-чек на этой странице и полный тест из 7 вопросов в Telegram-боте дают ориентир, но не диагноз."}},
+      {"@type": "Question", "name": "Что такое техника заземления 5-4-3-2-1?", "acceptedAnswer": {"@type": "Answer", "text": "Это упражнение, которое помогает вернуться в настоящий момент при тревоге: назовите 5 предметов, которые видите, 4 телесных ощущения, 3 звука, 2 запаха и 1 вкус. Так внимание переключается с тревожных мыслей на ощущения здесь и сейчас."}},
+      {"@type": "Question", "name": "Как правильно делать дыхание 4-7-8?", "acceptedAnswer": {"@type": "Answer", "text": "Сделайте полный выдох через рот, вдохните через нос на счёт 4, задержите дыхание на счёт 7 и медленно выдохните через рот на счёт 8. Повторите цикл 4 раза. Если задержка трудна, сократите счёт пропорционально; при головокружении вернитесь к обычному дыханию."}},
+      {"@type": "Question", "name": "Заменяет ли бот «Тихий Компас» психолога?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Это инструмент самопомощи и рефлексии на основе простых КПТ-практик. Он не ставит диагнозы и не заменяет врача или психотерапевта. В кризисной ситуации звоните 8-800-333-44-34 или 112."}},
+      {"@type": "Question", "name": "Сколько стоит тест выгорания в Telegram?", "acceptedAnswer": {"@type": "Answer", "text": "Тест уровня стресса и выгорания, экстренные техники и дневник эмоций (1 запись в день) — бесплатно. Платные опции за Telegram Stars: антистресс-план на 7 дней — 50 Stars, разбор выгорания и 14 КПТ-практик — 100 Stars, безлимитный дневник на 30 дней — 200 Stars."}}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="logo" aria-hidden="true">🧭</div>
+      <h1>Тихий Компас · <span>тест уровня стресса и выгорания</span> онлайн</h1>
+      <p class="lead">Ответьте на 3 быстрых вопроса и получите ориентир прямо на странице. Полный тест и техники, которые помогают успокоиться при тревоге, — бесплатно в Telegram.</p>
+    </header>
+
+    <section class="calc" aria-labelledby="check-title">
+      <h2 id="check-title" style="margin-top:0">Мини-чек уровня стресса · 3 вопроса</h2>
+      <p style="margin-top:0;color:var(--muted);font-size:14px">Как часто это было за последние 2 недели?</p>
+      <form id="stress-form" novalidate>
+        <fieldset class="q" data-q="1">
+          <legend>1. Я чувствовал(а) напряжение, тревогу или нервозность без явной причины</legend>
+          <div class="opts" id="opts1"></div>
+        </fieldset>
+        <fieldset class="q" data-q="2">
+          <legend>2. Мне трудно расслабиться и «выключить» мысли даже в свободное время</legend>
+          <div class="opts" id="opts2"></div>
+        </fieldset>
+        <fieldset class="q" data-q="3">
+          <legend>3. Я просыпаюсь уставшим(ей), даже если спал(а) достаточно часов</legend>
+          <div class="opts" id="opts3"></div>
+        </fieldset>
+        <button class="btn" type="submit">Показать мой ориентир</button>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+
+      <div class="result" id="result" aria-live="polite">
+        <div class="score"><b id="r-score">—</b><span>баллов из 9</span></div>
+        <div class="lvl" id="r-level"></div>
+        <p id="r-text"></p>
+        <p id="r-tip"></p>
+        <a class="btn" href="https://t.me/antistress_day_bot?start=src_web_antistress" rel="noopener">🧭 Пройти полный тест выгорания и техники 5-4-3-2-1 в Telegram</a>
+        <p style="font-size:13px;text-align:center">Ориентир, а не диагноз. Полный тест в боте — 7 вопросов.</p>
+      </div>
+      <noscript><p>Для мини-чека на странице включите JavaScript или сразу откройте бота: <a href="https://t.me/antistress_day_bot?start=src_web_antistress">@antistress_day_bot</a></p></noscript>
+    </section>
+
+    <p style="margin-top:14px"><a class="btn" style="background:transparent;color:var(--acc2);border:1px solid var(--acc);box-shadow:none;font-size:15px;padding:12px" href="https://t.me/antistress_day_bot?start=src_web_antistress" rel="noopener">🧭 Открыть «Тихий Компас» в Telegram</a></p>
+
+    <h2>Техника 5-4-3-2-1 при тревоге</h2>
+    <p>Заземление помогает переключиться с тревожных мыслей на ощущения «здесь и сейчас»:</p>
+    <ol class="steps">
+      <li><b>5 — зрение:</b> назовите 5 предметов, которые видите вокруг.</li>
+      <li><b>4 — осязание:</b> отметьте 4 ощущения тела — ткань одежды, опора спины, прохлада стола.</li>
+      <li><b>3 — слух:</b> услышьте 3 звука вокруг или своё дыхание.</li>
+      <li><b>2 — обоняние:</b> найдите 2 запаха или вспомните 2 любимых запаха.</li>
+      <li><b>1 — вкус:</b> заметьте 1 вкус или сделайте глоток воды.</li>
+    </ol>
+
+    <h2>Дыхание 4-7-8</h2>
+    <ol class="steps">
+      <li>Сделайте полный выдох через рот.</li>
+      <li>Вдох через нос на счёт <b>4</b>.</li>
+      <li>Задержите дыхание на счёт <b>7</b>.</li>
+      <li>Медленный выдох через рот на счёт <b>8</b>.</li>
+      <li>Повторите 4 цикла. Если трудно — сократите счёт пропорционально.</li>
+    </ol>
+
+    <h2>Что есть в Telegram-боте «Тихий Компас»</h2>
+    <div class="grid">
+      <div class="box"><h3>🧭 Тест уровня стресса и выгорания (7 вопросов) — <span class="price">бесплатно</span></h3><p>Балл, уровень и персональный совет.</p></div>
+      <div class="box"><h3>🆘 Экстренная помощь — <span class="price">бесплатно</span></h3><p>Заземление 5-4-3-2-1, дыхание 4-7-8 и «3 вопроса» против катастрофизации.</p></div>
+      <div class="box"><h3>📔 Дневник эмоций — <span class="price">бесплатно, 1 запись в день</span></h3><p>Отмечайте настроение и эмоции, чтобы замечать изменения.</p></div>
+      <div class="box"><h3>🗓 Антистресс-план на 7 дней + дневник триггеров — <span class="price">50 ⭐</span></h3><p>План восстановления с учётом результата теста.</p></div>
+      <div class="box"><h3>🔥 Разбор выгорания + 14 КПТ-практик — <span class="price">100 ⭐</span></h3><p>Три составляющих выгорания, отличие от усталости и пошаговые практики.</p></div>
+      <div class="box"><h3>📔 Безлимитный дневник эмоций 30 дней — <span class="price">200 ⭐</span></h3><p>Безлимитные записи и еженедельная сводка с тенденцией.</p></div>
+    </div>
+
+    <h2>Частые вопросы</h2>
+    <details open><summary>Как понять, что у меня высокий уровень стресса или выгорание?</summary><p>Если за последние 2 недели часто повторяются напряжение и тревога, трудно расслабиться, сон не восстанавливает силы, а дела вызывают опустошённость — стоит обратить на это внимание. Мини-чек и тест в боте дают ориентир, но не диагноз.</p></details>
+    <details><summary>Что такое техника заземления 5-4-3-2-1?</summary><p>Упражнение, которое помогает вернуться в настоящий момент: 5 предметов, которые видите, 4 ощущения тела, 3 звука, 2 запаха и 1 вкус.</p></details>
+    <details><summary>Как правильно делать дыхание 4-7-8?</summary><p>Вдох через нос на 4, задержка на 7, медленный выдох через рот на 8 — 4 цикла. Если задержка трудна, сократите счёт пропорционально.</p></details>
+    <details><summary>Заменяет ли бот психолога?</summary><p>Нет. Это инструмент самопомощи и рефлексии на основе простых КПТ-практик, он не заменяет врача или психотерапевта.</p></details>
+    <details><summary>Сколько стоит тест в Telegram?</summary><p>Тест, экстренные техники и дневник эмоций (1 запись в день) — бесплатно. Оплата платных опций — Telegram Stars прямо в чате.</p></details>
+
+    <div class="crisis"><b>Если вам очень тяжело</b> или появляются мысли о том, что не хочется жить, — не оставайтесь одни. Бесплатная круглосуточная линия психологической помощи: <a href="tel:88003334434">8-800-333-44-34</a>. Экстренные службы: <a href="tel:112">112</a>.</div>
+    <p class="note">«Тихий Компас» — инструмент самопомощи и рефлексии, он не ставит диагнозы и не заменяет врача или психотерапевта. Если тревога, подавленность или бессонница держатся неделями или мешают жить и работать, обратитесь к специалисту.</p>
+    <footer>Тихий Компас · <a href="https://t.me/antistress_day_bot?start=src_web_antistress" rel="noopener">бот в Telegram</a> · <a href="tarot.html">Астра Таро</a> · <a href="slimplan.html">СлимПлан</a> · <a href="saveclip.html">SaveClip</a></footer>
+  </main>
+
+  <script>
+  (function () {
+    var labels = ["Почти никогда", "Иногда", "Часто", "Почти всегда"];
+    for (var q = 1; q <= 3; q++) {
+      var box = document.getElementById("opts" + q);
+      for (var v = 0; v < 4; v++) {
+        var id = "q" + q + "v" + v;
+        var inp = document.createElement("input");
+        inp.type = "radio"; inp.name = "q" + q; inp.id = id; inp.value = String(v);
+        var lab = document.createElement("label");
+        lab.setAttribute("for", id); lab.textContent = labels[v];
+        box.appendChild(inp); box.appendChild(lab);
+      }
+    }
+    var form = document.getElementById("stress-form");
+    var err = document.getElementById("err");
+    var result = document.getElementById("result");
+    var levels = [
+      {max: 3, title: "🟢 Низкий уровень стресса", text: "По этим трём признакам напряжение выражено слабо. Вы, похоже, в целом справляетесь с нагрузкой.", tip: "💡 Поддерживайте сон, движение и короткие паузы в течение дня."},
+      {max: 6, title: "🟡 Средний уровень стресса", text: "Напряжение, тревога или усталость повторяются заметно часто. Это хороший момент, чтобы заняться восстановлением.", tip: "💡 Попробуйте дыхание 4-7-8 перед сном и отмечайте, что именно запускает напряжение."},
+      {max: 9, title: "🔴 Высокий уровень стресса", text: "Признаки стресса выражены сильно, возможна перегрузка. Бережно отнеситесь к себе и снизьте нагрузку, если это возможно.", tip: "💡 Попробуйте заземление 5-4-3-2-1 прямо сейчас. Если состояние держится неделями — обсудите его с психологом или психотерапевтом."}
+    ];
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var total = 0;
+      for (var q = 1; q <= 3; q++) {
+        var c = form.querySelector('input[name="q' + q + '"]:checked');
+        if (!c) { err.textContent = "Ответьте, пожалуйста, на все 3 вопроса."; err.classList.add("show"); result.classList.remove("show"); return; }
+        total += parseInt(c.value, 10);
+      }
+      err.classList.remove("show");
+      var lv = levels.filter(function (l) { return total <= l.max; })[0];
+      document.getElementById("r-score").textContent = total;
+      document.getElementById("r-level").textContent = lv.title;
+      document.getElementById("r-text").textContent = lv.text;
+      document.getElementById("r-tip").textContent = lv.tip;
+      result.classList.add("show");
+      try { result.scrollIntoView({behavior: "smooth", block: "nearest"}); } catch (x) {}
+    });
+  })();
+  </script>
+</body>
+</html>
