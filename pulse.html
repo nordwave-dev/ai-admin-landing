@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Новости и шоу-бизнес в Telegram: главные новости дня, технологии и ИИ, экономика | Пульс</title>
+  <meta name="description" content="Бесплатный Telegram-бот «Пульс» собирает главные новости дня по 4 рубрикам: Главное, Шоу-бизнес, Технологии и ИИ, Экономика. Утренний дайджест каждый день в 08:00 и свежий микс топ-5 — прямо в чате.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://nordwave-dev.github.io/ai-admin-landing/pulse.html">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📰</text></svg>">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://nordwave-dev.github.io/ai-admin-landing/pulse.html">
+  <meta property="og:title" content="Пульс — главные новости и шоу-бизнес в Telegram, утренний дайджест в 08:00">
+  <meta property="og:description" content="4 рубрики: Главное, Шоу-бизнес, Технологии и ИИ, Экономика. Бесплатно в Telegram.">
+  <meta name="theme-color" content="#0b1220">
+  <style>
+    :root{--bg:#0b1220;--card:#141d31;--acc:#ffb547;--acc2:#ffd79a;--txt:#f2f5fb;--muted:#aeb8cc;--line:#26324d;--tg:#2aabee}
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#1a2744 0%,var(--bg) 60%);color:var(--txt);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+    .wrap{max-width:720px;margin:0 auto;padding:20px 16px 44px}
+    .hero{text-align:center}
+    .logo{font-size:52px;line-height:1}
+    h1{font-size:25px;line-height:1.25;margin:12px 0 8px;overflow-wrap:anywhere}
+    h1 span{color:var(--acc)}
+    .lead{color:var(--muted);margin:0 0 16px}
+    h2{font-size:21px;margin:32px 0 10px;color:var(--acc2)}
+    h3{font-size:17px;margin:0 0 6px}
+    a{color:var(--acc2)}
+    .btn{display:block;width:100%;text-align:center;text-decoration:none;background:var(--tg);color:#fff;font-weight:700;font-size:17px;line-height:1.35;padding:15px 14px;border-radius:14px;margin:14px 0 6px;box-shadow:0 6px 20px rgba(42,171,238,.3)}
+    .btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+    .grid{display:grid;gap:12px}
+    .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+    .box p{margin:0;color:var(--muted)}
+    .morning{background:linear-gradient(135deg,#2a2212,#1a2236);border:1px solid #6b5320;border-radius:16px;padding:16px;margin-top:26px}
+    .morning p{margin:6px 0 0;color:var(--muted)}
+    ol.steps{padding-left:20px;color:var(--muted)}
+    details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+    summary{cursor:pointer;font-weight:600}
+    details p{margin:8px 0 0;color:var(--muted)}
+    .note{font-size:14px;color:var(--muted);border-left:3px solid var(--acc);padding-left:12px;margin-top:16px}
+    footer{margin-top:28px;font-size:13px;color:#8793ad;text-align:center}
+    .bots-crossnav{margin:18px 0 0;padding:12px 14px;border:1px solid rgba(255,255,255,.14);border-radius:14px;font-size:14px;line-height:1.9;text-align:center;overflow-wrap:anywhere}
+    .bots-crossnav a{display:inline-block;margin:0 6px;text-decoration:underline}
+    .bots-crossnav .hub{display:block;font-weight:700;text-decoration:none;margin-bottom:2px}
+    @media (min-width:600px){h1{font-size:32px}.grid{grid-template-columns:1fr 1fr}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Какие рубрики новостей есть в боте «Пульс»?", "acceptedAnswer": {"@type": "Answer", "text": "Четыре рубрики: Главное, Шоу-бизнес и культура, Технологии и ИИ, Экономика и деньги. Дополнительно есть свежий микс топ-5 из разных рубрик."}},
+      {"@type": "Question", "name": "Как получать утренний дайджест новостей?", "acceptedAnswer": {"@type": "Answer", "text": "Откройте бота @pulse_news_day_bot в Telegram и нажмите «Утренний дайджест: включить». Каждое утро в 08:00 (UTC+5) бот пришлёт свежую сводку."}},
+      {"@type": "Question", "name": "Бот «Пульс» бесплатный?", "acceptedAnswer": {"@type": "Answer", "text": "Да, дайджесты по рубрикам, свежий микс и утренний дайджест бесплатны."}},
+      {"@type": "Question", "name": "Откуда бот берёт новости?", "acceptedAnswer": {"@type": "Answer", "text": "Из публичных RSS-лент известных изданий. В дайджесте — заголовки и ссылки на первоисточник, где можно прочитать материал целиком."}}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="logo" aria-hidden="true">📰</div>
+      <h1>Пульс · <span>новости и шоу-бизнес</span> в Telegram</h1>
+      <p class="lead">Главные новости дня по 4 рубрикам — коротко, со ссылками на источники. Бесплатно, без установки и регистрации.</p>
+      <a class="btn" href="https://t.me/pulse_news_day_bot?start=src_web_pulse" rel="noopener">📰 Получить новости в Telegram</a>
+    </header>
+
+    <h2>4 рубрики новостей</h2>
+    <div class="grid">
+      <div class="box"><h3>🔥 Главное</h3><p>Самые важные события дня из крупных новостных лент — чтобы быть в курсе за пару минут.</p></div>
+      <div class="box"><h3>🎬 Шоу-бизнес и культура</h3><p>Кино, музыка, звёзды, премьеры и культурные события.</p></div>
+      <div class="box"><h3>💻 Технологии и ИИ</h3><p>Новинки гаджетов, IT-индустрия и главные новости искусственного интеллекта.</p></div>
+      <div class="box"><h3>💰 Экономика и деньги</h3><p>Рынки, рубль, бизнес и экономика — что влияет на кошелёк.</p></div>
+    </div>
+
+    <div class="morning">
+      <h3>🔔 Утренний дайджест в 08:00</h3>
+      <p>Включите утренний дайджест в боте — и каждое утро в 08:00 (UTC+5) получайте свежую сводку главных новостей прямо в чат. Отключить можно одной кнопкой.</p>
+    </div>
+
+    <h2>Как пользоваться</h2>
+    <ol class="steps">
+      <li>Откройте бота <a href="https://t.me/pulse_news_day_bot?start=src_web_pulse" rel="noopener">@pulse_news_day_bot</a> и нажмите «Старт».</li>
+      <li>Выберите рубрику кнопкой или запросите «⚡ Свежий микс» — топ-5 новостей из разных тем.</li>
+      <li>По желанию включите утренний дайджест в 08:00.</li>
+    </ol>
+
+    <a class="btn" href="https://t.me/pulse_news_day_bot?start=src_web_pulse" rel="noopener">📰 Открыть «Пульс» в Telegram</a>
+
+    <h2>Частые вопросы</h2>
+    <details open><summary>Какие рубрики новостей есть в боте «Пульс»?</summary><p>Четыре рубрики: Главное, Шоу-бизнес и культура, Технологии и ИИ, Экономика и деньги. Плюс свежий микс топ-5.</p></details>
+    <details><summary>Как получать утренний дайджест?</summary><p>Нажмите в боте «Утренний дайджест: включить» — сводка будет приходить каждое утро в 08:00 (UTC+5).</p></details>
+    <details><summary>Это бесплатно?</summary><p>Да, все дайджесты бесплатны.</p></details>
+    <details><summary>Откуда берутся новости?</summary><p>Из публичных RSS-лент известных изданий; в дайджесте — заголовки и ссылки на первоисточник.</p></details>
+
+    <p class="note">«Пульс» — информационный агрегатор: он показывает заголовки и ссылки на материалы изданий. Полные тексты принадлежат их авторам и публикуются на сайтах первоисточников.</p>
+    <footer>Пульс · <a href="https://t.me/pulse_news_day_bot?start=src_web_pulse" rel="noopener">бот в Telegram</a> · <a href="bots.html">Все бесплатные боты</a></footer>
+    <nav class="bots-crossnav" aria-label="Все бесплатные боты"><a class="hub" href="bots.html">Все бесплатные боты →</a><a href="tarot.html">Астра Таро</a> · <a href="saveclip.html">SaveClip</a> · <a href="slimplan.html">СлимПлан</a> · <a href="antistress.html">Тихий Компас</a></nav>
+  </main>
+</body>
+</html>
