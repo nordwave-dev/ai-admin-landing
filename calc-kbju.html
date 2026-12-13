@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор КБЖУ онлайн бесплатно — норма калорий по формуле Миффлина–Сан Жеора</title>
+  <meta name="description" content="Бесплатный онлайн-калькулятор КБЖУ и нормы калорий: рассчитайте суточную норму калорий, белков, жиров и углеводов для похудения, поддержания веса или набора массы по формуле Миффлина–Сан Жеора.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://nordwave-dev.github.io/ai-admin-landing/calc-kbju.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%A5%97%3C%2Ftext%3E%3C%2Fsvg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Бесплатные Telegram-боты">
+  <meta property="og:url" content="https://nordwave-dev.github.io/ai-admin-landing/calc-kbju.html">
+  <meta property="og:title" content="Калькулятор КБЖУ и нормы калорий онлайн — бесплатно">
+  <meta property="og:description" content="Мгновенный расчёт ккал и БЖУ под вашу цель: похудение, поддержание или набор массы.">
+  <meta property="og:image" content="https://nordwave-dev.github.io/ai-admin-landing/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0e1020">
+  <style>
+    :root{--bg:#0e1020;--card:#181b33;--acc:#8fb4ff;--txt:#f1f3ff;--muted:#b3b9d6;--line:#2b3052;--tg:#2aabee;--ok:#7ee0b8;--gold:#f2c96b}
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;background:radial-gradient(120% 50% at 50% 0%,#1d2145 0%,var(--bg) 60%);color:var(--txt);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+    .wrap{max-width:760px;margin:0 auto;padding:22px 14px 40px}
+    a{color:var(--acc)}
+    h1{font-size:25px;line-height:1.2;margin:0 0 8px;text-align:center}
+    h2{font-size:20px;margin:26px 0 12px}
+    h3{font-size:17px;margin:0 0 8px}
+    .lead{margin:0 0 14px;color:var(--muted);text-align:center;font-size:15px}
+    .toplinks{text-align:center;font-size:14px;margin:0 0 20px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 14px;margin:0 0 14px}
+    label,.lbl{display:block;font-size:14px;color:var(--muted);margin:0 0 6px}
+    .field{margin:0 0 14px}
+    input[type=number],select{width:100%;background:#10132a;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;min-width:0}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .seg3{grid-template-columns:1fr 1fr 1fr}
+    .seg input{position:absolute;opacity:0;width:1px;height:1px}
+    .seg label{display:block;text-align:center;margin:0;padding:11px 6px;border:1px solid var(--line);border-radius:12px;background:#10132a;color:var(--txt);font-size:15px;cursor:pointer}
+    .seg input:checked+label{border-color:var(--acc);background:#232a55;color:#fff;font-weight:600}
+    .seg input:focus-visible+label{outline:2px solid var(--acc);outline-offset:2px}
+    .btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:13px 10px;font-weight:600;font-size:16px;cursor:pointer;font-family:inherit}
+    .btn.main{background:linear-gradient(135deg,#6f8dff,#8fb4ff);color:#0b0d1c}
+    .btn.tg{background:var(--tg);color:#fff}
+    .btn.web{background:transparent;color:var(--acc);border:1px solid var(--line)}
+    :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+    .err{color:#ff9b9b;font-size:14px;margin:8px 0 0}
+    .result{display:none}
+    .result.show{display:block}
+    .big{font-size:38px;font-weight:700;line-height:1.1;text-align:center;color:var(--gold)}
+    .big small{font-size:16px;color:var(--muted);font-weight:400}
+    .macros{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0 0}
+    .m{background:#10132a;border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+    .m b{display:block;font-size:20px}
+    .m span{font-size:13px;color:var(--muted)}
+    .sub{margin:10px 0 0;font-size:14px;color:var(--muted);text-align:center}
+    .cta{margin:14px 0 0}
+    .cta p{margin:8px 0 0;font-size:13px;color:var(--muted);text-align:center}
+    .sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+    .sec p{margin:0 0 8px;color:var(--muted);font-size:15px}
+    .sec p:last-child{margin:0}
+    details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 8px}
+    summary{cursor:pointer;font-weight:600}
+    details p{margin:8px 0 0;color:var(--muted);font-size:15px}
+    .note{margin:18px 0 0;font-size:12.5px;color:var(--muted)}
+    .nav2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 0}
+    footer{margin-top:20px;font-size:13px;color:var(--muted);text-align:center}
+    @media (max-width:360px){.seg3{grid-template-columns:1fr}.macros{gap:6px}.m b{font-size:18px}}
+    @media (min-width:600px){h1{font-size:32px}}
+  </style>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebApplication", "name": "Калькулятор КБЖУ и нормы калорий", "url": "https://nordwave-dev.github.io/ai-admin-landing/calc-kbju.html", "description": "Бесплатный онлайн-калькулятор КБЖУ и нормы калорий: рассчитайте суточную норму калорий, белков, жиров и углеводов для похудения, поддержания веса или набора массы по формуле Миффлина–Сан Жеора.", "applicationCategory": "HealthApplication", "operatingSystem": "Any (браузер)", "browserRequirements": "Требуется JavaScript", "inLanguage": "ru", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "По какой формуле считается норма калорий?", "acceptedAnswer": {"@type": "Answer", "text": "Калькулятор использует формулу Миффлина–Сан Жеора: для мужчин BMR = 10 × вес + 6,25 × рост − 5 × возраст + 5, для женщин BMR = 10 × вес + 6,25 × рост − 5 × возраст − 161. Результат умножается на коэффициент активности."}}, {"@type": "Question", "name": "Сколько калорий нужно для похудения?", "acceptedAnswer": {"@type": "Answer", "text": "Для плавного похудения обычно берут дефицит около 15% от нормы поддержания, но не ниже базового обмена. Точную цель лучше обсудить с врачом."}}, {"@type": "Question", "name": "Как распределяются белки, жиры и углеводы?", "acceptedAnswer": {"@type": "Answer", "text": "Белок считается от массы тела (1,4–2,0 г на кг в зависимости от цели), жиры — около 28% калорийности, остальное — углеводы."}}, {"@type": "Question", "name": "Калькулятор заменяет консультацию врача?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Расчёт носит информационный характер и не является медицинской рекомендацией."}}]}
+  </script>
+</head>
+<body>
+  <main class="wrap">
+    <h1>🥗 Калькулятор КБЖУ и нормы калорий онлайн</h1>
+    <p class="lead">Бесплатный расчёт суточной нормы калорий, белков, жиров и углеводов по формуле Миффлина–Сан Жеора. Результат — сразу на странице.</p>
+    <p class="toplinks"><a href="bots.html">Все бесплатные боты</a> · <a href="guides.html">Гайды и статьи</a> · <a href="slimplan.html">Бот СлимПлан</a></p>
+
+    <form class="card" id="kbjuForm" novalidate>
+      <div class="field">
+        <span class="lbl" id="lblSex">Пол</span>
+        <div class="seg" role="radiogroup" aria-labelledby="lblSex">
+          <input type="radio" name="sex" id="sexF" value="f" checked><label for="sexF">Женщина</label>
+          <input type="radio" name="sex" id="sexM" value="m"><label for="sexM">Мужчина</label>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="age">Возраст, лет</label><input type="number" id="age" inputmode="numeric" min="14" max="100" value="30"></div>
+        <div class="field"><label for="height">Рост, см</label><input type="number" id="height" inputmode="numeric" min="120" max="230" value="168"></div>
+      </div>
+      <div class="field"><label for="weight">Вес, кг</label><input type="number" id="weight" inputmode="decimal" min="30" max="300" step="0.1" value="65"></div>
+      <div class="field">
+        <label for="activity">Активность</label>
+        <select id="activity">
+          <option value="1.2">Минимальная — сидячая работа, без тренировок</option>
+          <option value="1.375" selected>Лёгкая — тренировки 1–3 раза в неделю</option>
+          <option value="1.55">Средняя — тренировки 3–5 раз в неделю</option>
+          <option value="1.725">Высокая — интенсивные тренировки 6–7 раз в неделю</option>
+          <option value="1.9">Очень высокая — тяжёлая физическая работа или спорт 2 раза в день</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="lbl" id="lblGoal">Цель</span>
+        <div class="seg seg3" role="radiogroup" aria-labelledby="lblGoal">
+          <input type="radio" name="goal" id="goalL" value="lose" checked><label for="goalL">Похудение</label>
+          <input type="radio" name="goal" id="goalM" value="keep"><label for="goalM">Поддержание</label>
+          <input type="radio" name="goal" id="goalG" value="gain"><label for="goalG">Набор</label>
+        </div>
+      </div>
+      <button class="btn main" type="submit">Рассчитать КБЖУ</button>
+      <p class="err" id="err" role="alert" hidden></p>
+    </form>
+
+    <section class="card result" id="result" aria-live="polite">
+      <h2 style="margin-top:0;text-align:center">Ваша норма на день</h2>
+      <div class="big"><span id="kcal">0</span> <small>ккал</small></div>
+      <p class="sub" id="goalText"></p>
+      <div class="macros">
+        <div class="m"><b id="prot">0 г</b><span>Белки</span></div>
+        <div class="m"><b id="fat">0 г</b><span>Жиры</span></div>
+        <div class="m"><b id="carb">0 г</b><span>Углеводы</span></div>
+      </div>
+      <p class="sub" id="bmrText"></p>
+      <div class="cta">
+        <a class="btn tg" href="https://t.me/slimplan_day_bot?start=seo_calc" rel="noopener">🥗 Получить готовое меню на день в Telegram</a>
+        <p>Бесплатно, без регистрации — бот «СлимПлан» составит пример меню под вашу норму.</p>
+      </div>
+    </section>
+
+    <h2>Как работает калькулятор</h2>
+    <section class="sec">
+      <p><b>1. Базовый обмен (BMR).</b> Считается по формуле Миффлина–Сан Жеора с учётом пола, возраста, роста и веса.</p>
+      <p><b>2. Суточная норма (TDEE).</b> BMR умножается на коэффициент активности — от 1,2 до 1,9.</p>
+      <p><b>3. Цель.</b> Для похудения норма уменьшается на 15%, для набора массы увеличивается на 10%. Для похудения калорийность не опускается ниже базового обмена.</p>
+      <p><b>4. БЖУ.</b> Белок — от массы тела (1,6–2,0 г на кг), жиры — около 28% калорий, остальное — углеводы.</p>
+    </section>
+
+    <h2>Частые вопросы</h2>
+    <details><summary>По какой формуле считается норма калорий?</summary><p>Калькулятор использует формулу Миффлина–Сан Жеора: для мужчин BMR = 10 × вес + 6,25 × рост − 5 × возраст + 5, для женщин BMR = 10 × вес + 6,25 × рост − 5 × возраст − 161. Результат умножается на коэффициент активности.</p></details>
+    <details><summary>Сколько калорий нужно для похудения?</summary><p>Для плавного похудения обычно берут дефицит около 15% от нормы поддержания, но не ниже базового обмена. Точную цель лучше обсудить с врачом.</p></details>
+    <details><summary>Как распределяются белки, жиры и углеводы?</summary><p>Белок считается от массы тела (1,4–2,0 г на кг в зависимости от цели), жиры — около 28% калорийности, остальное — углеводы.</p></details>
+    <details><summary>Калькулятор заменяет консультацию врача?</summary><p>Нет. Расчёт носит информационный характер и не является медицинской рекомендацией.</p></details>
+
+    <p class="note">⚠️ Расчёт носит информационный характер и <b>не является медицинской рекомендацией</b>. При заболеваниях, беременности, кормлении грудью и для детей перед изменением питания проконсультируйтесь с врачом.</p>
+    <nav class="nav2" aria-label="Навигация">
+      <a class="btn web" href="bots.html">✨ Все бесплатные боты</a>
+      <a class="btn web" href="guides.html">📚 Гайды и статьи</a>
+    </nav>
+    <footer><a href="index.html">Главная</a> · <a href="bots.html">Все бесплатные боты</a> · <a href="guides.html">Гайды и статьи</a> · <a href="slimplan.html">СлимПлан</a></footer>
+  </main>
+  <script>
+  (function () {
+    "use strict";
+    var form = document.getElementById("kbjuForm");
+    var err = document.getElementById("err");
+    var result = document.getElementById("result");
+    function num(id) { return parseFloat(String(document.getElementById(id).value).replace(",", ".")); }
+    function checked(name) { var el = form.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ""; }
+    function showErr(msg) { err.textContent = msg; err.hidden = false; }
+    function calc() {
+      var sex = checked("sex");
+      var goal = checked("goal");
+      var age = num("age"), h = num("height"), w = num("weight");
+      var act = parseFloat(document.getElementById("activity").value);
+      if (!(age >= 14 && age <= 100)) { showErr("Укажите возраст от 14 до 100 лет."); return; }
+      if (!(h >= 120 && h <= 230)) { showErr("Укажите рост от 120 до 230 см."); return; }
+      if (!(w >= 30 && w <= 300)) { showErr("Укажите вес от 30 до 300 кг."); return; }
+      err.hidden = true;
+      var bmr = 10 * w + 6.25 * h - 5 * age + (sex === "m" ? 5 : -161);
+      var tdee = bmr * act;
+      var kcal = tdee;
+      var goalText = "Поддержание текущего веса";
+      var pPerKg = 1.6;
+      if (goal === "lose") { kcal = Math.max(tdee * 0.85, bmr); goalText = "Похудение: дефицит около 15% от нормы поддержания (" + Math.round(tdee) + " ккал)"; pPerKg = 2.0; }
+      if (goal === "gain") { kcal = tdee * 1.10; goalText = "Набор массы: профицит около 10% к норме поддержания (" + Math.round(tdee) + " ккал)"; pPerKg = 1.8; }
+      var prot = pPerKg * w;
+      var fat = kcal * 0.28 / 9;
+      var carb = (kcal - prot * 4 - fat * 9) / 4;
+      if (carb < 0) { carb = 0; }
+      document.getElementById("kcal").textContent = String(Math.round(kcal));
+      document.getElementById("prot").textContent = Math.round(prot) + " г";
+      document.getElementById("fat").textContent = Math.round(fat) + " г";
+      document.getElementById("carb").textContent = Math.round(carb) + " г";
+      document.getElementById("goalText").textContent = goalText;
+      document.getElementById("bmrText").textContent = "Базовый обмен: " + Math.round(bmr) + " ккал · норма поддержания: " + Math.round(tdee) + " ккал";
+      result.classList.add("show");
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    form.addEventListener("submit", function (e) { e.preventDefault(); calc(); });
+    form.addEventListener("input", function () { if (result.classList.contains("show")) { var y = window.scrollY; calc(); window.scrollTo(0, y); } });
+  })();
+  </script>
+</body>
+</html>

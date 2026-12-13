@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карта дня Таро онлайн бесплатно — вытяните карту дня из 3 карт</title>
+  <meta name="description" content="Бесплатная онлайн-карта дня Таро: выберите одну из трёх закрытых карт и получите толкование Старшего Аркана с тёплым советом на день. Без регистрации.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://nordwave-dev.github.io/ai-admin-landing/karta-dnya.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%94%AE%3C%2Ftext%3E%3C%2Fsvg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Бесплатные Telegram-боты">
+  <meta property="og:url" content="https://nordwave-dev.github.io/ai-admin-landing/karta-dnya.html">
+  <meta property="og:title" content="Карта дня Таро онлайн — бесплатно">
+  <meta property="og:description" content="Выберите одну из трёх закрытых карт и получите тёплый совет на день.">
+  <meta property="og:image" content="https://nordwave-dev.github.io/ai-admin-landing/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0e1020">
+  <style>
+    :root{--bg:#0e1020;--card:#181b33;--acc:#8fb4ff;--txt:#f1f3ff;--muted:#b3b9d6;--line:#2b3052;--tg:#2aabee;--ok:#7ee0b8;--gold:#f2c96b}
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;background:radial-gradient(120% 50% at 50% 0%,#1d2145 0%,var(--bg) 60%);color:var(--txt);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+    .wrap{max-width:760px;margin:0 auto;padding:22px 14px 40px}
+    a{color:var(--acc)}
+    h1{font-size:25px;line-height:1.2;margin:0 0 8px;text-align:center}
+    h2{font-size:20px;margin:26px 0 12px}
+    h3{font-size:17px;margin:0 0 8px}
+    .lead{margin:0 0 14px;color:var(--muted);text-align:center;font-size:15px}
+    .toplinks{text-align:center;font-size:14px;margin:0 0 20px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 14px;margin:0 0 14px}
+    label,.lbl{display:block;font-size:14px;color:var(--muted);margin:0 0 6px}
+    .field{margin:0 0 14px}
+    input[type=number],select{width:100%;background:#10132a;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;min-width:0}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .seg3{grid-template-columns:1fr 1fr 1fr}
+    .seg input{position:absolute;opacity:0;width:1px;height:1px}
+    .seg label{display:block;text-align:center;margin:0;padding:11px 6px;border:1px solid var(--line);border-radius:12px;background:#10132a;color:var(--txt);font-size:15px;cursor:pointer}
+    .seg input:checked+label{border-color:var(--acc);background:#232a55;color:#fff;font-weight:600}
+    .seg input:focus-visible+label{outline:2px solid var(--acc);outline-offset:2px}
+    .btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:13px 10px;font-weight:600;font-size:16px;cursor:pointer;font-family:inherit}
+    .btn.main{background:linear-gradient(135deg,#6f8dff,#8fb4ff);color:#0b0d1c}
+    .btn.tg{background:var(--tg);color:#fff}
+    .btn.web{background:transparent;color:var(--acc);border:1px solid var(--line)}
+    :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+    .err{color:#ff9b9b;font-size:14px;margin:8px 0 0}
+    .result{display:none}
+    .result.show{display:block}
+    .big{font-size:38px;font-weight:700;line-height:1.1;text-align:center;color:var(--gold)}
+    .big small{font-size:16px;color:var(--muted);font-weight:400}
+    .macros{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0 0}
+    .m{background:#10132a;border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+    .m b{display:block;font-size:20px}
+    .m span{font-size:13px;color:var(--muted)}
+    .sub{margin:10px 0 0;font-size:14px;color:var(--muted);text-align:center}
+    .cta{margin:14px 0 0}
+    .cta p{margin:8px 0 0;font-size:13px;color:var(--muted);text-align:center}
+    .sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+    .sec p{margin:0 0 8px;color:var(--muted);font-size:15px}
+    .sec p:last-child{margin:0}
+    details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 8px}
+    summary{cursor:pointer;font-weight:600}
+    details p{margin:8px 0 0;color:var(--muted);font-size:15px}
+    .note{margin:18px 0 0;font-size:12.5px;color:var(--muted)}
+    .nav2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 0}
+    footer{margin-top:20px;font-size:13px;color:var(--muted);text-align:center}
+    @media (max-width:360px){.seg3{grid-template-columns:1fr}.macros{gap:6px}.m b{font-size:18px}}
+    @media (min-width:600px){h1{font-size:32px}}
+
+    .deck{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 4px}
+    .tcard{position:relative;aspect-ratio:2/3.3;perspective:900px;background:none;border:0;padding:0;cursor:pointer;border-radius:14px;min-width:0}
+    .tcard[disabled]{cursor:default}
+    .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.3,1.1)}
+    .tcard.open .inner{transform:rotateY(180deg)}
+    .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+    .back{background:linear-gradient(145deg,#2a2f66,#1a1d45);border:2px solid #4b5399;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+    .back::before{content:"";position:absolute;inset:8px;border:1px solid rgba(242,201,107,.55);border-radius:10px}
+    .back .star{font-size:34px;color:var(--gold);text-shadow:0 0 14px rgba(242,201,107,.6)}
+    .tcard:not([disabled]):hover .back,.tcard:not([disabled]):focus-visible .back{border-color:var(--gold);transform:translateY(-4px)}
+    .back{transition:transform .2s,border-color .2s}
+    .front{transform:rotateY(180deg);background:linear-gradient(160deg,#fbf6e9,#efe3c8);color:#2a2140;border:2px solid var(--gold);padding:6px;text-align:center}
+    .front .num{font-size:12px;letter-spacing:1px;color:#7a6a3a}
+    .front .em{font-size:40px;line-height:1.1;margin:4px 0}
+    .front .nm{font-size:14px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+    .tcard.dim{opacity:.55;transition:opacity .6s}
+    .hint{margin:12px 0 0;text-align:center;color:var(--muted);font-size:14px}
+    .reading h2{margin-top:0;text-align:center}
+    .reading .adv{background:#10132a;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:15px}
+    .again{margin:10px 0 0}
+    @media (max-width:360px){.front .em{font-size:32px}.front .nm{font-size:12.5px}}
+    @media (prefers-reduced-motion:reduce){.inner{transition:none}}
+  </style>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebApplication", "name": "Карта дня Таро онлайн", "url": "https://nordwave-dev.github.io/ai-admin-landing/karta-dnya.html", "description": "Бесплатная онлайн-карта дня Таро: выберите одну из трёх закрытых карт и получите толкование Старшего Аркана с тёплым советом на день. Без регистрации.", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (браузер)", "browserRequirements": "Требуется JavaScript", "inLanguage": "ru", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как узнать карту дня Таро онлайн?", "acceptedAnswer": {"@type": "Answer", "text": "Загадайте вопрос или просто подумайте о сегодняшнем дне, затем выберите одну из трёх закрытых карт на экране. Карта откроется с толкованием и тёплым советом на день."}}, {"@type": "Question", "name": "Можно ли вытянуть карту дня бесплатно?", "acceptedAnswer": {"@type": "Answer", "text": "Да, карта дня на этой странице бесплатна и без регистрации. Вытягивать карту можно каждый день."}}, {"@type": "Question", "name": "Какие карты используются в раскладе?", "acceptedAnswer": {"@type": "Answer", "text": "Используются 22 Старших Аркана Таро — от Шута до Мира."}}, {"@type": "Question", "name": "Это предсказание будущего?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Карта дня — развлекательный сервис и повод для размышлений, а не предсказание и не руководство к действию."}}]}
+  </script>
+</head>
+<body>
+  <main class="wrap">
+    <h1>🔮 Карта дня Таро онлайн — бесплатно</h1>
+    <p class="lead">Подумайте о сегодняшнем дне и выберите одну из трёх закрытых карт. Она откроется с толкованием и тёплым советом.</p>
+    <p class="toplinks"><a href="bots.html">Все бесплатные боты</a> · <a href="guides.html">Гайды и статьи</a> · <a href="tarot.html">Бот Астра Таро</a></p>
+
+    <section class="card">
+      <div class="deck" id="deck" role="group" aria-label="Выберите одну из трёх карт">
+        <button class="tcard" type="button" data-i="0" aria-label="Карта 1"><span class="inner"><span class="face back"><span class="star">✦</span></span><span class="face front"></span></span></button>
+        <button class="tcard" type="button" data-i="1" aria-label="Карта 2"><span class="inner"><span class="face back"><span class="star">✦</span></span><span class="face front"></span></span></button>
+        <button class="tcard" type="button" data-i="2" aria-label="Карта 3"><span class="inner"><span class="face back"><span class="star">✦</span></span><span class="face front"></span></span></button>
+      </div>
+      <p class="hint" id="hint">Выберите одну карту</p>
+    </section>
+
+    <section class="card result reading" id="reading" aria-live="polite">
+      <h2 id="rName"></h2>
+      <p id="rMsg" style="margin:0;color:var(--txt)"></p>
+      <p class="adv" id="rAdv"></p>
+      <div class="cta">
+        <a class="btn tg" href="https://t.me/astra_taro_day_bot?start=seo_karta" rel="noopener">🔮 Полный расклад на отношения, деньги или 2027 год в Telegram</a>
+        <p>Бесплатно в боте «Астра Таро»: карта дня с расшифровкой и число судьбы 2027.</p>
+      </div>
+      <button class="btn web again" type="button" id="again">Вытянуть ещё раз</button>
+    </section>
+
+    <h2>Как работает карта дня</h2>
+    <section class="sec">
+      <p><b>1.</b> Сделайте вдох и подумайте о своём дне или вопросе.</p>
+      <p><b>2.</b> Нажмите на одну из трёх закрытых карт — остальные останутся закрытыми.</p>
+      <p><b>3.</b> Прочитайте толкование и совет. Воспринимайте их как повод прислушаться к себе.</p>
+    </section>
+
+    <h2>Частые вопросы</h2>
+    <details><summary>Как узнать карту дня Таро онлайн?</summary><p>Загадайте вопрос или просто подумайте о сегодняшнем дне, затем выберите одну из трёх закрытых карт на экране. Карта откроется с толкованием и тёплым советом на день.</p></details>
+    <details><summary>Можно ли вытянуть карту дня бесплатно?</summary><p>Да, карта дня на этой странице бесплатна и без регистрации. Вытягивать карту можно каждый день.</p></details>
+    <details><summary>Какие карты используются в раскладе?</summary><p>Используются 22 Старших Аркана Таро — от Шута до Мира.</p></details>
+    <details><summary>Это предсказание будущего?</summary><p>Нет. Карта дня — развлекательный сервис и повод для размышлений, а не предсказание и не руководство к действию.</p></details>
+
+    <p class="note">🔮 Карта дня — <b>развлекательный сервис</b>. Толкования носят развлекательный характер и не являются предсказанием или советом специалиста.</p>
+    <nav class="nav2" aria-label="Навигация">
+      <a class="btn web" href="bots.html">✨ Все бесплатные боты</a>
+      <a class="btn web" href="guides.html">📚 Гайды и статьи</a>
+    </nav>
+    <footer><a href="index.html">Главная</a> · <a href="bots.html">Все бесплатные боты</a> · <a href="guides.html">Гайды и статьи</a> · <a href="tarot.html">Астра Таро</a></footer>
+  </main>
+  <script>
+  (function () {
+    "use strict";
+    var DECK = [{"n": "0", "name": "Шут", "e": "🃏", "m": "Сегодня день лёгкости и новых начинаний. Позвольте себе шаг в неизвестное — доверьтесь любопытству, а не страху.", "a": "Сделайте сегодня одно маленькое дело, которое давно откладывали «на потом»."}, {"n": "I", "name": "Маг", "e": "🪄", "m": "У вас есть всё, чтобы воплотить задуманное: знания, энергия и нужные люди рядом. Действуйте уверенно.", "a": "Сформулируйте одну цель на день и сделайте первый конкретный шаг к ней."}, {"n": "II", "name": "Верховная Жрица", "e": "🌙", "m": "Прислушайтесь к интуиции — она сегодня подсказывает вернее логики. Ответы уже внутри вас.", "a": "Найдите 10 минут тишины и запишите, что подсказывает внутренний голос."}, {"n": "III", "name": "Императрица", "e": "🌷", "m": "День заботы, тепла и изобилия. Побалуйте себя и близких, позвольте жизни быть щедрой.", "a": "Сделайте что-то приятное для себя: вкусный завтрак, прогулку или тёплый разговор."}, {"n": "IV", "name": "Император", "e": "🏛️", "m": "Время навести порядок и взять ответственность. Чёткий план сегодня даст спокойствие и результат.", "a": "Составьте короткий список дел по приоритету и выполните первый пункт."}, {"n": "V", "name": "Иерофант", "e": "📿", "m": "Хороший день для советов мудрого человека, обучения и опоры на проверенные традиции.", "a": "Спросите совета у того, кому доверяете, или поделитесь своим опытом с кем-то."}, {"n": "VI", "name": "Влюблённые", "e": "💞", "m": "День выбора сердцем. Гармония в отношениях начинается с честности с самим собой.", "a": "Скажите близкому человеку тёплые слова или сделайте выбор, который откликается внутри."}, {"n": "VII", "name": "Колесница", "e": "🏇", "m": "Энергия движения и победы. Держите курс и не отвлекайтесь на мелкие препятствия.", "a": "Выберите направление и двигайтесь вперёд, не распыляясь на лишнее."}, {"n": "VIII", "name": "Сила", "e": "🦁", "m": "Ваша сила сегодня — в мягкости и терпении. Спокойствие побеждает давление.", "a": "В сложной ситуации сделайте паузу и ответьте спокойно — это ваша настоящая сила."}, {"n": "IX", "name": "Отшельник", "e": "🏮", "m": "День для размышлений и внутреннего света. Побудьте наедине с собой — это даст ясность.", "a": "Выделите время для себя без телефона и подумайте, что для вас сейчас важно."}, {"n": "X", "name": "Колесо Фортуны", "e": "🎡", "m": "Перемены уже в пути. Примите их с открытым сердцем — удача любит тех, кто готов.", "a": "Будьте открыты неожиданностям: возможно, сегодня появится хорошая возможность."}, {"n": "XI", "name": "Справедливость", "e": "⚖️", "m": "День честности и равновесия. Поступайте по совести — и всё встанет на свои места.", "a": "Примите решение, опираясь на факты и справедливость, без спешки."}, {"n": "XII", "name": "Повешенный", "e": "🙃", "m": "Иногда полезно остановиться и посмотреть на ситуацию с другой стороны. Пауза — тоже движение.", "a": "Не торопите события: попробуйте взглянуть на проблему глазами другого человека."}, {"n": "XIII", "name": "Смерть", "e": "🦋", "m": "Карта обновления: старое уходит, освобождая место новому. Отпустите то, что больше не нужно.", "a": "Избавьтесь от одной вещи, привычки или мысли, которая вас тяготит."}, {"n": "XIV", "name": "Умеренность", "e": "🕊️", "m": "День баланса и спокойного ритма. Всё получится, если не спешить и соблюдать меру.", "a": "Соблюдайте баланс: работайте, отдыхайте и пейте воду — без крайностей."}, {"n": "XV", "name": "Дьявол", "e": "🔗", "m": "Обратите внимание на то, что держит вас: привычку, тревогу или чужое мнение. Вы сильнее этого.", "a": "Заметьте, что забирает вашу энергию, и сделайте шаг к свободе от этого."}, {"n": "XVI", "name": "Башня", "e": "⚡", "m": "Неожиданное может встряхнуть, но освобождает от иллюзий. На прочном фундаменте строится новое.", "a": "Если планы изменились, сохраняйте спокойствие — это шанс перестроить всё лучше."}, {"n": "XVII", "name": "Звезда", "e": "⭐", "m": "День надежды и вдохновения. Верьте в себя — впереди светлая полоса.", "a": "Загадайте желание или запишите мечту, к которой хотите идти."}, {"n": "XVIII", "name": "Луна", "e": "🌕", "m": "Не всё сейчас очевидно. Не делайте поспешных выводов — доверьтесь времени.", "a": "Отложите важные решения до момента, когда станет больше ясности."}, {"n": "XIX", "name": "Солнце", "e": "☀️", "m": "Яркий, радостный день успеха и тепла. Делитесь хорошим настроением — оно приумножится.", "a": "Порадуйте себя и окружающих: улыбка сегодня открывает двери."}, {"n": "XX", "name": "Суд", "e": "📯", "m": "Время подвести итоги и услышать своё призвание. Прошлое даёт ценный опыт для нового этапа.", "a": "Вспомните, чему вас научил недавний опыт, и используйте это сегодня."}, {"n": "XXI", "name": "Мир", "e": "🌍", "m": "День завершённости и гармонии. Дело, которое вы вели, близко к хорошему результату.", "a": "Отметьте свой успех, даже маленький, и поблагодарите себя за путь."}];
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".tcard"));
+    var reading = document.getElementById("reading");
+    var hint = document.getElementById("hint");
+    var picked = false;
+    function shuffle(arr) {
+      var a = arr.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function fill(card, c) {
+      card.querySelector(".front").innerHTML = '<span class="num">' + esc(c.n) + '</span><span class="em">' + c.e + '</span><span class="nm">' + esc(c.name) + '</span>';
+      card.setAttribute("aria-label", "Карта: " + c.name);
+    }
+    function pick(idx) {
+      if (picked) { return; }
+      picked = true;
+      var three = shuffle(DECK).slice(0, 3);
+      cards.forEach(function (card, i) {
+        fill(card, three[i]);
+        card.disabled = true;
+        if (i === idx) { card.classList.add("open"); } else { card.classList.add("dim"); }
+      });
+      var c = three[idx];
+      hint.textContent = "Ваша карта дня открыта";
+      setTimeout(function () {
+        document.getElementById("rName").textContent = c.e + " " + c.name;
+        document.getElementById("rMsg").textContent = c.m;
+        document.getElementById("rAdv").innerHTML = "<b>Совет на день:</b> " + esc(c.a);
+        reading.classList.add("show");
+        reading.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 850);
+    }
+    function reset() {
+      picked = false;
+      cards.forEach(function (card, i) {
+        card.classList.remove("open", "dim");
+        card.disabled = false;
+        card.setAttribute("aria-label", "Карта " + (i + 1));
+      });
+      reading.classList.remove("show");
+      hint.textContent = "Выберите одну карту";
+      document.getElementById("deck").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    cards.forEach(function (card, i) { card.addEventListener("click", function () { pick(i); }); });
+    document.getElementById("again").addEventListener("click", reset);
+  })();
+  </script>
+</body>
+</html>
